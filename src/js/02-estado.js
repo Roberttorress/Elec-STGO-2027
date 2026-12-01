@@ -94,6 +94,7 @@ function save() {
     gsTimer = setTimeout(gsFlush, 1500);
   }
   lyCache = null;
+  gClCache = null;
   clearTimeout(lyT);
   lyT = setTimeout(() => {
     lyLegend();

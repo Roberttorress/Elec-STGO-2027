@@ -581,9 +581,40 @@ function drawTop() {
 }
 /* ---------- gestorías agrupadas cuando el mapa está lejos ---------- */
 let clHits = [];
+/* Gestorías estables al acercar y alejar:
+   · gCards: las tarjetas aparecen al pasar de 13.6 y se quitan hasta bajar de 13.4 (no parpadean en el límite).
+   · gClCache: los grupos se calculan por nivel de zoom (cada medio nivel) y no en cada cuadro, así no brincan.
+   · lblPrev: una tarjeta ya visible conserva su lugar mientras se mueve el mapa; al soltar se reacomoda por prioridad. */
+var gCards = false,
+  gClCache = null,
+  lblPrev = new Set(),
+  lblT = 0,
+  lblSettle = false;
+function gClusters() {
+  let zq = gClCache ? gClCache.zq : -1;
+  if (Math.abs(view.z - zq) > 0.35) zq = Math.round(view.z * 2) / 2;
+  if (gClCache && gClCache.zq === zq && gClCache.n === S.caps.length) return gClCache.G;
+  const K = (256 * Math.pow(2, zq)) / 360,
+    D = 54,
+    G = [];
+  S.caps
+    .filter((k) => k.k === 'Petición' && k.lon && !k.test && et3(k) !== 'np')
+    .sort((a, b) => a.ts - b.ts)
+    .forEach((k) => {
+      const x = k.lon * K,
+        y = (k.lat * K) / 0.9;
+      let g = G.find((g) => Math.hypot(g.sx - x, g.sy - y) < D);
+      if (!g) G.push((g = { sx: x, sy: y, L: [] }));
+      g.L.push(k);
+    });
+  gClCache = { zq, n: S.caps.length, G };
+  return G;
+}
 function drawCallouts() {
   clHits = [];
-  if (window.MAE || S.prefs.gOff || view.z >= 13.5) {
+  if (view.z >= 13.6) gCards = true;
+  else if (view.z < 13.4) gCards = false;
+  if (window.MAE || S.prefs.gOff || gCards) {
     /* parte 1 · viene de: casillas y gestorías en el mapa */
     parte1: {
       if (!window.MAE && S.prefs.gOff) {
@@ -594,7 +625,7 @@ function drawCallouts() {
       parte2: {
         gHits = [];
         const mae = !!window.MAE;
-        if (!mae && view.z < 13.5) break parte2;
+        if (!mae && !gCards) break parte2;
         const dk = dark(),
           big = mae ? 1.12 : 1;
         const L = S.caps
@@ -604,8 +635,12 @@ function drawCallouts() {
             return { k, q };
           })
           .filter((o) => o.q[0] > -120 && o.q[0] < W + 120 && o.q[1] > -20 && o.q[1] < H + 90);
+        const keep = lblSettle ? new Set() : lblPrev;
         const pr = (o) =>
-          (o.k === mvSel ? -9 : 0) + (o.k.urg === 'urgente' && o.k.st !== 'res' ? 0 : 1) + ({ pend: 0, gest: 1, res: 2 }[o.k.st] || 0) * 2;
+          (o.k === mvSel ? -20 : 0) +
+          (keep.has(o.k) ? -8 : 0) +
+          (o.k.urg === 'urgente' && o.k.st !== 'res' ? 0 : 1) +
+          ({ pend: 0, gest: 1, res: 2 }[o.k.st] || 0) * 2;
         L.sort((a, b) => pr(a) - pr(b) || b.k.ts - a.k.ts);
         const boxes = [],
           labeled = [],
@@ -633,7 +668,8 @@ function drawCallouts() {
             Math.round(230 * big),
             Math.max(w1, Math.min(ctx.measureText(t2raw).width, Math.round(170 * big))) + R * 2 + 30,
           );
-          const x = o.q[0] - w / 2,
+          const dentro = o.q[0] > 22 && o.q[0] < xmax - 22 && o.q[1] > 0 && o.q[1] < H + 40;
+          const x = dentro ? Math.max(4, Math.min(xmax - w, o.q[0] - w / 2)) : o.q[0] - w / 2,
             y = o.q[1] - 12 - H1;
           const bx = [x - 4, y - 4, x + w + 4, o.q[1] + 4];
           if (
@@ -648,6 +684,15 @@ function drawCallouts() {
           boxes.push(bx);
           labeled.push({ o, x, y, w, t1, t2raw });
         });
+        lblPrev = new Set(labeled.map((a) => a.o.k));
+        if (lblSettle) lblSettle = false;
+        else {
+          clearTimeout(lblT);
+          lblT = setTimeout(() => {
+            lblSettle = true;
+            reqDraw();
+          }, 450);
+        }
         dots.forEach((o) => {
           const c = stcK(o.k);
           ctx.beginPath();
@@ -736,31 +781,42 @@ function drawCallouts() {
     return;
   }
   gHits = [];
-  const cell = 78,
-    o = proj(-100.35, 25.74),
-    G = {};
-  S.caps.forEach((k) => {
-    if (k.k !== 'Petición' || !k.lon || k.test) return;
-    const e = et3(k);
-    if (e === 'np') return;
-    const q = proj(k.lon, k.lat),
-      key = Math.floor((q[0] - o[0]) / cell) + '_' + Math.floor((q[1] - o[1]) / cell),
-      g = G[key] || (G[key] = { x: 0, y: 0, n: 0, op: 0, w: 2, L: [] });
-    g.x += q[0];
-    g.y += q[1];
-    g.n++;
-    g.L.push(k);
-    if (e !== 'res') g.op++;
-    const r = e === 'res' ? 2 : e === 'pro' ? 1 : 0;
-    if (r < g.w) g.w = r;
-  });
-  Object.values(G).forEach((g) => {
-    const x = g.x / g.n,
-      y = g.y / g.n;
+  gClusters().forEach((g) => {
+    let lon = 0,
+      lat = 0,
+      op = 0,
+      w = 2;
+    g.L.forEach((k) => {
+      lon += k.lon;
+      lat += k.lat;
+      const e = et3(k);
+      if (e !== 'res') op++;
+      const r = e === 'res' ? 2 : e === 'pro' ? 1 : 0;
+      if (r < w) w = r;
+    });
+    const n = g.L.length,
+      q = proj(lon / n, lat / n),
+      x = q[0],
+      y = q[1];
     if (x < -30 || x > W + 30 || y < -30 || y > H + 30) return;
-    const v = g.op || g.n,
-      r = 12 + Math.min(10, Math.sqrt(v) * 2.4),
-      c = ['#d93025', '#f29900', '#1a9d2b'][g.w];
+    const c = ['#d93025', '#f29900', '#1a9d2b'][w];
+    if (n === 1) {
+      /* una sola: punto del color de su estado; al tocarlo se abre la gestoría */
+      ctx.beginPath();
+      ctx.arc(x, y, 8, 0, 7);
+      ctx.fillStyle = c;
+      ctx.shadowColor = '#0005';
+      ctx.shadowBlur = 4;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#fff';
+      ctx.stroke();
+      gHits.push([x - 14, y - 14, x + 14, y + 14, g.L[0]]);
+      return;
+    }
+    const v = op || n,
+      r = 12 + Math.min(10, Math.sqrt(v) * 2.4);
     ctx.beginPath();
     ctx.arc(x, y, r + 5, 0, 7);
     ctx.fillStyle = c + '38';

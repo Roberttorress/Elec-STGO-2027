@@ -6,7 +6,7 @@ rec(T,'botón Capas y simbología',await p.evaluate(()=>!!$('lybtn')&&$('lyleg')
 rec(T,'sin botones de zoom ni casillas/gestorías sueltos',await p.evaluate(()=>['zi','zo','casbtn','gbtn'].every(i=>getComputedStyle($(i)).display==='none')));
 rec(T,'vista inicial enfoca los recorridos de hoy',await p.evaluate(()=>todayDays().length>0&&view.z>13.5),await p.evaluate(()=>todayDays().length+' z'+view.z));await sh('hoy');
 await p.click('#fit');await p.waitForTimeout(500);rec(T,'⤢ alterna a todo el distrito',await p.evaluate(()=>fitAll&&view.z<13.5),await p.evaluate(()=>'z'+view.z));await sh('distrito');
-rec(T,'gestorías agrupadas de lejos',await p.evaluate(()=>clHits.length>0&&gHits.length===0),await p.evaluate(()=>clHits.length));
+rec(T,'gestorías agrupadas de lejos',await p.evaluate(()=>clHits.length>0&&gHits.every(h=>h[2]-h[0]<40)),await p.evaluate(()=>clHits.length));
 const c0=await p.evaluate(()=>{const h=clHits.slice().sort((a,b)=>b[3].length-a[3].length)[0],r=cv.getBoundingClientRect();return [r.left+h[0],r.top+h[1],h[3].length]});
 await p.mouse.click(c0[0],c0[1]);await p.waitForTimeout(600);rec(T,'tocar un grupo acerca el mapa',await p.evaluate(()=>view.z>=13.6&&gHits.length>0),await p.evaluate(()=>'z'+view.z+' hits '+gHits.length));await sh('grupo_abierto');
 await p.click('#fit');await p.waitForTimeout(300);await p.evaluate(()=>{fitAll=true;fitBounds(OUTER,.05)});

@@ -21,7 +21,9 @@ const X0 = lx(-100.35, Z0),
   Y0 = ly(25.74, Z0);
 const wx = (lon) => lx(lon, Z0) - X0,
   wy = (lat) => ly(lat, Z0) - Y0;
-let view = { lon: -100.35, lat: 25.74, z: 13 };
+/* Santiago mide unas 14 veces lo que el DL02: el mapa debe poder alejarse más para que quepa completo */
+var ZMIN = 9.5;
+let view = { lon: -100.2, lat: 25.4, z: 11 };
 function mkPath(rings, close) {
   const p = new Path2D();
   rings.forEach((r) => {
@@ -155,7 +157,7 @@ function draw() {
   ctx.fillStyle = mapBg();
   ctx.fillRect(0, 0, W, H);
   if (useTiles) {
-    const zi = Math.max(11, Math.min(19, Math.round(view.z))),
+    const zi = Math.max(9, Math.min(19, Math.round(view.z))),
       k = 2 ** (view.z - zi),
       cx = lx(view.lon, zi),
       cy = ly(view.lat, zi);
@@ -444,7 +446,7 @@ cv.addEventListener('pointermove', (e) => {
   if (ptrs.size >= 2 && pinch) {
     const a = [...ptrs.values()];
     const d = Math.max(10, Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]));
-    zoomAt(Math.max(11, Math.min(19.5, pinch.z + Math.log2(d / pinch.d))), [pinch.c[0] - r.left, pinch.c[1] - r.top]);
+    zoomAt(Math.max(ZMIN, Math.min(19.5, pinch.z + Math.log2(d / pinch.d))), [pinch.c[0] - r.left, pinch.c[1] - r.top]);
     const c = [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2];
     panPx(c[0] - pinch.c[0], c[1] - pinch.c[1]);
     pinch.c = c;
@@ -517,7 +519,7 @@ cv.addEventListener(
   'wheel',
   (e) => {
     e.preventDefault();
-    zoomAt(Math.max(11, Math.min(19.5, view.z - e.deltaY * 0.002)), [e.offsetX, e.offsetY]);
+    zoomAt(Math.max(ZMIN, Math.min(19.5, view.z - e.deltaY * 0.002)), [e.offsetX, e.offsetY]);
   },
   { passive: false },
 );
@@ -544,7 +546,7 @@ function encuadrar(coords, p) {
   });
   view.lon = (a + b) / 2;
   view.lat = (c + d) / 2;
-  for (let z = 19; z >= 11; z -= 0.25) {
+  for (let z = 19; z >= ZMIN; z -= 0.25) {
     view.z = z;
     const A = proj(a, d),
       B = proj(b, c);
@@ -748,7 +750,7 @@ $('loc').onclick = () => {
   }
 };
 $('zi').onclick = () => zoomAt(Math.min(19.5, view.z + 1), [W / 2, H / 2]);
-$('zo').onclick = () => zoomAt(Math.max(11, view.z - 1), [W / 2, H / 2]);
+$('zo').onclick = () => zoomAt(Math.max(ZMIN, view.z - 1), [W / 2, H / 2]);
 (function () {
   const w = $('msq');
   if (!w) return;
