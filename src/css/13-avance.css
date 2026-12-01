@@ -1,0 +1,62 @@
+@keyframes lvIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hgreet {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 8px;
+}
+.hgreet b {
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+.hgreet span {
+  font-size: 13px;
+  color: var(--mut, #80868b);
+}
+.drow,
+.agc,
+.sgcard,
+.mitem,
+details.mgroup,
+.tchip {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.drow:active,
+.agc:active,
+.sgcard:active,
+.mitem:active {
+  transform: scale(0.985);
+}
+#tabs button.on svg,
+#tabs button[aria-current] svg {
+  animation: tabPop 0.35s ease;
+}
+@keyframes tabPop {
+  40% {
+    transform: translateY(-3px) scale(1.12);
+  }
+}
+.avv {
+  animation: lvIn 0.4s ease both;
+}
+.kpi .card,
+.avk > div,
+.avt > div {
+  box-shadow: 0 1px 0 var(--line);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

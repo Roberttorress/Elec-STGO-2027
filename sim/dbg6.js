@@ -1,0 +1,4 @@
+const {chromium,mk}=require('./lib');(async()=>{const b=await chromium.launch();
+for(let i=0;i<8;i++){const {p,ctx}=await mk(b,{iso:'2027-04-12T10:00:00-06:00'});await ctx.addInitScript(()=>{window.__raw=(localStorage.getItem('stgo27v1')||'').includes('"me":"u_c32"');const o=Storage.prototype.setItem;window.__w=[];Storage.prototype.setItem=function(k,v){if(k==='stgo27v1')window.__w.push([performance.now()|0,v.includes('"me":"u_c32"'),new Error().stack.split('\n').slice(2,4).join(' ').slice(0,200)]);return o.call(this,k,v)}});
+ await p.evaluate(()=>{const u={id:'u_c32',n:'X',rol:'c32',on:true,pin:''};S.users.push(u);S.me=u.id;save(true)});await p.waitForTimeout(300);await p.reload();await p.waitForTimeout(1500);
+ const r=await p.evaluate(()=>({raw:window.__raw,me:S.me,w:window.__w.slice(0,4)}));if(r.me!=='u_c32')console.log(i,JSON.stringify(r));await ctx.close()}await b.close()})();

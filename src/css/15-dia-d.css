@@ -1,0 +1,978 @@
+body.repmode #mapwrap,
+body.repmode #tabs,
+body.repmode #grab,
+body.repmode #dvbot,
+body.repmode #fab {
+  display: none !important;
+}
+body.repmode #side {
+  height: 100% !important;
+  width: 100% !important;
+  max-width: 640px;
+  margin: 0 auto !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.repmode #side::after {
+  display: none;
+}
+body.repmode #panel {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 14px);
+}
+.reph {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #c8102e;
+  color: #fff;
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.reph i {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #ffffff26;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.reph .ic {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+.reph b {
+  display: block;
+  font-size: 19px;
+}
+.reph span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.repc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.repc span {
+  display: block;
+  font-size: 12px;
+  color: var(--mut);
+}
+.repc b {
+  font-size: 17px;
+}
+.repc button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--acc);
+  background: none;
+  border: 0;
+  padding: 6px;
+  cursor: pointer;
+}
+.ddh {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ddh h1 {
+  margin: 0;
+}
+.ddh span {
+  color: var(--mut);
+  font-size: 14px;
+}
+.ddseg {
+  margin: 8px 0 6px;
+}
+.ddseg .ic {
+  width: 15px;
+  height: 15px;
+  margin: 0 2px 0 0;
+  vertical-align: -2px;
+}
+.ring {
+  width: 84px;
+  height: 84px;
+  flex: none;
+}
+.ringp {
+  animation: ringIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ringIn {
+  from {
+    stroke-dashoffset: var(--C);
+  }
+}
+.ddhero {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-radius: 18px;
+  padding: 14px;
+  margin: 6px 0 10px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 12%, var(--card)), var(--card));
+  border: 1px solid color-mix(in srgb, var(--acc) 25%, var(--line));
+}
+.ddhero > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ddhero b {
+  font-size: 20px;
+  line-height: 1.15;
+}
+.ddhero span {
+  font-size: 14px;
+  color: var(--mut);
+}
+.ddhero span b {
+  font-size: inherit;
+  color: var(--fg);
+}
+.ddhero.win {
+  background: linear-gradient(135deg, #1a9d2b1f, var(--card));
+  border-color: #1a9d2b55;
+}
+.ddhero.lose {
+  background: linear-gradient(135deg, #d930251f, var(--card));
+  border-color: #d9302555;
+}
+.ddgo {
+  align-self: flex-start;
+  margin-top: 4px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--acc);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.ddgo .ic {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.ddk {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.ddk > div {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 9px 4px;
+  text-align: center;
+}
+.ddk b {
+  display: block;
+  font-size: 22px;
+  line-height: 1.1;
+}
+.ddk span {
+  font-size: 11.5px;
+  color: var(--mut);
+}
+.ddk .bad b {
+  color: #d93025;
+}
+.ddk .wrn b {
+  color: #e37400;
+}
+.ddal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+}
+.ddal button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--c) 9%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  border-radius: 12px;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+.ddal i {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--c);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ddal i .ic {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.ddal span {
+  flex: 1;
+}
+.ddal > button > .ic {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  color: var(--mut);
+}
+.ddleg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--mut);
+  margin-bottom: 6px;
+}
+.ddleg i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+.kn {
+  background: var(--line);
+}
+.ki {
+  background: #1a9d2b;
+}
+.ka {
+  background: #c8102e;
+}
+.kw {
+  background: #f29900;
+}
+.kg {
+  background: #d93025;
+}
+.kh {
+  background: #f2c200;
+}
+.ddz {
+  margin: 0 0 10px;
+}
+.ddzh {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  font: inherit;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  padding: 2px 0 4px;
+  text-align: left;
+  cursor: pointer;
+}
+.ddzh b {
+  font-size: 14px;
+}
+.ddzh span {
+  font-size: 12.5px;
+  color: var(--mut);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ddzh .ic {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  color: var(--mut);
+}
+.ddm {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14px, 1fr));
+  gap: 3px;
+}
+.ddm i {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.ddm i:active {
+  transform: scale(1.6);
+}
+.ddm i.kg {
+  animation: mvp 1.2s infinite;
+}
+.ddstack {
+  display: flex;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--line);
+  margin: 6px 0 8px;
+}
+.ddstack i {
+  display: block;
+  height: 100%;
+  transition: width 0.7s;
+}
+.ddbl > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 14.5px;
+}
+.ddbl i {
+  width: 11px;
+  height: 11px;
+  border-radius: 6px;
+  flex: none;
+}
+.ddbl span {
+  flex: 1;
+  min-width: 0;
+}
+.ddbl b {
+  font-variant-numeric: tabular-nums;
+}
+.ddbl em {
+  font-style: normal;
+  color: var(--mut);
+  font-size: 13px;
+  width: 48px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ddest {
+  margin-top: 8px;
+}
+.ddco {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 128px;
+  margin: 4px 0;
+}
+.ddco > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  height: 100%;
+}
+.ddco i {
+  display: block;
+  width: 60%;
+  max-width: 44px;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--line);
+}
+.ddco b {
+  font-size: 15px;
+}
+.ddco span {
+  font-size: 12px;
+  font-weight: 700;
+}
+.ddco em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--mut);
+}
+.ddco .off b {
+  color: var(--mut);
+}
+.ddzc {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 8px 0;
+}
+.ddzt {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.ddzt b {
+  font-size: 15px;
+}
+.ddzt em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mut);
+}
+.ddzt em.bad {
+  color: #d93025;
+}
+.ddzt em.wrn {
+  color: #e37400;
+}
+.ddzb {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 54px;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.ddzb span {
+  color: var(--mut);
+}
+.ddzb b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ddzb .obar {
+  margin: 5px 0;
+}
+.ddzp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ddzp a,
+.ddzp button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--acc);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+.ddzp .ic {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+.ddzp em {
+  font-style: normal;
+  color: var(--mut);
+  font-weight: 500;
+}
+.ddzp > span {
+  font-size: 13px;
+  align-self: center;
+}
+.ddzp button {
+  margin-left: auto;
+}
+.ddtl > div {
+  display: flex;
+  gap: 12px;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+}
+.ddtl b {
+  width: 46px;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.ddtl .past {
+  opacity: 0.5;
+}
+.ddf {
+  margin: 6px 0 2px;
+}
+.ddot {
+  width: 12px;
+  height: 12px;
+  border-radius: 6px;
+  flex: none;
+}
+.ddic {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.ddic .ok {
+  color: #1a9d2b;
+}
+.ddic .ac {
+  color: #c8102e;
+}
+.ddic .ic {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.ddpp > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 56px;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  padding: 3px 0;
+}
+.ddpp span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ddpp b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ddrep > .row b .ic {
+  width: 17px;
+  height: 17px;
+  vertical-align: -3px;
+}
+.dck .chk .ic {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.dck.done .t {
+  color: var(--mut);
+  text-decoration: line-through;
+}
+.ddsteps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0 10px;
+}
+.ddsteps > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14.5px;
+}
+.ddsteps i {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--acc);
+  color: var(--card);
+  font-style: normal;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ddeh h2 {
+  margin: 0;
+}
+.ddeh {
+  margin: 0 44px 8px 0;
+}
+.ddplace {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 9px 10px;
+  margin: 6px 0 10px;
+}
+.ddplace > .ic {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  color: var(--acc);
+  flex: none;
+}
+.ddplace div {
+  flex: 1;
+  min-width: 0;
+}
+.ddplace b {
+  display: block;
+  font-size: 14.5px;
+}
+.ddplace span {
+  font-size: 12px;
+  color: var(--mut);
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ddplace a {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--acc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ddplace a .ic {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.ddx {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 8px 0;
+  background: var(--card);
+  overflow: hidden;
+}
+.ddx.open {
+  border-color: color-mix(in srgb, var(--acc) 45%, var(--line));
+  box-shadow: 0 2px 10px #0000000d;
+}
+.ddxh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  padding: 12px;
+  cursor: pointer;
+}
+.ddxh > i {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--mut);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ddxh > i .ic {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.ddx.done .ddxh > i {
+  background: #1a9d2b;
+  color: #fff;
+}
+.ddx.open .ddxh > i {
+  background: var(--acc);
+  color: var(--card);
+}
+.ddx.open.done .ddxh > i {
+  background: #1a9d2b;
+  color: #fff;
+}
+.ddxh span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ddxh b {
+  font-size: 16px;
+}
+.ddxh em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--mut);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ddxh > .ic {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  color: var(--mut);
+  transition: transform 0.2s;
+}
+.ddx.open .ddxh > .ic {
+  transform: rotate(90deg);
+}
+.ddxb {
+  display: none;
+  padding: 0 12px 12px;
+}
+.ddx.open .ddxb {
+  display: block;
+  animation: tinF 0.2s ease-out;
+}
+.ddbig.did {
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  padding: 11px;
+}
+.ddbig {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #1a9d2b;
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+.ddbig .ic {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.ddlb {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+  margin: 8px 0 2px;
+}
+.ddlb input {
+  margin-top: 4px;
+}
+.ddtg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ddtg label {
+  position: relative;
+  display: block;
+}
+.ddtg input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.ddtg span {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 6px;
+  color: var(--mut);
+}
+.ddtg input:checked + span {
+  border-color: #1a9d2b;
+  background: #1a9d2b14;
+  color: #137333;
+}
+.ddcos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.ddcos label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 4px;
+}
+.ddcos label.now {
+  border-color: var(--acc);
+  background: var(--accbg);
+}
+.ddcos b {
+  font-size: 14px;
+}
+.ddcos input {
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 8px 2px;
+}
+.ddcos span {
+  font-size: 10.5px;
+  color: var(--mut);
+  text-align: center;
+}
+.ddinc {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin: 0 0 6px;
+}
+.ddinc > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ddinc em {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--c);
+  white-space: nowrap;
+}
+.ddinc p {
+  margin: 3px 0 0;
+  font-size: 14px;
+}
+.ddinc .sw {
+  padding: 6px 0 0;
+  font-size: 14px;
+}
+.ddgr {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 6px 0;
+}
+.ddgr button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 10px 4px;
+  cursor: pointer;
+}
+.ddgr button.on {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  color: var(--c);
+}
+.ddacta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.ddacta label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c);
+  border-radius: 12px;
+  padding: 4px 6px 4px 9px;
+}
+.ddacta span {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+.ddacta input {
+  width: 68px;
+  flex: none;
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 8px 2px;
+}
+.ddsum {
+  font-size: 14px;
+  margin: 6px 0;
+  color: var(--mut);
+}
+.ddsum.ok {
+  color: #137333;
+  font-weight: 600;
+}
+.ddsum.bad {
+  color: #d93025;
+  font-weight: 600;
+}
+.ddfoot {
+  position: sticky;
+  bottom: calc(-1 * (env(safe-area-inset-bottom, 0px) + 18px));
+  background: linear-gradient(transparent, var(--card) 18%);
+  padding: 14px 0 6px;
+  margin-top: 6px;
+  z-index: 2;
+}
+body.repmode .ddfoot {
+  bottom: -24px;
+}
+.ddsend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #25a244;
+  font-size: 18px;
+  padding: 16px;
+  margin: 0;
+  box-shadow: 0 6px 16px #25a24455;
+}
+.ddsend .ic {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+.ddalt {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 4px;
+}
+.ddalt button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--acc);
+  background: none;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+}
+.ddfoot .row .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}

@@ -1,0 +1,5 @@
+/* STGO 2027: puntos de giro de la animación de Jorgito (su mano, ojos y rayitas están en otro lugar que en el dibujo de la DL02) */
+.dv-b, .dv-sh { transform-origin: 156px 314px; }
+.dv-arm { transform-origin: 226px 198px; }
+.dv-eye { transform-origin: 166px 120px; }
+.dv-sp { transform-origin: 255px 158px; }

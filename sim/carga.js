@@ -1,0 +1,25 @@
+/* Prueba de carga: datos de una campaña completa en un teléfono de gama media (CPU 4× más lenta) */
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();
+const c=await b.newContext({...devices['Pixel 5'],timezoneId:'America/Monterrey'});await c.addInitScript(()=>{localStorage.setItem('stgo27_ok','1');const N=Date,T=new N('2027-06-01T10:00:00-06:00').getTime(),R=N.now();window.Date=class extends N{constructor(...a){a.length?super(...a):super(T+(N.now()-R))}static now(){return T+(N.now()-R)}}});
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));const cdp=await c.newCDPSession(p);
+let t0=Date.now();await p.goto(process.env.SIMURL);await p.waitForFunction(()=>window.__booted);console.log('carga en frío, CPU normal:',Date.now()-t0,'ms');
+await p.evaluate(()=>{const u=S.users[0];S.me=u.id;save(true)});
+const fill=async(nG,nT)=>p.evaluate(([nG,nT])=>{const cats=Object.keys(PCAT),now=Date.now();S.caps=S.caps.filter(c=>c.demo);
+ for(let i=0;i<nG;i++){const x=SECS[i%SECS.length],c={id:'g'+i,k:'Petición',t:'Petición número '+i+' con una descripción de tamaño normal sobre el problema de la colonia y la calle',ts:now-i*36e5,lon:x.c[0]+((i*37)%100-50)*4e-5,lat:x.c[1]+((i*53)%100-50)*4e-5,sec:x.s,nom:'Ciudadano '+i+' Apellido Apellido',tel:'81'+String(10000000+i),dir:'Calle '+i+' #'+(100+i)+', Col. Ejemplo',ok:true,cat:cats[i%cats.length],urg:i%9?'normal':'urgente',st:'pend',hist:[{st:'pend',ts:now}],by:'Héctor Del Real',photos:i%4?0:1,seg:[{tipo:'alta',ts:now,txt:'Registrada',by:'Héctor'},{tipo:'nota',ts:now,txt:'Se habló con el vecino y se canalizó con el equipo',by:'Roberto'}]};if(i%3===0){c.et='res';c.st='res'}else if(i%3===1){c.et='pro'}S.caps.push(c)}
+ S.tally=[];for(let i=0;i<nT;i++)S.tally.push({r:['fav','ind','con','na'][i%4],ts:now-i*6e4,sec:SECS[i%SECS.length].s,d:DAYS[i%DAYS.length].dia,lon:-100.3,lat:25.7});
+ DAYS.forEach(d=>{S.days['d'+d.dia]={done:true,at:now,km:d.len/1000,prog:d.coords.length-1}});
+ Object.values(SB).forEach((x,i)=>{S.org.p['s'+x.s]={n:'Seccional '+i+' Apellido',t:'8110000000'};S.org.c['pr'+x.s]=prNeed(x.s)});
+ CASL.forEach((c,i)=>{const x=cset(c.id);x.np='Representante '+i+' Apellido';x.tp='8110000000';x.ns='Suplente '+i;x.i='07:45';x.rp=true;x.co={10:30,12:80,14:120,16:150};x.a={};S.dd.cfg.p.forEach((pp,j)=>x.a[pp.k]=10+j*7);x.tv=actaSum(x);x.cl='18:20';x.inc=[{h:'09:10',t:'prop',g:'l',tx:'Incidencia de ejemplo con texto'}]});
+ for(let i=0;i<300;i++)S.fz.g.push({id:'gx'+i,f:'2027-04-'+String(5+i%25).padStart(2,'0'),con:'Gasto '+i,cat:'prop',m:1000+i*10,pago:'tr',fac:true,uuid:'3F2504E0-4F89-11D3-9A0C-0305E82C3301',sif:true,evi:true});
+ let err=null;const t=performance.now();try{localStorage.setItem('stgo27v1',JSON.stringify(S))}catch(e){err=e.name}const js=JSON.stringify(S);return {chars:js.length,ms:Math.round(performance.now()-t),err,caps:S.caps.length,tally:S.tally.length}},[nG,nT]);
+for(const [nG,nT] of [[500,5000],[1500,15000],[3000,25000],[6000,40000]]){const r=await fill(nG,nT);console.log('gestorías',nG,'puertas',nT,'→ estado',(r.chars/1e6).toFixed(2),'M caracteres · guardar',r.ms,'ms',r.err?'· ERROR '+r.err:'· cabe');if(r.err)break}
+const r=await fill(1500,15000);await p.reload();await p.waitForFunction(()=>window.__booted);
+await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+const tm=async(n,f,arg)=>{const ms=await p.evaluate(async([f,arg])=>{const t=performance.now();await (new Function('arg','return ('+f+')(arg)'))(arg);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return Math.round(performance.now()-t)},[f.toString(),arg]);console.log('  '+n+':',ms,'ms');return ms};
+console.log('Con 1,500 gestorías y 15,000 puertas, CPU 4× más lenta:');
+t0=Date.now();await p.reload();await p.waitForFunction(()=>window.__booted);console.log('  abrir la app:',Date.now()-t0,'ms');
+await tm('pestaña Hoy',()=>{tab='hoy';render()});await tm('pestaña Gestorías',()=>{tab='cap';render()});await tm('pestaña Avance',()=>{tab='av';render()});await tm('pestaña Día D',()=>{tab='dd';ddv='tab';render()});await tm('Día D · casillas',()=>{ddv='cas';render()});await tm('Estructura',()=>{openEst()});await tm('Fiscalización · gastos',()=>{openFis('g')});await tm('Jorgito',()=>{goHome();openBot()});
+await tm('guardar (save inmediato)',()=>{closeModal();save(true)});await tm('redibujar mapa (distrito)',()=>{fitAll=true;fitBounds(OUTER,.05);draw()});await tm('redibujar mapa (cerca, con tarjetas)',()=>{view.z=15.5;draw()});await tm('capa de gestorías',()=>{S.prefs.layer='ges';lyApply();draw()});
+await tm('abrir una gestoría',()=>{openPet(S.caps[900])});await tm('Excel de gestorías',()=>{closeModal();const b=makeXlsx([{name:'G',rows:S.caps.map(c=>[c.id,c.t,c.nom,c.tel,c.cat])}]);return b.size});
+const dom=await p.evaluate(()=>{tab='cap';render();return panel.querySelectorAll('*').length});console.log('  elementos en la lista de gestorías:',dom);
+console.log('errores:',errs.length?errs.slice(0,3).join(' | '):'ninguno');await b.close()})();

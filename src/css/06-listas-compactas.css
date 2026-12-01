@@ -1,0 +1,493 @@
+.drow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 12px 12px 14px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+.drow:active {
+  transform: scale(0.99);
+}
+.drow .dic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #c8102e14;
+  color: var(--b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.drow .dic .ic {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+.drow.done .dic {
+  background: #1a9d2b18;
+  color: #1a9d2b;
+}
+.drow .dmid {
+  flex: 1;
+  min-width: 0;
+}
+.drow .dt {
+  font-weight: 800;
+  font-size: 17px;
+}
+.drow .dt .mut {
+  font-weight: 500;
+  font-size: 14px;
+}
+.drow .ds {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.drow .ds span {
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.drow .ds i {
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+  display: inline-block;
+}
+.drow .ds em {
+  font-style: normal;
+  color: var(--mut, #80868b);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.drow .bar {
+  margin: 6px 0 0;
+  height: 5px;
+}
+.drow .dok {
+  color: #1a9d2b;
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.drow .dok .ic {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+.drow .dgo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--b);
+  font-weight: 700;
+  font-size: 15px;
+  flex: none;
+}
+.drow .dgo .ic {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.agsum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 6px;
+}
+.agsum .bar {
+  flex: 1;
+  margin: 0;
+}
+.agsum span {
+  font-size: 13px;
+  color: var(--mut, #80868b);
+  white-space: nowrap;
+}
+.agsum b {
+  color: var(--fg);
+}
+.arow {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.arow .adate {
+  width: 42px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+}
+.arow .adate span {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--mut, #80868b);
+  font-weight: 700;
+}
+.arow .adate b {
+  font-size: 20px;
+}
+.arow .aturns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  min-width: 0;
+}
+.arow.merc .aturns,
+.arow .aturns:has(.mchip) {
+  grid-template-columns: 1fr;
+}
+.tchip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  text-align: left;
+  font: inherit;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 7px 9px;
+  min-width: 0;
+  cursor: pointer;
+}
+.tchip .ic {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  color: var(--b);
+}
+.tchip span {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.tchip em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--mut, #80868b);
+}
+.tchip.done {
+  background: #1a9d2b14;
+  border-color: #1a9d2b55;
+}
+.tchip.done .ic {
+  color: #1a9d2b;
+}
+.mchip {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+  border-style: dashed;
+}
+.mchip .ic {
+  color: #009a44;
+}
+.arow.today {
+  background: #c8102e0d;
+  border-radius: 12px;
+}
+.arow.today .adate b {
+  color: var(--b);
+}
+.arow.dday .mchip {
+  border: 1px solid #ce1126;
+  color: #ce1126;
+  background: #ce112610;
+}
+.arow.dday .mchip .ic {
+  color: #ce1126;
+}
+.kpi .card.kf {
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.kpi .card.kf:active {
+  transform: scale(0.97);
+}
+.kpi .card.kf.on {
+  outline: 2.5px solid var(--b);
+  outline-offset: -1px;
+}
+.kpi .card .big {
+  font-size: 26px;
+}
+.gch {
+  padding: 0 0 6px;
+}
+.gch .urgc {
+  color: #b3261e;
+  border-color: #d9302555;
+  background: #d9302510;
+}
+.gch .urgc.on {
+  background: #b3261e;
+  color: #fff;
+}
+.gch .oldc {
+  opacity: 1;
+  color: var(--fg);
+}
+.gch .ic {
+  width: 15px;
+  height: 15px;
+  vertical-align: -3px;
+  margin: 0;
+}
+.frow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 4px 0;
+}
+.frow input {
+  flex: 1;
+  margin: 0 !important;
+}
+.fbtn {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+.fbtn .ic {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.fbtn.on {
+  border-color: var(--b);
+  color: var(--b);
+}
+.fbtn span {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--b);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 9px;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fgrid {
+  margin-top: 6px;
+}
+.addg {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.addg .ic {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.sgcard .sgs span {
+  display: none;
+}
+.sgcard .sgst {
+  margin: 6px 0 4px;
+}
+.sgcard .sgs i {
+  height: 4px;
+  margin: 0;
+}
+.sgcard {
+  padding: 12px 0;
+}
+.sglast {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  color: var(--mut, #80868b);
+}
+.pgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.pgrid > div {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.pgrid span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pgrid b {
+  position: relative;
+  z-index: 1;
+}
+.pgrid .ic {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: none;
+}
+.pgrid i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: #009a44;
+}
+.mlist {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.mitem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mitem:last-child {
+  border-bottom: 0;
+}
+.mitem > .ic {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  color: var(--b);
+  flex: none;
+}
+.mitem > .ic:last-child {
+  width: 18px;
+  height: 18px;
+  color: var(--mut, #80868b);
+}
+.mitem span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.mitem b {
+  font-size: 16px;
+}
+.mitem em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--mut, #80868b);
+}
+details.mgroup {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+details.mgroup > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+}
+details.mgroup > summary::-webkit-details-marker {
+  display: none;
+}
+details.mgroup > summary > .ic {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  color: var(--b);
+  flex: none;
+}
+details.mgroup > summary > .ic:last-child {
+  width: 18px;
+  height: 18px;
+  color: var(--mut, #80868b);
+  transition: transform 0.2s;
+}
+details.mgroup[open] > summary > .ic:last-child {
+  transform: rotate(90deg);
+}
+details.mgroup > summary span {
+  flex: 1;
+}
+details.mgroup summary em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--mut, #80868b);
+  margin-left: 6px;
+}
+details.mgroup summary em.okc {
+  color: #1a9d2b;
+}
+.mgb {
+  padding: 0 14px 12px;
+}
+.mgb .card {
+  margin: 6px 0;
+}
+.mgb h2 {
+  display: none;
+}
+.mgb > p.mut:first-child {
+  margin-top: 0;
+}

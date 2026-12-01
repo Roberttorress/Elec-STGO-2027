@@ -1,0 +1,34 @@
+.sgcall {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.sgcall a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  color: #fff;
+}
+.sgcall .sgc1 {
+  background: #c8102e;
+}
+.sgcall .sgc2 {
+  background: #1a9d2b;
+}
+.sgcall .ic {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.sgcall .mut .ic {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}

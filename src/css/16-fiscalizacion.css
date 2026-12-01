@@ -1,0 +1,388 @@
+.ddh span .ic {
+  width: 13px;
+  height: 13px;
+  margin: 0 3px 0 0;
+  vertical-align: -2px;
+}
+.fzok {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #137333;
+  background: #1a9d2b12;
+  border: 1px solid #1a9d2b44;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+.fzok .ic {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.fzhero {
+  border-radius: 18px;
+  padding: 14px;
+  margin: 6px 0 10px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 10%, var(--card)), var(--card));
+  border: 1px solid color-mix(in srgb, var(--acc) 22%, var(--line));
+}
+.fzh1 span {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mut);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.fzh1 b {
+  display: block;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.fzh1 em {
+  font-style: normal;
+  font-size: 13.5px;
+  color: var(--mut);
+}
+.fzhero.sm .fzh1 b {
+  font-size: 26px;
+}
+.fzgw {
+  margin: 12px 0 4px;
+}
+.fzgb {
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--line);
+  overflow: hidden;
+}
+.fzgb i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 8px 0 0 8px;
+}
+.fzgb i.p {
+  background: repeating-linear-gradient(45deg, #c8102e55 0 5px, #c8102e22 5px 10px);
+  border-radius: 0;
+}
+.fzgb s {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--card);
+}
+.fzgl {
+  position: relative;
+  height: 16px;
+  font-size: 11px;
+  color: var(--mut);
+}
+.fzgl span {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+}
+.fzh2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+.fzh2 span {
+  display: block;
+  font-size: 12px;
+  color: var(--mut);
+}
+.fzh2 b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.fzsem {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.fzsem button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  font: inherit;
+  text-align: left;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  cursor: pointer;
+  --c: #1a9d2b;
+}
+.fzsem .a {
+  --c: #f29900;
+}
+.fzsem .r {
+  --c: #d93025;
+}
+.fzsem i {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  color: var(--c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.fzsem i .ic {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.fzsem b {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--c);
+}
+.fzsem span {
+  font-size: 11.5px;
+  color: var(--mut);
+  line-height: 1.25;
+}
+.fzrules {
+  padding: 0 12px 10px;
+  font-size: 14px;
+}
+.fzrules p {
+  margin: 6px 0;
+}
+.fzbatch b .ic {
+  width: 16px;
+  height: 16px;
+  vertical-align: -2px;
+}
+.fzbatch .row {
+  margin-top: 8px;
+}
+.fzrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.fzrow > .ic {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  color: var(--mut);
+}
+.fzm {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.fzm b {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fzm b small {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--mut);
+}
+.fzm span {
+  font-size: 13px;
+  color: var(--mut);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fzm em {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--c);
+}
+.fzrow .agnd {
+  border-left: 3px solid;
+}
+.fzcat > div {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 78px;
+}
+.fzf h2 {
+  margin: 0 44px 8px 0;
+}
+.fzreq {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  margin: 0 0 8px;
+}
+.fzreq div {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  padding: 5px 0;
+}
+.fzreq .ic {
+  width: 15px;
+  height: 15px;
+  margin: 2px 0 0;
+  flex: none;
+}
+.fzreq .r {
+  color: #d93025;
+  font-weight: 600;
+}
+.fzreq .a .ic {
+  color: #f29900;
+}
+.fzamt {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 6px 14px;
+  margin: 4px 0 6px;
+}
+.fzamt:focus-within {
+  border-color: var(--acc);
+}
+.fzamt span {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--mut);
+}
+.fzamt input {
+  flex: 1;
+  min-width: 0;
+  border: 0 !important;
+  background: none;
+  font-size: 32px;
+  font-weight: 800;
+  padding: 4px 0;
+  margin: 0;
+  box-shadow: none !important;
+  outline: 0;
+}
+.fzamt em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--mut);
+}
+.fzpay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fzpay.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.fzpay button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.fzpay button.on {
+  border-color: var(--acc);
+  background: var(--accbg);
+  color: var(--acc);
+}
+.fzwarn {
+  color: #d93025;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 4px 0;
+}
+.fzwarn:empty {
+  display: none;
+}
+.fzwarn .ic {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+}
+.fzts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fzt {
+  position: relative;
+  display: inline-block;
+}
+.fzt input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.fzt span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 13px;
+  color: var(--mut);
+}
+.fzt span .ic {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  opacity: 0.25;
+}
+.fzt input:checked + span {
+  border-color: #1a9d2b;
+  background: #1a9d2b14;
+  color: #137333;
+}
+.fzt input:checked + span .ic {
+  opacity: 1;
+}
+.fzt.big span {
+  font-size: 16px;
+  padding: 11px 16px;
+}
+.fzsif {
+  border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line));
+  background: color-mix(in srgb, var(--c) 7%, var(--card));
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 4px 0 8px;
+}
+.fzsif em {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--c);
+  margin-top: 6px;
+}

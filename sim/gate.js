@@ -1,0 +1,1 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();for(const d of [0,1]){const c=await b.newContext({...devices['iPhone 15 Pro Max'],colorScheme:d?'dark':'light'});const p=await c.newPage();await p.goto(process.env.SIMURL);await p.waitForTimeout(1500);await p.screenshot({path:'shots/V19_'+(d?'d_':'')+'gate.png'})}await b.close()})();

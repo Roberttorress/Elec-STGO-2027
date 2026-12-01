@@ -1,0 +1,9 @@
+const {chromium,rec,mk,shot,asUser,noOverflow}=require('./lib');(async()=>{const b=await chromium.launch();const S='Avance';
+{const {p}=await mk(b,{iso:'2027-04-20T19:00:00-06:00'});await asUser(p,'c2','Héctor Del Real');
+ await p.evaluate(()=>{const R=['fav','fav','ind','con','na','fav'];DAYS.filter(d=>d.fecha<'2027-04-19').slice(0,22).forEach((d,i)=>{S.days[dk(d)]={done:true,at:Date.now()};for(let j=0;j<40+i;j++){const x=SB[d.secs[j%d.secs.length]];S.tally.push({r:R[(i+j)%6],ts:new Date(d.fecha+'T1'+(j%2?'0':'7')+':00:00').getTime(),sec:x.s,d:d.dia})}});save(true);tab='av';render();__sheet('max')});
+ await p.waitForTimeout(1200);await shot(p,'AV1');await p.evaluate(()=>panel.scrollTop=700);await p.waitForTimeout(300);await shot(p,'AV2');await p.evaluate(()=>panel.scrollTop=1500);await p.waitForTimeout(300);await shot(p,'AV3');
+ const t=await p.evaluate(()=>panel.textContent);rec(S,'veredicto de ritmo',/atrasados|al día|adelantados/i.test(t),t.slice(0,120));rec(S,'proyección',/A este ritmo/.test(t));rec(S,'dónde ir',/Dónde rinde más ir/.test(t));rec(S,'responsables',/Quién las atiende/.test(t));
+ rec(S,'sin desbordes',await noOverflow(p));await p.click('.avs >> nth=0');await p.waitForTimeout(300);rec(S,'tocar sección la muestra en el mapa',await p.evaluate(()=>!!sel));
+ await p.evaluate(()=>{tab='hoy';render()});await p.waitForTimeout(500);rec(S,'saludo en Hoy',await p.evaluate(()=>/Buenas noches, Héctor/.test(panel.textContent)));await shot(p,'AV_hoy');rec(S,'sin errores',!p._errs.length,p._errs.join('|'))}
+{const {p}=await mk(b,{iso:'2026-12-01T10:00:00-06:00'});await asUser(p,'c1');await p.evaluate(()=>{tab='av';render();__sheet('max')});await p.waitForTimeout(900);rec(S,'antes de campaña muestra el plan',await p.evaluate(()=>/Arranca el 5 de abril/.test(panel.textContent)));await shot(p,'AV_pre');rec(S,'sin errores pre',!p._errs.length,p._errs.join('|'))}
+await b.close()})();

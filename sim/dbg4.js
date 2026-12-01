@@ -1,0 +1,3 @@
+const {chromium,mk,asUser}=require('./lib');(async()=>{const b=await chromium.launch();const {p}=await mk(b,{iso:'2027-05-10T10:00:00-06:00'});await asUser(p,'c2');await p.evaluate(()=>{S.fz.g.push({id:'g1',cat:'prop',m:1300000,f:'2027-05-01',d:'Lonas'});save(true)});
+await asUser(p,'c32');await p.evaluate(()=>{try{openFis('g')}catch(e){}});await p.waitForTimeout(200);console.log(await p.evaluate(()=>tab+' | '+agSeg+' | '+panel.textContent.slice(0,300)));
+const vis=await p.evaluate(()=>{const f=document.querySelector('.fzhoy');return f?getComputedStyle(f).display+' '+f.className:'none'});console.log('fzhoy',vis);await b.close()})();

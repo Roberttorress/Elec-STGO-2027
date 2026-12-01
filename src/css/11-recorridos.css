@@ -1,0 +1,81 @@
+.gmbox {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.gmh {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.gmh > .ic {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  color: var(--b);
+  flex: none;
+}
+.gmh .mut {
+  font-size: 13px;
+}
+.gmt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+.gmt a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+.gmt a b {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--b);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex: none;
+}
+.gmt a b .ic {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.gmt a span {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gmt a em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--mut, #80868b);
+  flex: none;
+}
+.gmt a.ok b {
+  background: #1a9d2b;
+}
+.gmt a.ok {
+  opacity: 0.75;
+}
+.gmn {
+  font-size: 12px;
+  margin-top: 8px;
+}

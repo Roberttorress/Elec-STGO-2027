@@ -1,0 +1,226 @@
+.avv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: color-mix(in srgb, var(--c) 10%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: 6px 0 10px;
+}
+.avv b {
+  display: block;
+  font-size: 20px;
+  color: var(--c);
+  line-height: 1.15;
+}
+.avv span {
+  font-size: 14px;
+  color: var(--mut, #80868b);
+}
+.avv em {
+  font-style: normal;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mut, #80868b);
+  line-height: 1.1;
+  flex: none;
+}
+.avv em b {
+  font-size: 26px;
+  color: var(--fg);
+}
+.avplan {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+.avleg {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--mut, #80868b);
+  margin: 5px 0 4px;
+}
+.avleg i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+.avbig {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.avbig b {
+  font-size: 34px;
+  line-height: 1;
+}
+.avbig span {
+  color: var(--mut, #80868b);
+  font-size: 14px;
+}
+.avbar {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--line);
+  margin: 8px 0 4px;
+  overflow: visible;
+}
+.avbar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 7px;
+  background: #1a9d2b;
+}
+.avbar s {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--fg);
+  opacity: 0.55;
+}
+.avnote {
+  font-size: 13px;
+  margin: 4px 0;
+}
+.avt {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.avt > div {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+}
+.avt b {
+  display: block;
+  font-size: 20px;
+  color: var(--c);
+}
+.avt span {
+  font-size: 12px;
+  color: var(--mut, #80868b);
+}
+.avt i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--c);
+}
+.av7 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  align-items: end;
+  height: 110px;
+  padding-top: 6px;
+}
+.av7 > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  height: 100%;
+}
+.av7 i {
+  width: 70%;
+  max-width: 30px;
+  border-radius: 5px 5px 2px 2px;
+  background: #c8102e;
+}
+.av7 em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--mut, #80868b);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.av7 .v {
+  font-size: 12px;
+  font-weight: 700;
+}
+.avs em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--mut, #80868b);
+  margin-left: 4px;
+}
+.avk {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.avk > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px;
+  text-align: center;
+}
+.avk b {
+  display: block;
+  font-size: 22px;
+}
+.avk span {
+  font-size: 12px;
+  color: var(--mut, #80868b);
+}
+.avr {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.avr > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px 70px;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.avr > div:first-child {
+  border-top: 0;
+}
+.avr .avrh {
+  background: var(--card);
+  font-size: 12px;
+  color: var(--mut, #80868b);
+  font-weight: 700;
+}
+.avr b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.avr b.o {
+  color: #d93025;
+}
+.avr span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.avrh span:not(:first-child) {
+  text-align: right;
+}

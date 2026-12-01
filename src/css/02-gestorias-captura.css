@@ -1,0 +1,112 @@
+#cloc {
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 8px 0 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+#cloc.ok {
+  border-color: #1a9d2b55;
+  background: #1a9d2b12;
+}
+#cloc.bad {
+  border-color: #d9302555;
+  background: #d9302512;
+}
+#cloc.busy {
+  border-color: #f2990055;
+  background: #f2990012;
+}
+#cloc .cl1 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#cloc .cl1 > .ic {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  flex: none;
+}
+#cloc.ok .cl1 > .ic {
+  color: #1a9d2b;
+}
+#cloc.bad .cl1 > .ic {
+  color: #d93025;
+}
+#cloc.busy .cl1 > .ic {
+  color: #f29900;
+  animation: clp 1s ease-in-out infinite;
+}
+@keyframes clp {
+  50% {
+    opacity: 0.3;
+  }
+}
+#cloc .cl2 {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+#cloc .cl2 button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+#cloc .cl2 .ic {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+#pick {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+#pick .pk-pin {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -100%);
+  color: #d93025;
+  filter: drop-shadow(0 3px 4px #0006);
+}
+#pick .pk-pin .ic {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  stroke-width: 2.4;
+}
+#pick .pk-bar {
+  pointer-events: auto;
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(env(safe-area-inset-bottom) + 90px);
+  background: var(--card);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 6px 24px #0004;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#pick .pk-bar .row {
+  display: flex;
+  gap: 8px;
+}
+#pick .pk-bar .btn {
+  flex: 1;
+}

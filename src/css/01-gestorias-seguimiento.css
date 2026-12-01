@@ -1,0 +1,253 @@
+#sg .sghd {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 2px 0 10px;
+}
+#sg .sgic {
+  width: 46px;
+  height: 46px;
+  border-radius: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex: none;
+}
+#sg .sgic .ic {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+#sg .sgt {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.sgst {
+  display: flex;
+  margin: 10px 0 12px;
+  gap: 2px;
+}
+.sgs {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--mut, #80868b);
+  position: relative;
+}
+.sgs i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  margin-bottom: 5px;
+}
+.sgs.done i,
+.sgs.cur i {
+  background: var(--c);
+}
+.sgs.cur span {
+  color: var(--c);
+  font-weight: 800;
+}
+.sgs.done span {
+  color: var(--fg);
+}
+.sgst.np {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #80868b22;
+  color: #5f6368;
+  font-weight: 700;
+  font-size: 14px;
+}
+#sg .sgbox {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 8px 0;
+}
+.sgdesc {
+  font-size: 15px;
+  margin: 4px 0;
+}
+.sgdesc.big {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+#sg .sgrow {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+#sg .sgrow > .ic {
+  margin: 2px 0 0;
+  flex: none;
+  color: var(--b);
+}
+#sg .sgh {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mut, #80868b);
+  margin: 16px 2px 4px;
+}
+#sg .sgform label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut, #80868b);
+  margin: 4px 0 8px;
+}
+#sg .sgform select,
+#sg .sgform input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  font: inherit;
+  font-size: 16px;
+  padding: 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+}
+#sg .sg2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#sg select.need {
+  border-color: #d93025;
+  box-shadow: 0 0 0 3px #d9302533;
+}
+#sg textarea {
+  box-sizing: border-box;
+}
+#sg .chips button .ic {
+  width: 16px;
+  height: 16px;
+}
+#sg .sgalert {
+  background: #d9302518;
+  color: #b3261e;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sgtl {
+  position: relative;
+  margin: 6px 0 10px;
+}
+.sgi {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  position: relative;
+}
+.sgi:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 38px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--line);
+}
+.sgi > i {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--c);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.sgi > i .ic {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.sgi b {
+  font-size: 15px;
+}
+.sgi > div {
+  min-width: 0;
+  flex: 1;
+}
+#sg .sgacts a,
+#sg .sgacts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#sg .sgacts .ic {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+.sgcard {
+  cursor: pointer;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sgcard .h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.sgcard .sgst {
+  margin: 8px 0 6px;
+}
+.sgcard .sgs span {
+  font-size: 10px;
+}
+.sgmeta .ic {
+  width: 13px;
+  height: 13px;
+  margin: 0 2px 0 4px;
+  vertical-align: -2px;
+}
+.sgfoot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--mut, #80868b);
+  margin-top: 4px;
+}
+.sgfoot .ic {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+}
+.sglast {
+  font-size: 13px;
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sglast .ic {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+}
