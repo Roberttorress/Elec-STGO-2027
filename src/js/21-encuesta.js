@@ -5,6 +5,18 @@ var ENC = null,
   ENC_K = 'stgo27_enck';
 const ENC_COL = { pp: '#c8102e', mo: '#8a1538', mc: '#f07d00', ot: '#9e9e9e' },
   ENC_CON = ['#e7ecf5', '#b9c8e6', '#7d9bd1', '#4067b3', '#203f86'];
+/* escala por ventaja de Jorge / PRI-PAN, con tonos bien distintos entre sí */
+const ENC_V = [
+  ['v3', '#7a0019', 'Gana por 30+'],
+  ['v2', '#d7263d', 'Gana por 15–30'],
+  ['v1', '#ff8fa0', 'Gana por 5–15'],
+  ['v0', '#ffd23f', 'Ventaja menor a 5'],
+  ['emp', '#8a94a6', 'Empate'],
+  ['mo', '#5b2a86', 'Gana Morena'],
+  ['mc', '#f07d00', 'Gana MC'],
+];
+const encBanda = (j, k) => (Math.abs(j) < 0.05 ? 'emp' : j < 0 ? k : j >= 30 ? 'v3' : j >= 15 ? 'v2' : j >= 5 ? 'v1' : 'v0');
+const encColB = (b) => ENC_V.find((v) => v[0] === b)[1];
 const encMode = () => (/^(int|con|e[1-4])$/.test(S.prefs.encM || '') ? S.prefs.encM : 'int');
 /* escenario n (0-3): quién va adelante y por cuánto */
 function encEsc(r, i) {
@@ -113,14 +125,15 @@ lyData = function () {
     if (md === 'con') {
       const v = r.con[0],
         i = v >= 70 ? 4 : v >= 55 ? 3 : v >= 40 ? 2 : v >= 25 ? 1 : 0;
-      add(x.s, ENC_CON[i], 0.74, 'c' + i, Math.round(v) + '%');
+      add(x.s, ENC_CON[i], 0.85, 'c' + i, Math.round(v) + '%');
     } else if (md[0] === 'e') {
       const E = encEsc(r, +md[1] - 1),
-        emp = Math.abs(E.j) < 0.05;
-      add(x.s, emp ? '#8a94a6' : ENC_COL[E.k], emp ? 0.45 : 0.2 + (Math.min(E.m, 50) / 50) * 0.42, emp ? 'emp' : E.k, (E.j > 0 ? '+' : '') + Math.round(E.j));
+        b = encBanda(E.j, E.k);
+      add(x.s, encColB(b), 0.78, b, (E.j > 0 ? '+' : '') + Math.round(E.j));
     } else {
-      const L = encLider(r);
-      add(x.s, ENC_COL[L.k], 0.2 + (Math.min(L.m, 50) / 50) * 0.42, L.k, Math.round(r.q3[0]) + '%');
+      const L = encLider(r),
+        b = encBanda(L.k === 'pp' ? L.m : -L.m, L.k);
+      add(x.s, encColB(b), 0.78, b, '+' + Math.round(L.k === 'pp' ? L.m : -L.m));
     }
   });
   return (lyCache = { k: 'enc' + md + (ENC ? 1 : 0), m, cnt });
@@ -137,10 +150,13 @@ lyLegend = function () {
   if (!ENC) h += '<span>🔒 toca para abrir</span>';
   else if (md === 'con')
     h += '<span>Conocen a Jorge: menos</span><span class="lygr">' + ENC_CON.map((x) => '<i style="background:' + x + '"></i>').join('') + '</span><span>más</span>';
-  else if (md[0] === 'e') {
-    const nm = ENC.esc_n[+md[1] - 1].split(' ');
-    h += '<span>Esc. ' + md[1] + '</span>' + chip(ENC_COL.pp, 'Jorge ' + (c.pp || 0)) + (c.mo ? chip(ENC_COL.mo, nm[nm.length - 1] + ' ' + c.mo) : '') + (c.mc ? chip(ENC_COL.mc, 'Cavazos ' + c.mc) : '') + (c.emp ? chip('#8a94a6', 'Empate ' + c.emp) : '');
-  } else h += chip(ENC_COL.pp, 'PRI-PAN ' + (c.pp || 0)) + (c.mo ? chip(ENC_COL.mo, 'Morena ' + c.mo) : '') + (c.mc ? chip(ENC_COL.mc, 'MC ' + c.mc) : '');
+  else {
+    if (md[0] === 'e') h += '<span>Esc. ' + md[1] + ' · ventaja de Jorge</span>';
+    else h += '<span>Ventaja PRI-PAN</span>';
+    ENC_V.forEach((v) => {
+      if (c[v[0]]) h += chip(v[1], v[2] + ' ' + c[v[0]]);
+    });
+  }
   if (ENC && c.sin) h += chip('#b9bec7', 'Sin datos ' + c.sin);
   el.innerHTML = h;
 };
