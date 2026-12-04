@@ -3,16 +3,17 @@
    Modos: intención por alianza · conocimiento de Jorge · escenarios 1 a 4 (quién va adelante y por cuánto). Al tocar una sección se ven los datos de la encuesta. */
 var ENC = null,
   ENC_K = 'stgo27_enck';
-const ENC_COL = { pp: '#c8102e', mo: '#8a1538', mc: '#f07d00', ot: '#9e9e9e' },
+/* colores de candidatos en la encuesta: Jorge verde, Morena vino, Arturo Cavazos naranja */
+const ENC_COL = { pp: '#1e8e3e', mo: '#7b1e3a', mc: '#f07d00', ot: '#9e9e9e' },
   ENC_CON = ['#e7ecf5', '#b9c8e6', '#7d9bd1', '#4067b3', '#203f86'];
 /* escala por ventaja de Jorge / PRI-PAN, con tonos bien distintos entre sí */
 const ENC_V = [
-  ['v3', '#7a0019', 'Gana por 30+'],
-  ['v2', '#d7263d', 'Gana por 15–30'],
-  ['v1', '#ff8fa0', 'Gana por 5–15'],
+  ['v3', '#0b5d1e', 'Gana por 30+'],
+  ['v2', '#1e8e3e', 'Gana por 15–30'],
+  ['v1', '#86c995', 'Gana por 5–15'],
   ['v0', '#ffd23f', 'Ventaja menor a 5'],
   ['emp', '#8a94a6', 'Empate'],
-  ['mo', '#5b2a86', 'Gana Morena'],
+  ['mo', '#7b1e3a', 'Gana Morena'],
   ['mc', '#f07d00', 'Gana MC'],
 ];
 const encBanda = (j, k) => (Math.abs(j) < 0.05 ? 'emp' : j < 0 ? k : j >= 30 ? 'v3' : j >= 15 ? 'v2' : j >= 5 ? 'v1' : 'v0');
@@ -132,7 +133,7 @@ const PEL_F = {
   ind: ['Indecisos', null],
 };
 LYS.push(['pel', 'Índice de peligro', 'Todos los factores de la encuesta en un número por sección · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#1a9d2b,#ffd23f,#f29900,#d93025,#7a0019)']);
-LYS.push(['enc', 'Encuesta nov 2026', 'Intención de voto y conocimiento de Jorge · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#c8102e 0 40%,#4067b3 40% 70%,#f29900 70%)']);
+LYS.push(['enc', 'Encuesta nov 2026', 'Intención de voto y conocimiento de Jorge · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#1e8e3e 0 40%,#7b1e3a 40% 70%,#f07d00 70%)']);
 const _lyData21 = lyData;
 lyData = function () {
   if (LY() === 'pel') {
@@ -439,8 +440,8 @@ function pelEsc(r) {
     .map((e, i) => {
       const bad = e[0] <= Math.max(e[1], e[2]),
         seg = [
-          [e[0], '#c8102e', '#fff'],
-          [e[1], '#5b2a86', '#fff'],
+          [e[0], '#1e8e3e', '#fff'],
+          [e[1], '#7b1e3a', '#fff'],
           [e[2], '#f07d00', '#2b1500'],
           [e[3], '#d5d9e0', '#3b4250'],
         ]
@@ -494,7 +495,7 @@ function encPopPel(x, r, cab, p) {
       .join('') +
     '<div class="pelh">Los 4 escenarios</div>' +
     pelEsc(r) +
-    '<div class="pelleg"><span><i style="background:#c8102e"></i>Jorge</span><span><i style="background:#5b2a86"></i>Morena-PT-PVEM</span><span><i style="background:#f07d00"></i>Cavazos</span><span><i style="background:#d5d9e0"></i>No sabe</span></div>' +
+    '<div class="pelleg"><span><i style="background:#1e8e3e"></i>Jorge</span><span><i style="background:#7b1e3a"></i>Morena-PT-PVEM</span><span><i style="background:#f07d00"></i>Cavazos</span><span><i style="background:#d5d9e0"></i>No sabe</span></div>' +
     '<button class="btn sec pelmas" id="pelmas">Ver todo el detalle</button>' +
     '<div class="ppd" id="peldet" hidden>' +
     fs
@@ -564,9 +565,9 @@ function encGeneral() {
     '</div>' +
     encBloque(g, true) +
     '<div class="vr-h">Gobernador · escenario 1</div>' +
-    gb[1].map((v, i) => encBar(gb[0][i], v, ['#c8102e', '#f07d00', '#8a1538', '#c7c7c7'][i])).join('') +
+    gb[1].map((v, i) => encBar(gb[0][i], v, ['#1e8e3e', '#f07d00', '#7b1e3a', '#c7c7c7'][i])).join('') +
     '<div class="vr-h">Gobernador · escenario 2</div>' +
-    gb[3].map((v, i) => encBar(gb[2][i], v, ['#c8102e', '#8a1538', '#f07d00', '#c7c7c7'][i])).join('') +
+    gb[3].map((v, i) => encBar(gb[2][i], v, ['#1e8e3e', '#7b1e3a', '#f07d00', '#c7c7c7'][i])).join('') +
     '<button class="btn sec" id="encx" style="margin-top:12px">Cerrar</button>';
   $('modal').style.display = 'flex';
   $('mbox').scrollTop = 0;
