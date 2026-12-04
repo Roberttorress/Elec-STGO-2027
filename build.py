@@ -49,7 +49,9 @@ def datos_js():
     cc = {}
     for g in casi: cc[str(g[0])] = cc.get(str(g[0]), 0) + len(g[6])
     org = {'cas': {k: cc.get(str(k), v) for k, v in O['cas'].items()}, 'zones': [{'n': zonas[i], 'secs': z['secs']} for i, z in enumerate(O['zones'])]}
-    return 'window.__D=' + J({'org': org, 'casi': casi, 'days': days, 'merc': merc, 'NT': NT, 'secs': secs, 'seg': sg, 'outer': enc(outer)}) + ';'
+    encf = DATOS + 'encuesta_cifrada.json'
+    cif = ('window.__ENC=' + J(json.load(open(encf))) + ';') if os.path.exists(encf) else ''
+    return cif + 'window.__D=' + J({'org': org, 'casi': casi, 'days': days, 'merc': merc, 'NT': NT, 'secs': secs, 'seg': sg, 'outer': enc(outer)}) + ';'
 
 
 def minificar(texto, tipo):

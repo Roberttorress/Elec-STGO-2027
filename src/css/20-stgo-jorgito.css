@@ -3,3 +3,6 @@
 .dv-arm { transform-origin: 226px 198px; }
 .dv-eye { transform-origin: 166px 120px; }
 .dv-sp { transform-origin: 255px 158px; }
+/* capa Encuesta nov 2026 */
+.encmd { margin: -2px 0 10px; padding: 8px 10px; border-radius: 12px; background: var(--accbg); }
+.encmd .chips { display: flex; flex-wrap: wrap; gap: 6px; }

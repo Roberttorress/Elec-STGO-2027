@@ -1,0 +1,343 @@
+/* Capa "Encuesta nov 2026" (Hora Cero, 11–14 nov 2026). Solo candidato y administradores.
+   Los datos vienen cifrados en data.js (window.__ENC); se abren con la clave de la encuesta, que se pide una vez por teléfono.
+   Modos: intención por alianza · conocimiento de Jorge · por dar a conocer. Al tocar una sección se ven los datos de la encuesta. */
+var ENC = null,
+  ENC_K = 'stgo27_enck';
+const ENC_COL = { pp: '#c8102e', mo: '#8a1538', mc: '#f07d00', ot: '#9e9e9e' },
+  ENC_CON = ['#e7ecf5', '#b9c8e6', '#7d9bd1', '#4067b3', '#203f86'],
+  ENC_DAR = ['#fde3c0', '#f9c27a', '#f29900', '#c96a00', '#8f3d00'];
+const encMode = () => S.prefs.encM || 'int';
+async function encAbrir(clave, guardar) {
+  if (!window.__ENC || !window.crypto || !crypto.subtle) return false;
+  try {
+    const E = window.__ENC,
+      b = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0)),
+      base = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(clave).trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']),
+      k = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(E.s), iterations: E.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']),
+      pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(E.iv) }, k, b(E.ct));
+    ENC = JSON.parse(new TextDecoder().decode(pt));
+    if (guardar)
+      try {
+        localStorage.setItem(ENC_K, String(clave).trim().toLowerCase());
+      } catch (e) {}
+    lyCache = null;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function encAuto() {
+  if (ENC || !fzBoss()) return;
+  let c = null;
+  try {
+    c = localStorage.getItem(ENC_K);
+  } catch (e) {}
+  if (c)
+    encAbrir(c, false).then((ok) => {
+      if (ok && LY() === 'enc') lyApply();
+    });
+}
+function encPedir(luego) {
+  $('mbox').innerHTML =
+    '<h2 style="margin:0 46px 4px 0">🔒 Encuesta nov 2026</h2><div class="mut" style="margin-bottom:10px">Los datos de la encuesta están cifrados. Escribe la clave de la encuesta (solo se pide una vez en este teléfono).</div>' +
+    '<input id="encpw" type="password" autocomplete="off" autocapitalize="none" placeholder="Clave de la encuesta" style="width:100%">' +
+    '<div id="encerr" class="mut" style="color:#d93025;margin-top:6px;min-height:18px"></div>' +
+    '<button class="btn" id="encok">Abrir</button><button class="btn sec" id="encno" style="margin-top:8px">Cancelar</button>';
+  $('modal').style.display = 'flex';
+  const ir = async () => {
+    $('encok').disabled = true;
+    const ok = await encAbrir($('encpw').value, true);
+    $('encok').disabled = false;
+    if (!ok) {
+      $('encerr').textContent = 'Clave incorrecta.';
+      return;
+    }
+    closeModal();
+    lyApply();
+    if (luego) luego();
+  };
+  $('encok').onclick = ir;
+  $('encpw').onkeydown = (e) => {
+    if (e.key === 'Enter') ir();
+  };
+  $('encno').onclick = closeModal;
+  setTimeout(() => $('encpw').focus(), 50);
+}
+const encSec = (s) => ENC && ENC.secs[String(s)];
+const encMarg = (n) => Math.round(98 / Math.sqrt(n));
+/* quién va adelante por alianza (P3) */
+function encLider(r) {
+  const v = [
+    ['pp', r.q3[0]],
+    ['mo', r.q3[1]],
+    ['mc', r.q3[2]],
+  ].sort((a, b) => b[1] - a[1]);
+  return { k: v[0][0], m: v[0][1] - v[1][1] };
+}
+/* escenarios donde Jorge no va primero */
+function encAlertas(r) {
+  const out = [];
+  r.esc.forEach((e, i) => {
+    const otro = Math.max(e[1], e[2]);
+    if (otro >= e[0]) out.push(i);
+  });
+  return out;
+}
+LYS.push(['enc', 'Encuesta nov 2026', 'Intención de voto y conocimiento de Jorge · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#c8102e 0 40%,#4067b3 40% 70%,#f29900 70%)']);
+const _lyData21 = lyData;
+lyData = function () {
+  if (LY() !== 'enc') return _lyData21();
+  if (lyCache && lyCache.k === 'enc' + encMode() + (ENC ? 1 : 0)) return lyCache;
+  const m = {},
+    cnt = {};
+  const add = (s, c, a, g, sub) => {
+    m[s] = [c, a, sub];
+    cnt[g] = (cnt[g] || 0) + 1;
+  };
+  const md = encMode();
+  const dar = {};
+  if (ENC && md === 'dar') SECS.forEach((x) => {
+    const r = encSec(x.s);
+    if (r) dar[x.s] = Math.round((x.ln * (100 - r.con[0])) / 100);
+  });
+  const DV = Object.values(dar).sort((a, b) => a - b),
+    qd = (p) => DV[Math.min(DV.length - 1, Math.floor(DV.length * p))],
+    TD = DV.length ? [qd(0.2), qd(0.4), qd(0.6), qd(0.8)] : [];
+  SECS.forEach((x) => {
+    const r = encSec(x.s);
+    if (!r) {
+      add(x.s, '#b9bec7', 0.12, 'sin', ENC ? 's/d' : '');
+      return;
+    }
+    if (md === 'con') {
+      const v = r.con[0],
+        i = v >= 70 ? 4 : v >= 55 ? 3 : v >= 40 ? 2 : v >= 25 ? 1 : 0;
+      add(x.s, ENC_CON[i], 0.74, 'c' + i, Math.round(v) + '%');
+    } else if (md === 'dar') {
+      const v = dar[x.s],
+        i = TD.filter((t) => v >= t).length;
+      add(x.s, ENC_DAR[i], 0.74, 'd' + i, fmt(v));
+    } else {
+      const L = encLider(r);
+      add(x.s, ENC_COL[L.k], 0.2 + (Math.min(L.m, 50) / 50) * 0.42, L.k, Math.round(r.q3[0]) + '%');
+    }
+  });
+  return (lyCache = { k: 'enc' + md + (ENC ? 1 : 0), m, cnt });
+};
+const _lyLegend21 = lyLegend;
+lyLegend = function () {
+  _lyLegend21();
+  const el = $('lylg');
+  if (!el || LY() !== 'enc' || (cur && !cur.test)) return;
+  const chip = (col, t) => '<span><i style="background:' + col + '"></i>' + t + '</span>',
+    md = encMode(),
+    c = lyData().cnt;
+  let h = '<b>' + svgIc('layers') + ' Encuesta nov 2026</b>';
+  if (!ENC) h += '<span>🔒 toca para abrir</span>';
+  else if (md === 'con')
+    h += '<span>Conocen a Jorge: menos</span><span class="lygr">' + ENC_CON.map((x) => '<i style="background:' + x + '"></i>').join('') + '</span><span>más</span>';
+  else if (md === 'dar')
+    h += '<span>Por dar a conocer: menos</span><span class="lygr">' + ENC_DAR.map((x) => '<i style="background:' + x + '"></i>').join('') + '</span><span>más</span>';
+  else h += chip(ENC_COL.pp, 'PRI-PAN ' + (c.pp || 0)) + (c.mo ? chip(ENC_COL.mo, 'Morena ' + c.mo) : '') + (c.mc ? chip(ENC_COL.mc, 'MC ' + c.mc) : '');
+  if (ENC && c.sin) h += chip('#b9bec7', 'Sin datos ' + c.sin);
+  el.innerHTML = h;
+};
+/* menú de capas: si la capa es la encuesta, agrega los modos y el resumen general */
+const _lyMenu21 = lyMenu;
+lyMenu = function () {
+  _lyMenu21();
+  const box = $('mbox'),
+    b = box.querySelector('.lyopt[data-ly="enc"]');
+  if (!b) return;
+  b.onclick = () => {
+    S.prefs.layer = 'enc';
+    save();
+    if (!ENC) {
+      encPedir(() => lyMenu());
+      return;
+    }
+    lyApply();
+    lyMenu();
+  };
+  if (LY() !== 'enc' || !ENC) return;
+  const md = encMode(),
+    d = document.createElement('div');
+  d.className = 'encmd';
+  d.innerHTML =
+    '<div class="mut" style="margin:2px 0 6px">Pintar las secciones por:</div><div class="chips">' +
+    [
+      ['int', 'Intención de voto'],
+      ['con', 'Conocimiento de Jorge'],
+      ['dar', 'Por dar a conocer'],
+    ]
+      .map((a) => '<button data-em="' + a[0] + '" class="' + (md === a[0] ? 'on' : '') + '">' + a[1] + '</button>')
+      .join('') +
+    '</div><button class="btn sec" id="encgen" style="margin:8px 0 4px">📊 Ver resultado general de la encuesta</button>';
+  b.after(d);
+  d.querySelectorAll('[data-em]').forEach(
+    (x) =>
+      (x.onclick = () => {
+        S.prefs.encM = x.dataset.em;
+        save();
+        lyApply();
+        lyMenu();
+      }),
+  );
+  $('encgen').onclick = encGeneral;
+};
+/* barras reutilizando el estilo de la ficha de resultados */
+function encBar(t, v, col, sub) {
+  return (
+    '<div class="vr"><div class="vr-t"><span>' +
+    t +
+    '</span><b>' +
+    v.toFixed(1) +
+    '%</b></div><div class="vr-b"><i style="width:' +
+    Math.min(100, v) +
+    '%;background:' +
+    col +
+    '"></i></div>' +
+    (sub ? '<div class="vr-s">' + sub + '</div>' : '') +
+    '</div>'
+  );
+}
+function encBloque(r, gen) {
+  const esc1 = r.esc[0],
+    nm = ENC.esc_n,
+    opB = r.op[0] + r.op[1];
+  let h =
+    '<div class="vr-h">¿Por cuál partido o alianza votaría?</div>' +
+    encBar('PRI-PAN', r.q3[0], ENC_COL.pp) +
+    encBar('Morena-PT-PVEM', r.q3[1], ENC_COL.mo) +
+    encBar('Movimiento Ciudadano', r.q3[2], ENC_COL.mc) +
+    encBar('Otro', r.q3[3], '#9e9e9e') +
+    encBar('Ninguno / no sé', r.q3[4], '#c7c7c7');
+  r.esc.forEach((e, i) => {
+    if (!gen && i > 0) return;
+    h +=
+      '<div class="vr-h">' +
+      (i === 0 ? 'Si hoy fuera la elección (escenario 1)' : 'Escenario ' + (i + 1)) +
+      '</div>' +
+      encBar('Jorge Espronceda', e[0], ENC_COL.pp) +
+      encBar(nm[i] + ' (Morena-PT-PVEM)', e[1], ENC_COL.mo) +
+      encBar('Arturo Cavazos (MC)', e[2], ENC_COL.mc) +
+      encBar('No sabe / no contestó', e[3], '#c7c7c7');
+  });
+  if (!gen)
+    h +=
+      '<div class="vr-s" style="margin-top:4px">Otros escenarios · Jorge: ' +
+      r.esc
+        .slice(1)
+        .map((e, i) => {
+          const riv = e[1] >= e[2] ? [nm[i + 1].split(' ')[0], e[1]] : ['Cavazos', e[2]];
+          return e[0].toFixed(0) + '% vs ' + riv[0] + ' ' + riv[1].toFixed(0) + '%';
+        })
+        .join(' · ') +
+      '</div>';
+  h +=
+    '<div class="vr-h">¿Conoce a Jorge Espronceda?</div>' +
+    encBar('Lo conoce', r.con[0], '#4067b3') +
+    encBar('Ha oído hablar de él', r.con[1], '#7d9bd1') +
+    encBar('No lo conoce', r.con[2], '#c7c7c7', 'Opinión de quienes lo conocen: ' + opB.toFixed(0) + '% buena o muy buena · ' + r.op[2].toFixed(0) + '% regular · ' + (r.op[3] + r.op[4]).toFixed(0) + '% mala') +
+    '<div class="vr-h">¿Por cuál nunca votaría?</div>' +
+    encBar('PRI-PAN', r.q4[0], ENC_COL.pp) +
+    encBar('Morena-PT-PVEM', r.q4[1], ENC_COL.mo) +
+    encBar('Movimiento Ciudadano', r.q4[2], ENC_COL.mc) +
+    '<div class="vr-h">Gestión del alcalde David de la Peña</div>' +
+    encBar('Aprueba', r.q1[0], '#1a9d2b') +
+    encBar('Desaprueba', r.q1[1], '#d93025');
+  return h;
+}
+const _showPop21 = showPop;
+showPop = function (x) {
+  if (!x || LY() !== 'enc' || !ENC) return _showPop21(x);
+  const p = $('pop'),
+    r = encSec(x.s);
+  p.style.display = 'block';
+  const cab =
+    '<div class="pph"><div><b>Sección ' +
+    pad(x.s) +
+    '</b><span>' +
+    esc((x.col || '').split(',')[0].trim()) +
+    '</span></div><button class="x" aria-label="Cerrar" onclick="$(\'pop\').style.display=\'none\';sel=null;reqDraw()">✕</button></div>';
+  if (!r) {
+    p.innerHTML =
+      cab +
+      '<div class="ppw">Sin datos de encuesta en esta sección</div><div class="vr-s" style="padding:0 2px 8px">La encuesta de noviembre no levantó entrevistas aquí (secciones de la sierra 2106, 2107 y 2108).</div>';
+    return;
+  }
+  const L = encLider(r),
+    al = encAlertas(r),
+    nomL = { pp: 'PRI-PAN', mo: 'Morena-PT-PVEM', mc: 'MC' }[L.k],
+    p24 = x.tot ? ((100 * x.fyc) / x.tot).toFixed(1) : '—';
+  p.innerHTML =
+    cab +
+    '<div class="ppw"><span class="sem" style="background:' +
+    ENC_COL[L.k] +
+    '"></span><b>' +
+    nomL +
+    '</b> adelante por ' +
+    L.m.toFixed(1) +
+    ' pts</div>' +
+    '<div class="ppk"><div><b>' +
+    r.esc[0][0].toFixed(0) +
+    '%</b><span>Jorge (esc. 1)</span></div><div><b>' +
+    r.con[0].toFixed(0) +
+    '%</b><span>lo conoce</span></div><div><b>' +
+    fmt(Math.round((x.ln * (100 - r.con[0])) / 100)) +
+    '</b><span>por dar a conocer</span></div></div>' +
+    (al.length
+      ? '<div class="ppl"><div>⚠️<span>Jorge no va primero en ' +
+        (al.length === 1 ? 'el escenario ' : 'los escenarios ') +
+        al.map((i) => i + 1).join(', ') +
+        '</span></div></div>'
+      : '') +
+    (r.n < 30 ? '<div class="ppl"><div>ℹ️<span>Pocas entrevistas (' + r.n + '): tómalo como referencia</span></div></div>' : '') +
+    '<div class="ppd">' +
+    encBloque(r, false) +
+    '<div class="vr-f">En 2024 el PRI-PAN-PRD sacó ' +
+    p24 +
+    '% aquí.<br>Encuesta Hora Cero · 11–14 nov 2026 · ' +
+    r.n +
+    ' entrevistas en esta sección · margen aprox. ±' +
+    encMarg(r.n) +
+    ' pts</div></div>';
+  p.scrollTop = 0;
+};
+function encGeneral() {
+  const g = ENC.gen,
+    gb = g.gob;
+  $('mbox').innerHTML =
+    '<h2 style="margin:0 46px 2px 0">Encuesta nov 2026 · Santiago</h2><div class="mut" style="margin-bottom:8px">' +
+    esc(ENC.fuente) +
+    '</div>' +
+    encBloque(g, true) +
+    '<div class="vr-h">Gobernador · escenario 1</div>' +
+    gb[1].map((v, i) => encBar(gb[0][i], v, ['#c8102e', '#f07d00', '#8a1538', '#c7c7c7'][i])).join('') +
+    '<div class="vr-h">Gobernador · escenario 2</div>' +
+    gb[3].map((v, i) => encBar(gb[2][i], v, ['#c8102e', '#8a1538', '#f07d00', '#c7c7c7'][i])).join('') +
+    '<button class="btn sec" id="encx" style="margin-top:12px">Cerrar</button>';
+  $('modal').style.display = 'flex';
+  $('mbox').scrollTop = 0;
+  $('encx').onclick = closeModal;
+}
+/* la simbología de la encuesta bloqueada pide la clave al tocarla */
+document.addEventListener(
+  'click',
+  (e) => {
+    if (e.target.closest && e.target.closest('#lylg') && LY() === 'enc' && !ENC) {
+      e.stopImmediatePropagation();
+      encPedir();
+    }
+  },
+  true,
+);
+/* los botones de capas guardaron el menú original al crearse: que usen el nuevo */
+if ($('lybtn')) $('lybtn').onclick = () => lyMenu();
+if ($('lylg')) $('lylg').onclick = () => lyMenu();
+const _lyApply21 = lyApply;
+lyApply = function () {
+  encAuto();
+  _lyApply21();
+};
+setTimeout(encAuto, 1200);
