@@ -272,15 +272,16 @@ function draw() {
   }
   if (!cur && drawOver) drawOver(s);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  if (view.z >= 13.3) {
-    const fs = Math.round(Math.min(13, 9 + (view.z - 13.3) * 1.8));
-    ctx.font = '600 ' + fs + 'px system-ui';
+  /* Santiago es grande: los números de sección se ven desde el municipio completo (en el centro, donde no caben, se muestran al acercar) */
+  if (view.z >= 9.5) {
+    const fs = Math.round(Math.max(10, Math.min(14, 10 + (view.z - 10.5) * 1.2)));
+    ctx.font = '700 ' + fs + 'px system-ui';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineWidth = 3;
     ctx.strokeStyle = dark() ? '#000c' : '#fffd';
     ctx.fillStyle = dark() ? '#eee' : '#222';
-    const sub = secSub && view.z >= 13.9 ? secSub : null,
+    const sub = secSub && view.z >= 12.4 ? secSub : null,
       taken = [],
       bw = fs * 2.6,
       bh = fs * (sub ? 2.3 : 1.25);
