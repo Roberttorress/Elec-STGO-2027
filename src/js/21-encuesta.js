@@ -55,7 +55,7 @@ function encAuto() {
   } catch (e) {}
   if (c)
     encAbrir(c, false).then((ok) => {
-      if (ok && LY() === 'enc') lyApply();
+      if (ok && /^(enc|pel)$/.test(LY())) lyApply();
     });
 }
 function encPedir(luego) {
@@ -104,9 +104,50 @@ function encAlertas(r) {
   });
   return out;
 }
+/* peor escenario de Jorge en una sección: el de menor ventaja */
+function encPeor(r) {
+  let w = null;
+  r.esc.forEach((e, i) => {
+    const E = encEsc(r, i);
+    if (!w || E.j < w.j) w = Object.assign(E, { i });
+  });
+  return w;
+}
+const PEL = [
+  ['p5', '#1a9d2b', 'Segura (30+)'],
+  ['p4', '#8cc63f', '15–30'],
+  ['p3', '#ffd23f', '5–15'],
+  ['p2', '#f29900', 'Cerrada (0–5)'],
+  ['p1', '#d93025', 'Empate o pierde'],
+  ['p0', '#7a0019', 'Pierde por 5+'],
+];
+const pelBanda = (j) => (j >= 30 ? 'p5' : j >= 15 ? 'p4' : j >= 5 ? 'p3' : j > 0.05 ? 'p2' : j > -5 ? 'p1' : 'p0');
+LYS.push(['pel', '¿Dónde peligra Jorge?', 'Su peor resultado en los 4 escenarios de la encuesta · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#1a9d2b,#ffd23f,#f29900,#d93025,#7a0019)']);
 LYS.push(['enc', 'Encuesta nov 2026', 'Intención de voto y conocimiento de Jorge · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#c8102e 0 40%,#4067b3 40% 70%,#f29900 70%)']);
 const _lyData21 = lyData;
 lyData = function () {
+  if (LY() === 'pel') {
+    if (lyCache && lyCache.k === 'pel' + (ENC ? 1 : 0)) return lyCache;
+    const m = {},
+      cnt = {};
+    SECS.forEach((x) => {
+      const r = encSec(x.s);
+      let b = 'sin',
+        c = '#b9bec7',
+        a = 0.12,
+        t = ENC ? 's/d' : '';
+      if (r) {
+        const w = encPeor(r);
+        b = pelBanda(w.j);
+        c = PEL.find((v) => v[0] === b)[1];
+        a = 0.8;
+        t = (w.j > 0 ? '+' : '') + Math.round(w.j) + ' · e' + (w.i + 1);
+      }
+      m[x.s] = [c, a, t];
+      cnt[b] = (cnt[b] || 0) + 1;
+    });
+    return (lyCache = { k: 'pel' + (ENC ? 1 : 0), m, cnt });
+  }
   if (LY() !== 'enc') return _lyData21();
   if (lyCache && lyCache.k === 'enc' + encMode() + (ENC ? 1 : 0)) return lyCache;
   const m = {},
@@ -142,7 +183,23 @@ const _lyLegend21 = lyLegend;
 lyLegend = function () {
   _lyLegend21();
   const el = $('lylg');
-  if (!el || LY() !== 'enc' || (cur && !cur.test)) return;
+  if (!el || (cur && !cur.test)) return;
+  if (LY() === 'pel') {
+    const c = lyData().cnt,
+      chip = (col, t) => '<span><i style="background:' + col + '"></i>' + t + '</span>';
+    let h = '<b>' + svgIc('layers') + ' ¿Dónde peligra Jorge?</b>';
+    if (!ENC) h += '<span>🔒 toca para abrir</span>';
+    else {
+      h += '<span>Peor escenario:</span>';
+      PEL.forEach((v) => {
+        if (c[v[0]]) h += chip(v[1], v[2] + ' ' + c[v[0]]);
+      });
+      if (c.sin) h += chip('#b9bec7', 'Sin datos ' + c.sin);
+    }
+    el.innerHTML = h;
+    return;
+  }
+  if (LY() !== 'enc') return;
   const chip = (col, t) => '<span><i style="background:' + col + '"></i>' + t + '</span>',
     md = encMode(),
     c = lyData().cnt;
@@ -165,7 +222,19 @@ const _lyMenu21 = lyMenu;
 lyMenu = function () {
   _lyMenu21();
   const box = $('mbox'),
-    b = box.querySelector('.lyopt[data-ly="enc"]');
+    b = box.querySelector('.lyopt[data-ly="enc"]'),
+    bp = box.querySelector('.lyopt[data-ly="pel"]');
+  if (bp)
+    bp.onclick = () => {
+      S.prefs.layer = 'pel';
+      save();
+      if (!ENC) {
+        encPedir(() => lyMenu());
+        return;
+      }
+      lyApply();
+      closeModal();
+    };
   if (!b) return;
   b.onclick = () => {
     S.prefs.layer = 'enc';
@@ -273,7 +342,7 @@ function encBloque(r, gen, ei) {
 }
 const _showPop21 = showPop;
 showPop = function (x) {
-  if (!x || LY() !== 'enc' || !ENC) return _showPop21(x);
+  if (!x || !/^(enc|pel)$/.test(LY()) || !ENC) return _showPop21(x);
   const p = $('pop'),
     r = encSec(x.s);
   p.style.display = 'block';
@@ -289,7 +358,7 @@ showPop = function (x) {
       '<div class="ppw">Sin datos de encuesta en esta sección</div><div class="vr-s" style="padding:0 2px 8px">La encuesta de noviembre no levantó entrevistas aquí (secciones de la sierra 2106, 2107 y 2108).</div>';
     return;
   }
-  const md = encMode(),
+  const md = LY() === 'pel' ? 'e' + (encPeor(r).i + 1) : encMode(),
     ei = md[0] === 'e' ? +md[1] - 1 : 0,
     EJ = encEsc(r, ei),
     L = encLider(r),
@@ -306,6 +375,7 @@ showPop = function (x) {
       : Math.abs(EJ.j) < 0.05
         ? '<b>Empate</b> en el escenario ' + (ei + 1)
         : '<b>' + { pp: 'Jorge', mo: ENC.esc_n[ei], mc: 'Arturo Cavazos' }[EJ.k] + '</b> adelante por ' + EJ.m.toFixed(1) + ' pts · escenario ' + (ei + 1)) +
+    (LY() === 'pel' ? ' <span class="mut">(su peor escenario aquí)</span>' : '') +
     '</div>' +
     '<div class="ppk"><div><b>' +
     r.esc[ei][0].toFixed(0) +
@@ -356,7 +426,7 @@ function encGeneral() {
 document.addEventListener(
   'click',
   (e) => {
-    if (e.target.closest && e.target.closest('#lylg') && LY() === 'enc' && !ENC) {
+    if (e.target.closest && e.target.closest('#lylg') && /^(enc|pel)$/.test(LY()) && !ENC) {
       e.stopImmediatePropagation();
       encPedir();
     }
