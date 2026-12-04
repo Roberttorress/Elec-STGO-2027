@@ -113,16 +113,24 @@ function encPeor(r) {
   });
   return w;
 }
+/* Índice de peligro (0–100), calculado fuera de la app con tools/stgo_indice_peligro.py y guardado cifrado en r.pel */
 const PEL = [
-  ['p5', '#1a9d2b', 'Segura (30+)'],
-  ['p4', '#8cc63f', '15–30'],
-  ['p3', '#ffd23f', '5–15'],
-  ['p2', '#f29900', 'Cerrada (0–5)'],
-  ['p1', '#d93025', 'Empate o pierde'],
-  ['p0', '#7a0019', 'Pierde por 5+'],
+  ['p4', '#7a0019', 'Muy alto (45+)'],
+  ['p3', '#d93025', 'Alto (35–45)'],
+  ['p2', '#f29900', 'Medio (25–35)'],
+  ['p1', '#ffd23f', 'Moderado (15–25)'],
+  ['p0', '#1a9d2b', 'Bajo (<15)'],
 ];
-const pelBanda = (j) => (j >= 30 ? 'p5' : j >= 15 ? 'p4' : j >= 5 ? 'p3' : j > 0.05 ? 'p2' : j > -5 ? 'p1' : 'p0');
-LYS.push(['pel', '¿Dónde peligra Jorge?', 'Su peor resultado en los 4 escenarios de la encuesta · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#1a9d2b,#ffd23f,#f29900,#d93025,#7a0019)']);
+const pelBanda = (v) => (v >= 45 ? 'p4' : v >= 35 ? 'p3' : v >= 25 ? 'p2' : v >= 15 ? 'p1' : 'p0');
+const pelNivel = (v) => ({ p4: 'Muy alto', p3: 'Alto', p2: 'Medio', p1: 'Moderado', p0: 'Bajo' })[pelBanda(v)];
+const PEL_F = {
+  caida: ['Caída contra 2024', (v) => (v.caida > 0 ? 'PRI-PAN ' + v.p24.toFixed(0) + '% en 2024 → ' + (v.p24 - v.caida).toFixed(0) + '% hoy' : 'No cayó contra 2024')],
+  noc: ['No conocen a Jorge', null],
+  riv: ['Rival conocido y bien visto', (v) => v.riv + ': lo ubica ' + v.rivc + '% · buena opinión ' + v.rivo + '%'],
+  rech: ['Rechazo a PRI-PAN', null],
+  ind: ['Indecisos', null],
+};
+LYS.push(['pel', 'Índice de peligro', 'Todos los factores de la encuesta en un número por sección · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#1a9d2b,#ffd23f,#f29900,#d93025,#7a0019)']);
 LYS.push(['enc', 'Encuesta nov 2026', 'Intención de voto y conocimiento de Jorge · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#c8102e 0 40%,#4067b3 40% 70%,#f29900 70%)']);
 const _lyData21 = lyData;
 lyData = function () {
@@ -136,12 +144,11 @@ lyData = function () {
         c = '#b9bec7',
         a = 0.12,
         t = ENC ? 's/d' : '';
-      if (r) {
-        const w = encPeor(r);
-        b = pelBanda(w.j);
+      if (r && r.pel) {
+        b = pelBanda(r.pel.i);
         c = PEL.find((v) => v[0] === b)[1];
         a = 0.8;
-        t = (w.j > 0 ? '+' : '') + Math.round(w.j) + ' · e' + (w.i + 1);
+        t = String(r.pel.i);
       }
       m[x.s] = [c, a, t];
       cnt[b] = (cnt[b] || 0) + 1;
@@ -187,10 +194,9 @@ lyLegend = function () {
   if (LY() === 'pel') {
     const c = lyData().cnt,
       chip = (col, t) => '<span><i style="background:' + col + '"></i>' + t + '</span>';
-    let h = '<b>' + svgIc('layers') + ' ¿Dónde peligra Jorge?</b>';
+    let h = '<b>' + svgIc('layers') + ' Índice de peligro</b>';
     if (!ENC) h += '<span>🔒 toca para abrir</span>';
     else {
-      h += '<span>Peor escenario:</span>';
       PEL.forEach((v) => {
         if (c[v[0]]) h += chip(v[1], v[2] + ' ' + c[v[0]]);
       });
@@ -358,7 +364,8 @@ showPop = function (x) {
       '<div class="ppw">Sin datos de encuesta en esta sección</div><div class="vr-s" style="padding:0 2px 8px">La encuesta de noviembre no levantó entrevistas aquí (secciones de la sierra 2106, 2107 y 2108).</div>';
     return;
   }
-  const md = LY() === 'pel' ? 'e' + (encPeor(r).i + 1) : encMode(),
+  if (LY() === 'pel' && r.pel) return encPopPel(x, r, cab, p);
+  const md = encMode(),
     ei = md[0] === 'e' ? +md[1] - 1 : 0,
     EJ = encEsc(r, ei),
     L = encLider(r),
@@ -375,7 +382,6 @@ showPop = function (x) {
       : Math.abs(EJ.j) < 0.05
         ? '<b>Empate</b> en el escenario ' + (ei + 1)
         : '<b>' + { pp: 'Jorge', mo: ENC.esc_n[ei], mc: 'Arturo Cavazos' }[EJ.k] + '</b> adelante por ' + EJ.m.toFixed(1) + ' pts · escenario ' + (ei + 1)) +
-    (LY() === 'pel' ? ' <span class="mut">(su peor escenario aquí)</span>' : '') +
     '</div>' +
     '<div class="ppk"><div><b>' +
     r.esc[ei][0].toFixed(0) +
@@ -405,6 +411,60 @@ showPop = function (x) {
     ' pts</div></div>';
   p.scrollTop = 0;
 };
+function encPopPel(x, r, cab, p) {
+  const P = r.pel,
+    b = pelBanda(P.i),
+    col = PEL.find((v) => v[0] === b)[1],
+    wi = P.w,
+    e = r.esc[wi],
+    riv = e[1] >= e[2] ? ENC.esc_n[wi] : 'Arturo Cavazos',
+    vals = { noc: r.con[2] + r.con[1], rech: r.q4[0], ind: r.q3[4] };
+  const fs = Object.keys(PEL_F)
+    .map((k) => [k, P.f[k]])
+    .sort((a, c) => c[1] - a[1]);
+  const fila = (k, v) => {
+    const d = PEL_F[k],
+      sub = d[1] ? d[1](P.v) : k === 'noc' ? r.con[2].toFixed(0) + '% no lo conoce · ' + r.con[1].toFixed(0) + '% solo ha oído' : k === 'rech' ? r.q4[0].toFixed(0) + '% nunca votaría por PRI-PAN' : r.q3[4].toFixed(0) + '% ninguno / no sé';
+    return encBar(d[0], v, v >= 70 ? '#d93025' : v >= 40 ? '#f29900' : '#9aa1ad', sub).replace(v.toFixed(1) + '%', v + '/100');
+  };
+  p.innerHTML =
+    cab +
+    '<div class="ppw"><span class="sem" style="background:' +
+    col +
+    '"></span><b>Peligro ' +
+    pelNivel(P.i).toLowerCase() +
+    '</b> · ' +
+    P.i +
+    ' de 100</div>' +
+    '<div class="ppk"><div><b>' +
+    Math.round(P.p[wi]) +
+    '%</b><span>prob. de perder</span></div><div><b>' +
+    P.frag +
+    '</b><span>fragilidad</span></div><div><b>' +
+    r.n +
+    '</b><span>entrevistas</span></div></div>' +
+    '<div class="ppl"><div>🎯<span>Peor escenario: ' +
+    (wi + 1) +
+    ' · Jorge ' +
+    e[0].toFixed(0) +
+    '% vs ' +
+    riv.split(' ')[0] +
+    ' ' +
+    Math.max(e[1], e[2]).toFixed(0) +
+    '%</span></div>' +
+    (r.n < 30 ? '<div>ℹ️<span>Pocas entrevistas: el modelo se apoya más en el resultado general</span></div>' : '') +
+    '</div>' +
+    '<div class="ppd"><div class="vr-h">Por qué (de más a menos)</div>' +
+    fs.map((f) => fila(f[0], f[1])).join('') +
+    '<div class="vr-h">Probabilidad de que Jorge no quede primero</div>' +
+    P.p.map((v, i) => encBar('Escenario ' + (i + 1) + ' · vs ' + ENC.esc_n[i].split(' ')[0] + '/Cavazos', v, v >= 25 ? '#d93025' : v >= 10 ? '#f29900' : '#1a9d2b')).join('') +
+    '<div class="vr-f">' +
+    esc(ENC.modelo || '') +
+    '<br>Encuesta Hora Cero · 11–14 nov 2026 · ' +
+    r.n +
+    ' entrevistas en esta sección.</div></div>';
+  p.scrollTop = 0;
+}
 function encGeneral() {
   const g = ENC.gen,
     gb = g.gob;
