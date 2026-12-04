@@ -224,6 +224,11 @@ function draw() {
     ctx.globalAlpha = 0.55;
     ctx.fill(sel.path);
     ctx.globalAlpha = 1;
+    if (typeof LY === 'function' && LY() === 'pel') {
+      ctx.strokeStyle = dark() ? '#fff' : '#15181d';
+      ctx.lineWidth = 2.6 / s;
+      ctx.stroke(sel.path);
+    }
   }
   if (hl)
     hl.forEach((x) => {

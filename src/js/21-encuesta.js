@@ -56,6 +56,7 @@ function encAuto() {
   if (c)
     encAbrir(c, false).then((ok) => {
       if (ok && /^(enc|pel)$/.test(LY())) lyApply();
+      pelStrip();
     });
 }
 function encPedir(luego) {
@@ -411,59 +412,148 @@ showPop = function (x) {
     ' pts</div></div>';
   p.scrollTop = 0;
 };
+/* Ficha del índice de peligro (diseño E: resumen arriba, detalle completo al tocar "Ver todo el detalle") */
+const PEL_TXT = {
+  caida: ['Caída contra 2024', (r, v) => (v.caida > 0 ? 'PRI-PAN ' + v.p24.toFixed(0) + '% → ' + (v.p24 - v.caida).toFixed(0) + '%' : 'no cayó')],
+  noc: ['No lo conocen', (r) => r.con[2].toFixed(0) + '% no lo conoce'],
+  riv: ['Rival fuerte', (r, v) => v.riv.split(' ')[0] + ': lo ubica ' + v.rivc + '%, le cae bien a ' + v.rivo + '%'],
+  rech: ['Rechazo a PRI-PAN', (r) => r.q4[0].toFixed(0) + '% nunca votaría'],
+  ind: ['Indecisos', (r) => r.q3[4].toFixed(0) + '% no sabe'],
+};
+function pelFila(k, val, r, v) {
+  const d = PEL_TXT[k];
+  return (
+    '<div class="pelf"><div><b>' +
+    d[0] +
+    '</b><span>' +
+    esc(d[1](r, v)) +
+    '</span></div><i><u style="width:' +
+    val +
+    '%;background:' +
+    (val >= 70 ? '#d93025' : val >= 40 ? '#f29900' : '#9aa1ad') +
+    '"></u></i></div>'
+  );
+}
+function pelEsc(r) {
+  return r.esc
+    .map((e, i) => {
+      const bad = e[0] <= Math.max(e[1], e[2]),
+        seg = [
+          [e[0], '#c8102e', '#fff'],
+          [e[1], '#5b2a86', '#fff'],
+          [e[2], '#f07d00', '#2b1500'],
+          [e[3], '#d5d9e0', '#3b4250'],
+        ]
+          .filter((q) => q[0] > 0)
+          .map((q) => '<u style="flex:' + q[0] + ';background:' + q[1] + ';color:' + q[2] + '">' + (q[0] >= 9 ? Math.round(q[0]) : '') + '</u>')
+          .join('');
+      return '<div class="pele' + (bad ? ' bad' : '') + '"><span>Esc. ' + (i + 1) + (bad ? ' ⚠' : '') + '</span><i title="vs ' + esc(ENC.esc_n[i]) + ' y Cavazos">' + seg + '</i></div>';
+    })
+    .join('');
+}
 function encPopPel(x, r, cab, p) {
   const P = r.pel,
     b = pelBanda(P.i),
     col = PEL.find((v) => v[0] === b)[1],
     wi = P.w,
-    e = r.esc[wi],
-    riv = e[1] >= e[2] ? ENC.esc_n[wi] : 'Arturo Cavazos',
-    vals = { noc: r.con[2] + r.con[1], rech: r.q4[0], ind: r.q3[4] };
-  const fs = Object.keys(PEL_F)
+    e = r.esc[wi];
+  const fs = Object.keys(PEL_TXT)
     .map((k) => [k, P.f[k]])
     .sort((a, c) => c[1] - a[1]);
-  const fila = (k, v) => {
-    const d = PEL_F[k],
-      sub = d[1] ? d[1](P.v) : k === 'noc' ? r.con[2].toFixed(0) + '% no lo conoce · ' + r.con[1].toFixed(0) + '% solo ha oído' : k === 'rech' ? r.q4[0].toFixed(0) + '% nunca votaría por PRI-PAN' : r.q3[4].toFixed(0) + '% ninguno / no sé';
-    return encBar(d[0], v, v >= 70 ? '#d93025' : v >= 40 ? '#f29900' : '#9aa1ad', sub).replace(v.toFixed(1) + '%', v + '/100');
-  };
+  const pr = Math.round(P.p[wi]);
   p.innerHTML =
-    cab +
-    '<div class="ppw"><span class="sem" style="background:' +
-    col +
-    '"></span><b>Peligro ' +
-    pelNivel(P.i).toLowerCase() +
-    '</b> · ' +
-    P.i +
-    ' de 100</div>' +
-    '<div class="ppk"><div><b>' +
-    Math.round(P.p[wi]) +
-    '%</b><span>prob. de perder</span></div><div><b>' +
-    P.frag +
-    '</b><span>fragilidad</span></div><div><b>' +
+    '<div class="pph"><div><b>Sección ' +
+    pad(x.s) +
+    '</b><span>' +
+    esc((x.col || '').split(',')[0].trim()) +
+    ' · ' +
     r.n +
-    '</b><span>entrevistas</span></div></div>' +
-    '<div class="ppl"><div>🎯<span>Peor escenario: ' +
-    (wi + 1) +
-    ' · Jorge ' +
+    ' entrevistas</span></div><div class="pelscore"><b style="color:' +
+    col +
+    '">' +
+    P.i +
+    '</b><span style="color:' +
+    col +
+    '">Peligro ' +
+    pelNivel(P.i).toLowerCase() +
+    '</span></div><button class="x" aria-label="Cerrar" onclick="$(\'pop\').style.display=\'none\';sel=null;reqDraw()">✕</button></div>' +
+    '<div class="ppk"><div><b>' +
+    (pr < 1 ? '<1' : pr) +
+    '%</b><span>prob. de perder</span></div><div><b>' +
     e[0].toFixed(0) +
-    '% vs ' +
-    riv.split(' ')[0] +
-    ' ' +
-    Math.max(e[1], e[2]).toFixed(0) +
-    '%</span></div>' +
-    (r.n < 30 ? '<div>ℹ️<span>Pocas entrevistas: el modelo se apoya más en el resultado general</span></div>' : '') +
-    '</div>' +
-    '<div class="ppd"><div class="vr-h">Por qué (de más a menos)</div>' +
-    fs.map((f) => fila(f[0], f[1])).join('') +
+    '%</b><span>Jorge (esc. ' +
+    (wi + 1) +
+    ')</span></div><div><b>' +
+    r.con[0].toFixed(0) +
+    '%</b><span>lo conoce</span></div></div>' +
+    (r.n < 30 ? '<div class="ppl"><div>ℹ️<span>Pocas entrevistas: el modelo se apoya más en el resultado general</span></div></div>' : '') +
+    '<div class="pelh">Por qué</div>' +
+    fs
+      .slice(0, 3)
+      .map((f) => pelFila(f[0], f[1], r, P.v))
+      .join('') +
+    '<div class="pelh">Los 4 escenarios</div>' +
+    pelEsc(r) +
+    '<div class="pelleg"><span><i style="background:#c8102e"></i>Jorge</span><span><i style="background:#5b2a86"></i>Morena-PT-PVEM</span><span><i style="background:#f07d00"></i>Cavazos</span><span><i style="background:#d5d9e0"></i>No sabe</span></div>' +
+    '<button class="btn sec pelmas" id="pelmas">Ver todo el detalle</button>' +
+    '<div class="ppd" id="peldet" hidden>' +
+    fs
+      .slice(3)
+      .map((f) => pelFila(f[0], f[1], r, P.v))
+      .join('') +
     '<div class="vr-h">Probabilidad de que Jorge no quede primero</div>' +
-    P.p.map((v, i) => encBar('Escenario ' + (i + 1) + ' · vs ' + ENC.esc_n[i].split(' ')[0] + '/Cavazos', v, v >= 25 ? '#d93025' : v >= 10 ? '#f29900' : '#1a9d2b')).join('') +
+    P.p.map((v, i) => encBar('Escenario ' + (i + 1) + ' · vs ' + ENC.esc_n[i].split(' ')[0] + ' y Cavazos', v, v >= 25 ? '#d93025' : v >= 10 ? '#f29900' : '#1a9d2b')).join('') +
+    encBloque(r, false, wi) +
     '<div class="vr-f">' +
     esc(ENC.modelo || '') +
     '<br>Encuesta Hora Cero · 11–14 nov 2026 · ' +
     r.n +
     ' entrevistas en esta sección.</div></div>';
+  $('pelmas').onclick = () => {
+    const d = $('peldet');
+    d.hidden = !d.hidden;
+    $('pelmas').textContent = d.hidden ? 'Ver todo el detalle' : 'Ocultar detalle';
+  };
   p.scrollTop = 0;
+}
+/* franja "Atender primero" sobre el mapa: las 5 secciones con más peligro */
+function pelStrip() {
+  let el = $('pelstrip');
+  const ok = LY() === 'pel' && ENC && !window.MAE && !(cur && !cur.test);
+  if (!ok) {
+    if (el) el.hidden = true;
+    return;
+  }
+  if (!el) {
+    const mw = $('mapwrap');
+    if (!mw) return;
+    el = document.createElement('div');
+    el.id = 'pelstrip';
+    mw.appendChild(el);
+  }
+  const top = SECS.filter((x) => encSec(x.s) && encSec(x.s).pel)
+    .sort((a, b) => encSec(b.s).pel.i - encSec(a.s).pel.i)
+    .slice(0, 5);
+  el.hidden = false;
+  el.innerHTML =
+    '<span class="pst">Atender primero</span>' +
+    top
+      .map((x) => {
+        const v = encSec(x.s).pel.i;
+        return '<button data-s="' + x.s + '" class="' + (sel && sel.s === x.s ? 'on' : '') + '"><i style="background:' + PEL.find((q) => q[0] === pelBanda(v))[1] + '"></i>' + x.s + ' · ' + v + '</button>';
+      })
+      .join('');
+  el.querySelectorAll('button').forEach(
+    (b) =>
+      (b.onclick = () => {
+        const x = SECS.find((q) => q.s === +b.dataset.s);
+        sel = x;
+        fitBounds(x.rings[0], 0.45);
+        showPop(x);
+        reqDraw();
+        pelStrip();
+      }),
+  );
 }
 function encGeneral() {
   const g = ENC.gen,
@@ -500,5 +590,13 @@ const _lyApply21 = lyApply;
 lyApply = function () {
   encAuto();
   _lyApply21();
+  pelStrip();
+};
+const _showPop21b = showPop;
+showPop = function (x) {
+  _showPop21b(x);
+  const p = $('pop');
+  if (p) p.classList.toggle('pelpop', !!(x && LY() === 'pel' && ENC && encSec(x.s)));
+  pelStrip();
 };
 setTimeout(encAuto, 1200);

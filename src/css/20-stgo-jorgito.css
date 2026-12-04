@@ -6,3 +6,35 @@
 /* capa Encuesta nov 2026 */
 .encmd { margin: -2px 0 10px; padding: 8px 10px; border-radius: 12px; background: var(--accbg); }
 .encmd .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Índice de peligro: franja "Atender primero" y ficha compacta */
+#pelstrip { position: absolute; left: 10px; right: 64px; top: calc(env(safe-area-inset-top, 0px) + 104px); z-index: 4; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center; }
+#pelstrip::-webkit-scrollbar { display: none; }
+#pelstrip[hidden], body.popopen #pelstrip, body.street #pelstrip, body.sheetmax #pelstrip { display: none; }
+#pelstrip .pst { flex: none; font-size: 11px; font-weight: 700; color: var(--fg); background: color-mix(in srgb, var(--card) 88%, transparent); padding: 4px 8px; border-radius: 8px; }
+#pelstrip button { flex: none; display: flex; align-items: center; gap: 6px; border: 0; font: inherit; font-size: 12px; font-weight: 700; color: var(--fg); background: var(--card); padding: 7px 11px; border-radius: 999px; box-shadow: 0 1px 6px #0002; cursor: pointer; }
+#pelstrip button.on { background: #15181d; color: #fff; }
+#pelstrip button i { width: 9px; height: 9px; border-radius: 5px; display: inline-block; }
+.pelscore { margin-left: auto; text-align: right; line-height: 1.05; }
+.pelscore b { display: block; font-size: 28px; font-weight: 800; }
+.pelscore span { font-size: 11px; font-weight: 700; }
+.pelh { margin: 10px 0 5px; font-size: 11px; font-weight: 700; color: #5b6370; text-transform: uppercase; letter-spacing: .04em; }
+.pelf { margin-bottom: 7px; }
+.pelf > div { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.pelf > div span { color: #5b6370; text-align: right; }
+.pelf > i { display: block; height: 6px; border-radius: 3px; background: #eef0f3; margin-top: 3px; }
+.pelf > i u { display: block; height: 6px; border-radius: 3px; }
+.pele { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.pele > span { width: 52px; flex: none; font-size: 11px; font-weight: 600; color: #3b4250; }
+.pele.bad > span { color: #d93025; }
+.pele > i { flex: 1; display: flex; gap: 2px; height: 16px; border-radius: 4px; overflow: hidden; }
+.pele > i u { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; text-decoration: none; overflow: hidden; }
+.pelleg { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 10px; color: #3b4250; margin-top: 2px; }
+.pelleg i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+.pelmas { margin-top: 10px; }
+/* en el índice de peligro la ficha sube desde abajo (diseño E), con el mapa visible arriba */
+#pop.pelpop { position: fixed; left: 0; right: 0; top: auto; bottom: 0; max-width: none; max-height: 64vh; z-index: 45; border-radius: 20px 20px 0 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -6px 24px #00000030; background: var(--card, #fff); color: var(--fg, #111); }
+#pop.pelpop::before { content: ''; display: block; width: 40px; height: 5px; border-radius: 3px; background: #d5d9e0; margin: 0 auto 8px; }
+#pop.pelpop .pph { align-items: flex-start; gap: 10px; }
+#pop.pelpop .pph > div:first-child { min-width: 0; }
+#pop.pelpop .pph > div:first-child span { white-space: normal; overflow: visible; text-overflow: clip; }
+#pop.pelpop .pelscore, #pop.pelpop .pelscore span { white-space: nowrap; overflow: visible; text-overflow: clip; flex: none; }
