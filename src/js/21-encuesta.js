@@ -1,12 +1,21 @@
 /* Capa "Encuesta nov 2026" (Hora Cero, 11–14 nov 2026). Solo candidato y administradores.
    Los datos vienen cifrados en data.js (window.__ENC); se abren con la clave de la encuesta, que se pide una vez por teléfono.
-   Modos: intención por alianza · conocimiento de Jorge · por dar a conocer. Al tocar una sección se ven los datos de la encuesta. */
+   Modos: intención por alianza · conocimiento de Jorge · escenarios 1 a 4 (quién va adelante y por cuánto). Al tocar una sección se ven los datos de la encuesta. */
 var ENC = null,
   ENC_K = 'stgo27_enck';
 const ENC_COL = { pp: '#c8102e', mo: '#8a1538', mc: '#f07d00', ot: '#9e9e9e' },
-  ENC_CON = ['#e7ecf5', '#b9c8e6', '#7d9bd1', '#4067b3', '#203f86'],
-  ENC_DAR = ['#fde3c0', '#f9c27a', '#f29900', '#c96a00', '#8f3d00'];
-const encMode = () => S.prefs.encM || 'int';
+  ENC_CON = ['#e7ecf5', '#b9c8e6', '#7d9bd1', '#4067b3', '#203f86'];
+const encMode = () => (/^(int|con|e[1-4])$/.test(S.prefs.encM || '') ? S.prefs.encM : 'int');
+/* escenario n (0-3): quién va adelante y por cuánto */
+function encEsc(r, i) {
+  const e = r.esc[i],
+    v = [
+      ['pp', e[0]],
+      ['mo', e[1]],
+      ['mc', e[2]],
+    ].sort((a, b) => b[1] - a[1]);
+  return { k: v[0][0], m: v[0][1] - v[1][1], j: e[0] - Math.max(e[1], e[2]) };
+}
 async function encAbrir(clave, guardar) {
   if (!window.__ENC || !window.crypto || !crypto.subtle) return false;
   try {
@@ -95,14 +104,6 @@ lyData = function () {
     cnt[g] = (cnt[g] || 0) + 1;
   };
   const md = encMode();
-  const dar = {};
-  if (ENC && md === 'dar') SECS.forEach((x) => {
-    const r = encSec(x.s);
-    if (r) dar[x.s] = Math.round((x.ln * (100 - r.con[0])) / 100);
-  });
-  const DV = Object.values(dar).sort((a, b) => a - b),
-    qd = (p) => DV[Math.min(DV.length - 1, Math.floor(DV.length * p))],
-    TD = DV.length ? [qd(0.2), qd(0.4), qd(0.6), qd(0.8)] : [];
   SECS.forEach((x) => {
     const r = encSec(x.s);
     if (!r) {
@@ -113,10 +114,10 @@ lyData = function () {
       const v = r.con[0],
         i = v >= 70 ? 4 : v >= 55 ? 3 : v >= 40 ? 2 : v >= 25 ? 1 : 0;
       add(x.s, ENC_CON[i], 0.74, 'c' + i, Math.round(v) + '%');
-    } else if (md === 'dar') {
-      const v = dar[x.s],
-        i = TD.filter((t) => v >= t).length;
-      add(x.s, ENC_DAR[i], 0.74, 'd' + i, fmt(v));
+    } else if (md[0] === 'e') {
+      const E = encEsc(r, +md[1] - 1),
+        emp = Math.abs(E.j) < 0.05;
+      add(x.s, emp ? '#8a94a6' : ENC_COL[E.k], emp ? 0.45 : 0.2 + (Math.min(E.m, 50) / 50) * 0.42, emp ? 'emp' : E.k, (E.j > 0 ? '+' : '') + Math.round(E.j));
     } else {
       const L = encLider(r);
       add(x.s, ENC_COL[L.k], 0.2 + (Math.min(L.m, 50) / 50) * 0.42, L.k, Math.round(r.q3[0]) + '%');
@@ -136,9 +137,10 @@ lyLegend = function () {
   if (!ENC) h += '<span>🔒 toca para abrir</span>';
   else if (md === 'con')
     h += '<span>Conocen a Jorge: menos</span><span class="lygr">' + ENC_CON.map((x) => '<i style="background:' + x + '"></i>').join('') + '</span><span>más</span>';
-  else if (md === 'dar')
-    h += '<span>Por dar a conocer: menos</span><span class="lygr">' + ENC_DAR.map((x) => '<i style="background:' + x + '"></i>').join('') + '</span><span>más</span>';
-  else h += chip(ENC_COL.pp, 'PRI-PAN ' + (c.pp || 0)) + (c.mo ? chip(ENC_COL.mo, 'Morena ' + c.mo) : '') + (c.mc ? chip(ENC_COL.mc, 'MC ' + c.mc) : '');
+  else if (md[0] === 'e') {
+    const nm = ENC.esc_n[+md[1] - 1].split(' ');
+    h += '<span>Esc. ' + md[1] + '</span>' + chip(ENC_COL.pp, 'Jorge ' + (c.pp || 0)) + (c.mo ? chip(ENC_COL.mo, nm[nm.length - 1] + ' ' + c.mo) : '') + (c.mc ? chip(ENC_COL.mc, 'Cavazos ' + c.mc) : '') + (c.emp ? chip('#8a94a6', 'Empate ' + c.emp) : '');
+  } else h += chip(ENC_COL.pp, 'PRI-PAN ' + (c.pp || 0)) + (c.mo ? chip(ENC_COL.mo, 'Morena ' + c.mo) : '') + (c.mc ? chip(ENC_COL.mc, 'MC ' + c.mc) : '');
   if (ENC && c.sin) h += chip('#b9bec7', 'Sin datos ' + c.sin);
   el.innerHTML = h;
 };
@@ -168,7 +170,10 @@ lyMenu = function () {
     [
       ['int', 'Intención de voto'],
       ['con', 'Conocimiento de Jorge'],
-      ['dar', 'Por dar a conocer'],
+      ['e1', 'Escenario 1 · vs Villalón'],
+      ['e2', 'Escenario 2 · vs Marroquín'],
+      ['e3', 'Escenario 3 · vs R. Martínez'],
+      ['e4', 'Escenario 4 · vs Reyna'],
     ]
       .map((a) => '<button data-em="' + a[0] + '" class="' + (md === a[0] ? 'on' : '') + '">' + a[1] + '</button>')
       .join('') +
@@ -201,8 +206,9 @@ function encBar(t, v, col, sub) {
     '</div>'
   );
 }
-function encBloque(r, gen) {
-  const esc1 = r.esc[0],
+function encBloque(r, gen, ei) {
+  ei = ei || 0;
+  const esc1 = r.esc[ei],
     nm = ENC.esc_n,
     opB = r.op[0] + r.op[1];
   let h =
@@ -213,7 +219,7 @@ function encBloque(r, gen) {
     encBar('Otro', r.q3[3], '#9e9e9e') +
     encBar('Ninguno / no sé', r.q3[4], '#c7c7c7');
   r.esc.forEach((e, i) => {
-    if (!gen && i > 0) return;
+    if (!gen && i !== ei) return;
     h +=
       '<div class="vr-h">' +
       (i === 0 ? 'Si hoy fuera la elección (escenario 1)' : 'Escenario ' + (i + 1)) +
@@ -227,11 +233,12 @@ function encBloque(r, gen) {
     h +=
       '<div class="vr-s" style="margin-top:4px">Otros escenarios · Jorge: ' +
       r.esc
-        .slice(1)
         .map((e, i) => {
-          const riv = e[1] >= e[2] ? [nm[i + 1].split(' ')[0], e[1]] : ['Cavazos', e[2]];
-          return e[0].toFixed(0) + '% vs ' + riv[0] + ' ' + riv[1].toFixed(0) + '%';
+          if (i === ei) return '';
+          const riv = e[1] >= e[2] ? [nm[i].split(' ')[0], e[1]] : ['Cavazos', e[2]];
+          return 'esc. ' + (i + 1) + ': ' + e[0].toFixed(0) + '% vs ' + riv[0] + ' ' + riv[1].toFixed(0) + '%';
         })
+        .filter(Boolean)
         .join(' · ') +
       '</div>';
   h +=
@@ -266,26 +273,34 @@ showPop = function (x) {
       '<div class="ppw">Sin datos de encuesta en esta sección</div><div class="vr-s" style="padding:0 2px 8px">La encuesta de noviembre no levantó entrevistas aquí (secciones de la sierra 2106, 2107 y 2108).</div>';
     return;
   }
-  const L = encLider(r),
+  const md = encMode(),
+    ei = md[0] === 'e' ? +md[1] - 1 : 0,
+    EJ = encEsc(r, ei),
+    L = encLider(r),
     al = encAlertas(r),
     nomL = { pp: 'PRI-PAN', mo: 'Morena-PT-PVEM', mc: 'MC' }[L.k],
     p24 = x.tot ? ((100 * x.fyc) / x.tot).toFixed(1) : '—';
   p.innerHTML =
     cab +
     '<div class="ppw"><span class="sem" style="background:' +
-    ENC_COL[L.k] +
-    '"></span><b>' +
-    nomL +
-    '</b> adelante por ' +
-    L.m.toFixed(1) +
-    ' pts</div>' +
+    (md[0] === 'e' ? (Math.abs(EJ.j) < 0.05 ? '#8a94a6' : ENC_COL[EJ.k]) : ENC_COL[L.k]) +
+    '"></span>' +
+    (md[0] !== 'e'
+      ? '<b>' + nomL + '</b> adelante por ' + L.m.toFixed(1) + ' pts'
+      : Math.abs(EJ.j) < 0.05
+        ? '<b>Empate</b> en el escenario ' + (ei + 1)
+        : '<b>' + { pp: 'Jorge', mo: ENC.esc_n[ei], mc: 'Arturo Cavazos' }[EJ.k] + '</b> adelante por ' + EJ.m.toFixed(1) + ' pts · escenario ' + (ei + 1)) +
+    '</div>' +
     '<div class="ppk"><div><b>' +
-    r.esc[0][0].toFixed(0) +
-    '%</b><span>Jorge (esc. 1)</span></div><div><b>' +
+    r.esc[ei][0].toFixed(0) +
+    '%</b><span>Jorge (esc. ' +
+    (ei + 1) +
+    ')</span></div><div><b>' +
+    (EJ.j > 0 ? '+' : '') +
+    EJ.j.toFixed(1) +
+    '</b><span>ventaja (pts)</span></div><div><b>' +
     r.con[0].toFixed(0) +
-    '%</b><span>lo conoce</span></div><div><b>' +
-    fmt(Math.round((x.ln * (100 - r.con[0])) / 100)) +
-    '</b><span>por dar a conocer</span></div></div>' +
+    '%</b><span>lo conoce</span></div></div>' +
     (al.length
       ? '<div class="ppl"><div>⚠️<span>Jorge no va primero en ' +
         (al.length === 1 ? 'el escenario ' : 'los escenarios ') +
@@ -294,7 +309,7 @@ showPop = function (x) {
       : '') +
     (r.n < 30 ? '<div class="ppl"><div>ℹ️<span>Pocas entrevistas (' + r.n + '): tómalo como referencia</span></div></div>' : '') +
     '<div class="ppd">' +
-    encBloque(r, false) +
+    encBloque(r, false, ei) +
     '<div class="vr-f">En 2024 el PRI-PAN-PRD sacó ' +
     p24 +
     '% aquí.<br>Encuesta Hora Cero · 11–14 nov 2026 · ' +
