@@ -367,11 +367,11 @@ function sgWa(c) {
     eq = 'Hola ' + f + ' 👋, somos del equipo de Jorge Espronceda. ',
     e = etOf(c);
   const m = {
-    rec: eq + 'Tu gestoría de ' + w + ' quedó registrada 📝. ' + (q ? 'La atiende ' + q + ' y te' : 'Te') + ' avisamos en cuanto haya avance. ¡Gracias! 🙏',
+    rec: eq + 'Tu petición de ' + w + ' quedó registrada 📝. ' + (q ? 'La atiende ' + q + ' y te' : 'Te') + ' avisamos en cuanto haya avance. ¡Gracias! 🙏',
     can: isTeam(c)
-      ? eq + 'Tu gestoría de ' + w + ' ya está asignada' + (q ? ': la atiende ' + q : '') + ' 🙌. Te avisamos en cuanto avance.'
+      ? eq + 'Tu petición de ' + w + ' ya está asignada' + (q ? ': la atiende ' + q : '') + ' 🙌. Te avisamos en cuanto avance.'
       : eq +
-        'Tu gestoría de ' +
+        'Tu petición de ' +
         w +
         ' ya se canalizó a ' +
         (c.dep || 'la dependencia') +
@@ -380,18 +380,18 @@ function sgWa(c) {
         (q ? 'La atiende ' + q + ', que le da seguimiento.' : 'Nosotros le damos seguimiento.'),
     pro:
       eq +
-      'Tu gestoría de ' +
+      'Tu petición de ' +
       w +
       ' ya está en atención' +
       (c.dep && !isTeam(c) ? ' por ' + c.dep : '') +
       ' ⏳. ' +
       (q ? 'La atiende ' + q + ' y te' : 'Te') +
       ' mantenemos al tanto.',
-    res: eq + '¡Tu gestoría de ' + w + ' quedó resuelta! ✅' + (q ? ' La atendió ' + q + '.' : '') + ' ¿Nos confirmas que todo quedó bien?',
-    cer: eq + '¡Gracias por confirmarnos que tu gestoría de ' + w + ' quedó bien! 🙏 ' + (q ? q + ' y todo el equipo seguimos' : 'Aquí seguimos') + ' para lo que necesites. 💚',
+    res: eq + '¡Tu petición de ' + w + ' quedó resuelta! ✅' + (q ? ' La atendió ' + q + '.' : '') + ' ¿Nos confirmas que todo quedó bien?',
+    cer: eq + '¡Gracias por confirmarnos que tu petición de ' + w + ' quedó bien! 🙏 ' + (q ? q + ' y todo el equipo seguimos' : 'Aquí seguimos') + ' para lo que necesites. 💚',
     np:
       eq +
-      'Revisamos tu gestoría de ' +
+      'Revisamos tu petición de ' +
       w +
       ' y por ahora no fue posible atenderla por esta vía. ' +
       (q ? q + ' te explica' : 'Te explicamos') +
