@@ -56,7 +56,7 @@ function encAuto() {
   } catch (e) {}
   if (c)
     encAbrir(c, false).then((ok) => {
-      if (ok && /^(enc|pel)$/.test(LY())) lyApply();
+      if (ok && /^(enc|pel|gob)$/.test(LY())) lyApply();
       pelStrip();
     });
 }
@@ -134,6 +134,19 @@ const PEL_F = {
 };
 LYS.push(['pel', 'Índice de peligro', 'Todos los factores de la encuesta en un número por sección · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#1a9d2b,#ffd23f,#f29900,#d93025,#7a0019)']);
 LYS.push(['enc', 'Encuesta nov 2026', 'Intención de voto y conocimiento de Jorge · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#1e8e3e 0 40%,#7b1e3a 40% 70%,#f07d00 70%)']);
+/* Capa "Gobernador (encuesta)": preguntas 15 y 16 por sección. Adrián verde, MC naranja, Clara Luz (Morena) vino */
+const GOB_COL = ['#1e8e3e', '#f07d00', '#7b1e3a', '#c7c7c7'],
+  GOB_K = ['pp', 'mc', 'mo'],
+  GOB_N = [
+    ['Adrián de la Garza', 'Mariana Rodríguez', 'Clara Luz Flores', 'No sabe / no contestó'],
+    ['Adrián de la Garza', 'Félix Arratia', 'Clara Luz Flores', 'No sabe / no contestó'],
+  ];
+const gobMode = () => (S.prefs.gobM === 'g2' ? 1 : 0);
+function gobEsc(e) {
+  const v = [0, 1, 2].map((i) => [i, e[i]]).sort((a, b) => b[1] - a[1]);
+  return { i: v[0][0], k: GOB_K[v[0][0]], m: v[0][1] - v[1][1], j: e[0] - Math.max(e[1], e[2]) };
+}
+LYS.push(['gob', 'Gobernador (encuesta)', 'Quién va adelante para gobernador en cada sección · solo candidato y admins', () => fzBoss(), 'linear-gradient(135deg,#1e8e3e 0 45%,#f07d00 45% 72%,#7b1e3a 72%)']);
 const _lyData21 = lyData;
 lyData = function () {
   if (LY() === 'pel') {
@@ -156,6 +169,29 @@ lyData = function () {
       cnt[b] = (cnt[b] || 0) + 1;
     });
     return (lyCache = { k: 'pel' + (ENC ? 1 : 0), m, cnt });
+  }
+  if (LY() === 'gob') {
+    const gi = gobMode();
+    if (lyCache && lyCache.k === 'gob' + gi + (ENC ? 1 : 0)) return lyCache;
+    const m = {},
+      cnt = {};
+    SECS.forEach((x) => {
+      const r = encSec(x.s);
+      let b = 'sin',
+        c = '#b9bec7',
+        a = 0.12,
+        t = ENC ? 's/d' : '';
+      if (r && r.gob) {
+        const G = gobEsc(r.gob[gi]);
+        b = encBanda(G.j, G.k);
+        c = encColB(b);
+        a = 0.78;
+        t = (G.j > 0 ? '+' : '') + Math.round(G.j);
+      }
+      m[x.s] = [c, a, t];
+      cnt[b] = (cnt[b] || 0) + 1;
+    });
+    return (lyCache = { k: 'gob' + gi + (ENC ? 1 : 0), m, cnt });
   }
   if (LY() !== 'enc') return _lyData21();
   if (lyCache && lyCache.k === 'enc' + encMode() + (ENC ? 1 : 0)) return lyCache;
@@ -207,6 +243,21 @@ lyLegend = function () {
     el.innerHTML = h;
     return;
   }
+  if (LY() === 'gob') {
+    const c = lyData().cnt,
+      chip = (col, t) => '<span><i style="background:' + col + '"></i>' + t + '</span>',
+      nm = { v3: 'Adrián gana por 30+', v2: 'Adrián gana por 15–30', v1: 'Adrián gana por 5–15', v0: 'Adrián, ventaja menor a 5', emp: 'Empate', mo: 'Gana Clara Luz (Morena)', mc: 'Gana ' + (gobMode() ? 'Arratia' : 'Mariana') + ' (MC)' };
+    let h = '<b>' + svgIc('layers') + ' Gobernador · escenario ' + (gobMode() + 1) + '</b>';
+    if (!ENC) h += '<span>🔒 toca para abrir</span>';
+    else {
+      ENC_V.forEach((v) => {
+        if (c[v[0]]) h += chip(v[1], nm[v[0]] + ' ' + c[v[0]]);
+      });
+      if (c.sin) h += chip('#b9bec7', 'Sin datos ' + c.sin);
+    }
+    el.innerHTML = h;
+    return;
+  }
   if (LY() !== 'enc') return;
   const chip = (col, t) => '<span><i style="background:' + col + '"></i>' + t + '</span>',
     md = encMode(),
@@ -231,7 +282,43 @@ lyMenu = function () {
   _lyMenu21();
   const box = $('mbox'),
     b = box.querySelector('.lyopt[data-ly="enc"]'),
-    bp = box.querySelector('.lyopt[data-ly="pel"]');
+    bp = box.querySelector('.lyopt[data-ly="pel"]'),
+    bg = box.querySelector('.lyopt[data-ly="gob"]');
+  if (bg) {
+    bg.onclick = () => {
+      S.prefs.layer = 'gob';
+      save();
+      if (!ENC) {
+        encPedir(() => lyMenu());
+        return;
+      }
+      lyApply();
+      lyMenu();
+    };
+    if (LY() === 'gob' && ENC) {
+      const d = document.createElement('div');
+      d.className = 'encmd';
+      d.innerHTML =
+        '<div class="mut" style="margin:2px 0 6px">Escenario:</div><div class="chips">' +
+        [
+          ['g1', 'Escenario 1 · vs Mariana Rodríguez'],
+          ['g2', 'Escenario 2 · vs Félix Arratia'],
+        ]
+          .map((a, i) => '<button data-gm="' + a[0] + '" class="' + (gobMode() === i ? 'on' : '') + '">' + a[1] + '</button>')
+          .join('') +
+        '</div>';
+      bg.after(d);
+      d.querySelectorAll('[data-gm]').forEach(
+        (x) =>
+          (x.onclick = () => {
+            S.prefs.gobM = x.dataset.gm;
+            save();
+            lyApply();
+            lyMenu();
+          }),
+      );
+    }
+  }
   if (bp)
     bp.onclick = () => {
       S.prefs.layer = 'pel';
@@ -350,7 +437,7 @@ function encBloque(r, gen, ei) {
 }
 const _showPop21 = showPop;
 showPop = function (x) {
-  if (!x || !/^(enc|pel)$/.test(LY()) || !ENC) return _showPop21(x);
+  if (!x || !/^(enc|pel|gob)$/.test(LY()) || !ENC) return _showPop21(x);
   const p = $('pop'),
     r = encSec(x.s);
   p.style.display = 'block';
@@ -367,6 +454,7 @@ showPop = function (x) {
     return;
   }
   if (LY() === 'pel' && r.pel) return encPopPel(x, r, cab, p);
+  if (LY() === 'gob') return gobPop(r, cab, p);
   const md = encMode(),
     ei = md[0] === 'e' ? +md[1] - 1 : 0,
     EJ = encEsc(r, ei),
@@ -556,6 +644,42 @@ function pelStrip() {
       }),
   );
 }
+function gobPop(r, cab, p) {
+  const gi = gobMode(),
+    e = r.gob[gi],
+    G = gobEsc(e),
+    lid = GOB_N[gi][G.i],
+    esc2 = (k) =>
+      '<div class="vr-h">Gobernador · escenario ' +
+      (k + 1) +
+      (k === gi ? ' (en el mapa)' : '') +
+      '</div>' +
+      r.gob[k].map((v, i) => encBar(GOB_N[k][i], v, GOB_COL[i])).join('');
+  p.innerHTML =
+    cab +
+    '<div class="ppw"><span class="sem" style="background:' +
+    (Math.abs(G.m) < 0.05 ? '#8a94a6' : GOB_COL[G.i]) +
+    '"></span>' +
+    (Math.abs(G.m) < 0.05 ? '<b>Empate</b> en el escenario ' + (gi + 1) : '<b>' + lid + '</b> adelante por ' + G.m.toFixed(1) + ' pts · escenario ' + (gi + 1)) +
+    '</div><div class="ppk"><div><b>' +
+    e[0].toFixed(0) +
+    '%</b><span>Adrián</span></div><div><b>' +
+    (G.j > 0 ? '+' : '') +
+    G.j.toFixed(1) +
+    '</b><span>ventaja de Adrián</span></div><div><b>' +
+    e[3].toFixed(0) +
+    '%</b><span>no sabe</span></div></div>' +
+    (r.n < 30 ? '<div class="ppl"><div>ℹ️<span>Pocas entrevistas (' + r.n + '): tómalo como referencia</span></div></div>' : '') +
+    '<div class="ppd">' +
+    esc2(gi) +
+    esc2(1 - gi) +
+    '<div class="vr-f">Encuesta Hora Cero · 11–14 nov 2026 · ' +
+    r.n +
+    ' entrevistas en esta sección · margen aprox. ±' +
+    encMarg(r.n) +
+    ' pts</div></div>';
+  p.scrollTop = 0;
+}
 function encGeneral() {
   const g = ENC.gen,
     gb = g.gob;
@@ -565,9 +689,9 @@ function encGeneral() {
     '</div>' +
     encBloque(g, true) +
     '<div class="vr-h">Gobernador · escenario 1</div>' +
-    gb[1].map((v, i) => encBar(gb[0][i], v, ['#1e8e3e', '#f07d00', '#7b1e3a', '#c7c7c7'][i])).join('') +
+    gb[1].map((v, i) => encBar(gb[0][i], v, GOB_COL[i])).join('') +
     '<div class="vr-h">Gobernador · escenario 2</div>' +
-    gb[3].map((v, i) => encBar(gb[2][i], v, ['#1e8e3e', '#7b1e3a', '#f07d00', '#c7c7c7'][i])).join('') +
+    gb[3].map((v, i) => encBar(gb[2][i], v, GOB_COL[i])).join('') +
     '<button class="btn sec" id="encx" style="margin-top:12px">Cerrar</button>';
   $('modal').style.display = 'flex';
   $('mbox').scrollTop = 0;
@@ -577,7 +701,7 @@ function encGeneral() {
 document.addEventListener(
   'click',
   (e) => {
-    if (e.target.closest && e.target.closest('#lylg') && /^(enc|pel)$/.test(LY()) && !ENC) {
+    if (e.target.closest && e.target.closest('#lylg') && /^(enc|pel|gob)$/.test(LY()) && !ENC) {
       e.stopImmediatePropagation();
       encPedir();
     }
