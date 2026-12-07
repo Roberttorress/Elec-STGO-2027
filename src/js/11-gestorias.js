@@ -89,27 +89,7 @@ async function guardarCaptura() {
 }
 $('fab').onclick = () => openCap();
 function waLink(c) {
-  if (!c.tel) return null;
-  const tel = c.tel.length === 10 ? '52' + c.tel : c.tel,
-    f = (c.nom || '').split(' ')[0],
-    w = c.cat.toLowerCase() + (c.dir ? ' en ' + c.dir : '');
-  return (
-    'https://wa.me/' +
-    tel +
-    '?text=' +
-    encodeURIComponent(
-      {
-        pend:
-          'Hola ' +
-          f +
-          ', soy Jorge Espronceda 👋. Tomé nota de tu gestoría de ' +
-          w +
-          ' 📝. Ya quedó registrada y te aviso en cuanto tenga avance. ¡Gracias por recibirme! 🙏',
-        gest: 'Hola ' + f + ' 👋, tu gestoría de ' + w + ' ya está en trámite ⏳. Te mantengo al tanto.',
-        res: 'Hola ' + f + ' 👋, ¡tu gestoría de ' + w + ' quedó resuelta! ✅ Cualquier cosa, aquí estoy. 💚',
-      }[c.st],
-    )
-  );
+  return sgWa(c);
 }
 function notaHtml(c) {
   const st = c.st ? STAT[c.st] : null,
@@ -381,43 +361,41 @@ function sgWa(c) {
   if (!c.tel) return null;
   const tel = c.tel.length === 10 ? '52' + c.tel : c.tel,
     f = (c.nom || '').split(' ')[0],
+    yo = meName(),
+    q = c.resp || (yo && yo !== 'Sin usuario' ? yo : ''),
     w = (c.cat || '').toLowerCase() + (c.dir ? ' en ' + c.dir : ''),
+    eq = 'Hola ' + f + ' 👋, somos del equipo de Jorge Espronceda. ',
     e = etOf(c);
   const m = {
-    rec:
-      'Hola ' + f + ' 👋, soy del equipo de Jorge Espronceda. Tu gestoría de ' + w + ' quedó registrada 📝 y te avisamos en cuanto haya avance. ¡Gracias! 🙏',
+    rec: eq + 'Tu gestoría de ' + w + ' quedó registrada 📝. ' + (q ? 'La atiende ' + q + ' y te' : 'Te') + ' avisamos en cuanto haya avance. ¡Gracias! 🙏',
     can: isTeam(c)
-      ? 'Hola ' +
-        f +
-        ', tu gestoría de ' +
-        w +
-        ' ya la tiene asignada nuestro equipo' +
-        (c.resp ? ' (' + c.resp + ')' : '') +
-        ' 🙌. Te avisamos en cuanto avance.'
-      : 'Hola ' +
-        f +
-        ', tu gestoría de ' +
+      ? eq + 'Tu gestoría de ' + w + ' ya está asignada' + (q ? ': la atiende ' + q : '') + ' 🙌. Te avisamos en cuanto avance.'
+      : eq +
+        'Tu gestoría de ' +
         w +
         ' ya se canalizó a ' +
         (c.dep || 'la dependencia') +
         (c.fol ? ' con el folio ' + c.fol : '') +
-        ' 📨. Nosotros le damos seguimiento.',
+        ' 📨. ' +
+        (q ? 'La atiende ' + q + ', que le da seguimiento.' : 'Nosotros le damos seguimiento.'),
     pro:
-      'Hola ' +
-      f +
-      ', tu gestoría de ' +
+      eq +
+      'Tu gestoría de ' +
       w +
       ' ya está en atención' +
       (c.dep && !isTeam(c) ? ' por ' + c.dep : '') +
-      ' ⏳. Te mantenemos al tanto.',
-    res: 'Hola ' + f + ' 👋, ¡tu gestoría de ' + w + ' quedó resuelta! ✅ ¿Nos confirmas que todo quedó bien?',
-    cer: 'Hola ' + f + ', ¡gracias por confirmarnos! 🙏 Aquí seguimos para lo que necesites. 💚',
+      ' ⏳. ' +
+      (q ? 'La atiende ' + q + ' y te' : 'Te') +
+      ' mantenemos al tanto.',
+    res: eq + '¡Tu gestoría de ' + w + ' quedó resuelta! ✅' + (q ? ' La atendió ' + q + '.' : '') + ' ¿Nos confirmas que todo quedó bien?',
+    cer: eq + '¡Gracias por confirmarnos que tu gestoría de ' + w + ' quedó bien! 🙏 ' + (q ? q + ' y todo el equipo seguimos' : 'Aquí seguimos') + ' para lo que necesites. 💚',
     np:
-      'Hola ' +
-      f +
-      ', revisamos tu gestoría de ' +
+      eq +
+      'Revisamos tu gestoría de ' +
       w +
-      ' y por ahora no fue posible atenderla por esta vía. Te explicamos los detalles por aquí.',
+      ' y por ahora no fue posible atenderla por esta vía. ' +
+      (q ? q + ' te explica' : 'Te explicamos') +
+      ' los detalles por aquí.',
   };
   return 'https://wa.me/' + tel + '?text=' + encodeURIComponent(m[e]);
 }
