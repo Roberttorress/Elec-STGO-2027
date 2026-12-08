@@ -169,6 +169,7 @@ function bindBrief() {
   $('dn').onclick = () => {
     const o = dd(cur);
     S.days[dk(cur)] = { ...o, done: !o.done, at: Date.now() };
+    if (!o.done && typeof spark === 'function') spark();
     save();
     render();
   };

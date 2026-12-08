@@ -1,0 +1,466 @@
+/* Capa visual: resumen de Hoy, gráficas, mapa de casillas, ánimo de Jorgito y pantallas vacías */
+.vhero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.vhero button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 16px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: inherit;
+  cursor: pointer;
+  min-height: 112px;
+}
+.vhero .vh1 {
+  background: #00923f;
+  border-color: #00923f;
+  color: #fff;
+}
+.vhero .vh1 b {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+}
+.vhero span {
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  color: inherit;
+  opacity: 0.85;
+}
+.vring {
+  display: block;
+}
+.dic.dicmap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: visible;
+}
+.dic.dicmap .vruta {
+  display: block;
+}
+.dicturno {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dicturno svg {
+  width: 14px;
+  height: 14px;
+}
+.vruta polyline {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  animation: vtrazo 1.1s ease both;
+}
+@keyframes vtrazo {
+  from {
+    stroke-dashoffset: 600;
+  }
+}
+/* Avance por zona */
+.vzonas {
+  margin-top: 6px;
+}
+.vzleg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--mut);
+  margin: -2px 0 8px;
+}
+.vzleg i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.vz {
+  display: grid;
+  grid-template-columns: 62px 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.vz b {
+  font-size: 14px;
+}
+.vzb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vzb .bar {
+  flex: 1;
+  margin: 0;
+}
+.vzb em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* Gestorías por tipo */
+.vtipos {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px 6px;
+  margin: 0 0 10px;
+}
+.vth {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mut);
+  margin-bottom: 4px;
+}
+.vt {
+  display: grid;
+  grid-template-columns: 118px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  padding: 5px 0;
+  cursor: pointer;
+  text-align: left;
+}
+.vt span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vt .vtic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--c);
+  flex: none;
+}
+.vt .vtic svg {
+  width: 14px;
+  height: 14px;
+  stroke: #fff;
+}
+.vt .bar {
+  margin: 0;
+}
+.vt .bar i {
+  background: var(--c);
+}
+.vt b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vchip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--c);
+  color: #fff;
+  vertical-align: -8px;
+  margin-right: 4px;
+}
+.vchip svg {
+  width: 17px;
+  height: 17px;
+  stroke: #fff;
+}
+.sgcard.vconfoto {
+  position: relative;
+  padding-right: 86px;
+}
+.vfoto {
+  position: absolute;
+  right: 10px;
+  top: 44px;
+  width: 66px;
+  height: 66px;
+  border-radius: 12px;
+  background: var(--bg) center / cover no-repeat;
+  box-shadow: 0 0 0 1px var(--line);
+}
+/* Día D: mapa geográfico */
+.vddmap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 8px;
+  margin: 6px 0 12px;
+}
+.vddmap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+}
+.vpulso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vpulso 1.6s ease-out infinite;
+}
+@keyframes vpulso {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+/* Jorgito: ánimo */
+.dvbig {
+  position: relative;
+}
+.dvmood {
+  position: absolute;
+  right: -2px;
+  bottom: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--card);
+  animation: dvpop 0.4s ease both 0.2s;
+}
+.dvmood svg {
+  width: 16px;
+  height: 16px;
+  stroke: #fff;
+}
+.m-ok .dvmood {
+  background: #1a9d2b;
+}
+.m-ojo .dvmood {
+  background: #f29900;
+}
+.m-mal .dvmood {
+  background: #d93025;
+}
+.m-ok .dvbub {
+  box-shadow: inset 0 0 0 2px #1a9d2b55;
+}
+.m-ojo .dvbub {
+  box-shadow: inset 0 0 0 2px #f2990066;
+}
+.m-mal .dvbub {
+  box-shadow: inset 0 0 0 2px #d9302566;
+}
+/* pantallas vacías */
+.vvacio {
+  text-align: center;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.vvi {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: color-mix(in srgb, #00923f 12%, var(--card));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.vvi svg {
+  width: 32px;
+  height: 32px;
+  stroke: #00923f;
+}
+.vvacio b {
+  font-size: 17px;
+}
+.vvacio p {
+  margin: 0 0 6px;
+  color: var(--mut);
+  max-width: 300px;
+  line-height: 1.4;
+}
+/* confirmación: la palomita del aviso entra con rebote */
+#toast .tok {
+  animation: dvpop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vruta polyline,
+  .vpulso,
+  .dvmood,
+  #toast .tok {
+    animation: none;
+  }
+}
+
+/* estado de la gestoría: punto en la esquina del ícono de tipo */
+.vchip::after,
+#sg .vsgic::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--e);
+  border: 2px solid var(--card, #fff);
+}
+#sg .vsgic {
+  position: relative;
+}
+#sg .vsgic::after {
+  width: 14px;
+  height: 14px;
+  right: -1px;
+  bottom: -1px;
+}
+
+/* termómetro de votos del Día D */
+.vtermo {
+  margin: 10px 0 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--card, #fff);
+  border: 1px solid var(--line);
+  --t: #00923f;
+}
+.vtermo.ojo {
+  --t: #c98a00;
+}
+.vtermo.mal {
+  --t: #c62828;
+}
+.vtt {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vtt b {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--t);
+  font-variant-numeric: tabular-nums;
+}
+.vtt span {
+  font-size: 13px;
+  color: var(--mut);
+}
+.vtb {
+  position: relative;
+  height: 22px;
+  margin: 26px 0 8px;
+  border-radius: 11px;
+  background: var(--line);
+}
+.vtb i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 11px;
+  transition: width 0.6s ease;
+}
+.vtb .vest {
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--t) 38%, transparent) 0 6px, color-mix(in srgb, var(--t) 22%, transparent) 6px 12px);
+}
+.vtb .vcap {
+  background: var(--t);
+  z-index: 1;
+}
+.vtb u {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--fg);
+  border-radius: 2px;
+  z-index: 2;
+  text-decoration: none;
+}
+.vtb u em {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 3px;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--fg);
+}
+.vtl {
+  font-size: 13px;
+  color: var(--mut);
+}
+.vtl b {
+  color: var(--t);
+}
+.vtermo.sm {
+  margin: 8px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.vtermo.sm .vtt b {
+  font-size: 22px;
+}
+.vtermo.sm .vtb {
+  height: 14px;
+  margin-top: 22px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vtb i {
+    transition: none;
+  }
+}

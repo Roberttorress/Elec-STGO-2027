@@ -228,151 +228,200 @@ function dvBrief() {
     (r || svgIc('chev')) +
     '</button>';
   const sd = (d) => fdate(d.fecha, { weekday: 'short', day: 'numeric', month: 'short' });
+  const me = (q) => '<div class="dvme">' + q + '</div>',
+    ans = (body) => '<div class="dvans"><span class="dvmini">' + DVSVG + '</span><div class="dvansb">' + body + '</div></div>';
+  /* encabezado: Jorgito grande con su globo */
   let h =
-    '<div class="dvhome"><div class="dvhh"><div class="dvbig">' +
+    '<div class="dvhome dv2"><div class="dvhh"><div class="dvbig">' +
     DVSVG +
     '</div><div class="dvbub"><b>' +
     sal +
     (u ? ', ' + esc(u.n.split(' ')[0]) : '') +
     '!</b><p>' +
     dvSay(D) +
-    '</p></div></div>' +
-    '<div class="dvst"><div><b>' +
-    (D.nD >= 0 ? D.nD : '—') +
-    '</b><span>días al Día D</span></div>' +
-    (D.rv
-      ? '<div><b>' + D.done + '<small>/' + DAYS.length + '</small></b><span>recorridos</span></div>'
-      : '<div><b>' + D.ev.length + '</b><span>eventos hoy</span></div>') +
-    (D.gv
-      ? '<div><b style="color:' + (D.P.length ? '#d93025' : 'inherit') + '">' + D.P.length + '</b><span>gestorías abiertas</span></div>'
-      : '<div><b>' + D.ev.length + '</b><span>eventos hoy</span></div>') +
-    '</div>';
-  /* hoy toca */
-  const H = D.td
+    '</p></div></div>';
+  /* preguntas que se tocan */
+  const Q = [['hoy', 'sun', '¿Qué hago hoy?']];
+  if (D.rv || can('avance') || D.est) Q.push(['vamos', 'chart', '¿Cómo vamos?']);
+  if (D.gv || D.late.length || D.fa.length || D.ck.length) Q.push(['urge', 'alert', '¿Qué urge?']);
+  h +=
+    '<div class="dvq" role="tablist">' +
+    Q.map((q, i) => '<button role="tab" data-q="' + q[0] + '"' + (i ? '' : ' class="on" aria-selected="true"') + '>' + svgIc(q[1]) + q[2] + '</button>').join('') +
+    (can('propuestas') ? '<button id="dvprop">' + svgIc('mega') + 'Propuestas</button>' : '') +
+    '<button id="dvshare">' + svgIc('share') + 'Compartir</button></div>';
+
+  /* ---- ¿Qué hago hoy? ---- */
+  const rec = D.td
     .map((d) => {
       const ok = dd(d).done;
-      return row(
-        'data-day="' + d.dia + '"',
-        d.turno === 'Mañana' ? 'sun' : 'sunset',
-        ok ? '#1a9d2b' : '#c8102e',
-        'Recorrido · ' + d.turno.toLowerCase(),
-        km(d) + ' · ' + esc(d.secs.map((s) => pad(s)).join(', ')),
-        ok ? '<u class="dvok">' + svgIc('check') + ' hecho</u>' : '',
+      return (
+        '<button class="dvrt' +
+        (ok ? ' ok' : '') +
+        '" data-day="' +
+        d.dia +
+        '"><span class="dvth">' +
+        vRuta(d, 66) +
+        '<span class="dvtn">' +
+        svgIc(d.turno === 'Mañana' ? 'sun' : 'sunset') +
+        '</span></span><span class="dvrtx"><b>Recorrido de la ' +
+        d.turno.toLowerCase() +
+        '</b><em>' +
+        km(d) +
+        ' · secc. ' +
+        esc(d.secs.slice(0, 4).map((s) => pad(s)).join(', ')) +
+        '</em>' +
+        (ok ? '<u class="dvok">' + svgIc('check') + ' Hecho</u>' : '<span class="dvgo"><i>Ver recorrido</i></span>') +
+        '</span></button>'
       );
     })
-    .concat(
-      D.ev.map((e) => {
-        const k = AGT[e.tp] || AGT.otr;
-        return row(
-          'data-ev="' + e.id + '"',
-          k[0],
-          k[1],
-          esc(e.n || AGN[e.tp] || 'Evento'),
-          (e.hi ? esc(e.hi) + (e.hf ? '–' + esc(e.hf) : '') + ' · ' : '') + esc(e.lug || AGN[e.tp] || ''),
-        );
-      }),
-    );
-  h += '<h2>Hoy toca</h2>' + (H.length ? H.join('') : '<div class="dvnone">' + svgIc('check') + ' Sin recorrido ni eventos hoy</div>');
-  /* va atrasado */
-  const A = [];
-  if (D.late.length) {
-    D.late
-      .slice(0, 2)
-      .forEach((d) =>
-        A.push(
-          row(
-            'data-day="' + d.dia + '"',
-            'route',
-            '#d93025',
-            'Recorrido del ' + sd(d) + ' · ' + d.turno.toLowerCase(),
-            'Secc. ' + esc(d.secs.map((s) => pad(s)).join(', ')),
-          ),
-        ),
+    .join('');
+  const evs = D.ev
+    .map((e) => {
+      const k = AGT[e.tp] || AGT.otr;
+      return row(
+        'data-ev="' + e.id + '"',
+        k[0],
+        k[1],
+        esc(e.n || AGN[e.tp] || 'Evento'),
+        (e.hi ? esc(e.hi) + (e.hf ? '–' + esc(e.hf) : '') + ' · ' : '') + esc(e.lug || AGN[e.tp] || ''),
       );
-    if (D.late.length > 2)
-      A.push(row('data-go="av"', 'clock', '#d93025', 'Otros ' + (D.late.length - 2) + ' recorridos atrasados', 'Ver el avance completo'));
-  }
-  if (D.fa.length)
-    A.push(
-      row(
-        'data-go="fz"',
-        'receipt',
-        '#d93025',
-        'Fiscalización: ' + D.fa.length + ' pendiente' + (D.fa.length > 1 ? 's' : ''),
-        esc(D.fa[0].t),
-      ),
-    );
-  if (D.ck.length)
-    A.push(
-      row(
-        'data-go="ddp"',
-        'ballot',
-        '#d93025',
-        'Día D: ' + D.ck.length + ' paso' + (D.ck.length > 1 ? 's' : '') + ' vencido' + (D.ck.length > 1 ? 's' : ''),
-        esc(D.ck[0][2]),
-      ),
-    );
-  if (A.length) h += '<h2>Va atrasado</h2>' + A.join('');
-  /* gestorías que urgen */
+    })
+    .join('');
+  const R = [];
+  if (D.rv) R.push(['av', D.done / DAYS.length, '#1a9d2b', D.done, 'de ' + DAYS.length, 'recorridos']);
+  if (can('avance')) R.push(['av', D.meta ? D.fav / D.meta : 0, '#c8102e', pc(D.fav, D.meta) + '%', fmt(D.fav), 'votos a favor']);
+  if (D.est) R.push(['est', D.est[1] ? D.est[0] / D.est[1] : 0, '#7b4fa0', pc(D.est[0], D.est[1]) + '%', D.est[0] + '/' + D.est[1], 'estructura']);
+  const rings = R.length
+    ? '<div class="dvrings">' + R.map((r) => '<button data-go="' + r[0] + '">' + vRing(r[1], r[2], r[3], r[4], 62) + '<span>' + r[5] + '</span></button>').join('') + '</div>'
+    : '';
+  h +=
+    '<section class="dvsec" data-s="hoy">' +
+    me('¿Qué hago hoy?') +
+    ans(
+      (rec || evs ? rec + evs : '<div class="dvnone">' + svgIc('check') + ' Hoy no hay recorrido ni eventos</div>') +
+        (D.nD >= 0 ? '<div class="dvnd"><b>' + D.nD + '</b> días para el Día D</div>' : '') +
+        rings,
+    ) +
+    '</section>';
+
+  /* ---- ¿Qué urge? ---- */
+  let U = '';
   if (D.gv) {
     const G = D.urg
       .slice()
       .sort((a, b) => (a.ts || 0) - (b.ts || 0))
       .concat(D.old)
-      .slice(0, 3);
+      .slice(0, 6);
     if (G.length)
-      h +=
-        '<h2>Gestorías que urgen</h2>' +
+      U +=
+        '<div class="dvcar">' +
         G.map((c) => {
           const a = D.age(c);
-          return row(
-            'data-pet="' + c.id + '"',
-            CATI[c.cat] || 'pin',
-            stcK(c),
-            esc(c.cat || 'Gestoría') + (c.urg === 'urgente' ? ' · <span style="color:#d93025">urgente</span>' : ''),
+          return (
+            '<button class="dvuc" data-pet="' +
+            c.id +
+            '" style="--c:' +
+            catC(c.cat) +
+            '"><span class="dvuci">' +
+            svgIc(CATI[c.cat] || 'pin') +
+            '</span><span class="dvucd">' +
+            a +
+            '<small>' +
+            (a === 1 ? 'día' : 'días') +
+            '</small></span><b>' +
+            esc(c.cat || 'Gestoría') +
+            (c.urg === 'urgente' ? ' · urgente' : '') +
+            '</b><em>' +
             esc(String(c.t || '').slice(0, 60)) +
-              ' · ' +
-              (a < 1 ? 'hoy' : a === 1 ? 'ayer' : 'hace ' + a + ' días') +
-              (c.sec ? ' · secc. ' + pad(c.sec) : ''),
+            '</em><em>' +
+            (c.sec ? 'Secc. ' + pad(c.sec) + ' · ' : '') +
+            esc(gCol(c)) +
+            '</em></button>'
           );
         }).join('') +
+        '</div>' +
         (D.P.length > G.length ? row('data-go="cap"', 'msg', '#5f6670', 'Ver las ' + D.P.length + ' abiertas', '') : '');
-    else if (D.P.length)
-      h +=
-        '<h2>Gestorías</h2>' +
-        row('data-go="cap"', 'msg', '#f29900', D.P.length + ' abierta' + (D.P.length > 1 ? 's' : '') + ', ninguna urgente', 'Ver la lista');
+    else if (D.P.length) U += row('data-go="cap"', 'msg', '#f29900', D.P.length + ' abierta' + (D.P.length > 1 ? 's' : '') + ', ninguna urgente', 'Ver la lista');
   }
-  /* cómo vamos */
+  const A = [];
+  if (D.late.length) {
+    D.late
+      .slice(0, 2)
+      .forEach((d) =>
+        A.push(row('data-day="' + d.dia + '"', 'route', '#d93025', 'Recorrido del ' + sd(d) + ' · ' + d.turno.toLowerCase(), 'Secc. ' + esc(d.secs.map((s) => pad(s)).join(', ')))),
+      );
+    if (D.late.length > 2) A.push(row('data-go="av"', 'clock', '#d93025', 'Otros ' + (D.late.length - 2) + ' recorridos atrasados', 'Ver el avance completo'));
+  }
+  if (D.fa.length) A.push(row('data-go="fz"', 'receipt', '#d93025', 'Fiscalización: ' + D.fa.length + ' pendiente' + (D.fa.length > 1 ? 's' : ''), esc(D.fa[0].t)));
+  if (D.ck.length)
+    A.push(row('data-go="ddp"', 'ballot', '#d93025', 'Día D: ' + D.ck.length + ' paso' + (D.ck.length > 1 ? 's' : '') + ' vencido' + (D.ck.length > 1 ? 's' : ''), esc(D.ck[0][2])));
+  if (U || A.length)
+    h +=
+      '<section class="dvsec" data-s="urge" hidden>' +
+      me('¿Qué urge?') +
+      ans((U ? '<h3 class="dvh3">Gestorías</h3>' + U : '') + (A.length ? '<h3 class="dvh3">Va atrasado</h3>' + A.join('') : '') || '<div class="dvnone">' + svgIc('check') + ' Nada urgente</div>') +
+      '</section>';
+
+  /* ---- ¿Cómo vamos? ---- */
+  const dayOf = (ts) => new Date(ts).toDateString(),
+    doneAt = DAYS.filter((d) => dd(d).done && dd(d).at).map((d) => dayOf(dd(d).at)),
+    now0 = new Date(),
+    mon = new Date(now0.getFullYear(), now0.getMonth(), now0.getDate() - ((now0.getDay() + 6) % 7));
+  const wk = [];
+  for (let i = 0; i < 7; i++) {
+    const x = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+    wk.push({ n: doneAt.filter((k) => k === x.toDateString()).length, fut: x > now0, l: 'LMMJVSD'[i] });
+  }
+  const wm = Math.max(2, ...wk.map((x) => x.n));
+  let racha = 0;
+  for (let i = 0; i < 60; i++) {
+    const x = new Date(now0.getFullYear(), now0.getMonth(), now0.getDate() - i).toDateString();
+    if (doneAt.includes(x)) racha++;
+    else if (i > 0) break;
+  }
+  const quedan = DAYS.filter((d) => d.fecha >= D.t && !dd(d).done).length,
+    diasRest = Math.max(1, Math.round((Date.parse('2027-06-02') - Date.parse(D.t)) / 864e5) + 1),
+    porDia = Math.ceil((quedan + D.late.length) / diasRest);
+  let V = '';
+  if (D.rv) {
+    V +=
+      D.late.length
+        ? '<button class="dvlate" data-go="av"><b>' +
+          D.late.length +
+          '</b><span><strong>recorrido' +
+          (D.late.length > 1 ? 's atrasados' : ' atrasado') +
+          '</strong>Para ponerte al día: ' +
+          porDia +
+          ' por día hasta el 2 de junio</span></button>'
+        : '<div class="dvlate ok"><b>' + svgIc('check') + '</b><span><strong>Vamos al día</strong>' + D.done + ' de ' + DAYS.length + ' recorridos hechos</span></div>';
+    V +=
+      '<div class="dvwk"><b>Recorridos de esta semana</b><div class="dvbarsw">' +
+      wk.map((x) => '<i class="' + (x.fut ? 'fut' : '') + '" style="height:' + (x.n ? Math.round((100 * x.n) / wm) : 4) + '%"></i>').join('') +
+      '</div><div class="dvwkx">' +
+      wk.map((x) => '<span>' + x.l + '</span>').join('') +
+      '</div></div>';
+    if (racha > 1)
+      V +=
+        '<div class="dvracha"><span>' +
+        svgIc('flame') +
+        '</span><b>' +
+        racha +
+        ' días seguidos en la calle</b></div>';
+  }
   const B = [];
   if (D.rv) B.push(['av', 'Recorridos', D.done, DAYS.length, '#1a9d2b']);
   if (can('avance')) B.push(['av', 'A favor identificados', D.fav, D.meta, '#c8102e']);
   if (D.est) B.push(['est', 'Estructura cubierta', D.est[0], D.est[1], '#7b4fa0']);
   if (B.length)
-    h +=
-      '<h2>Cómo vamos</h2><div class="dvbars">' +
+    V +=
+      '<div class="dvbars">' +
       B.map(
         (b) =>
-          '<button data-go="' +
-          b[0] +
-          '"><span>' +
-          b[1] +
-          '</span><b>' +
-          fmt(b[2]) +
-          '<small> / ' +
-          fmt(b[3]) +
-          '</small></b><div class="obar"><i style="width:' +
-          pc(b[2], b[3]) +
-          '%;background:' +
-          b[4] +
-          '"></i></div></button>',
+          '<button data-go="' + b[0] + '"><span>' + b[1] + '</span><b>' + fmt(b[2]) + '<small> / ' + fmt(b[3]) + '</small></b><div class="obar"><i style="width:' + pc(b[2], b[3]) + '%;background:' + b[4] + '"></i></div></button>',
       ).join('') +
       '</div>';
-  h +=
-    '<div class="dvact"><button class="btn" id="dvshare" style="background:#25d366">' +
-    svgIc('share') +
-    ' Compartir resumen</button>' +
-    (can('propuestas') ? '<button class="btn sec" id="dvprop">' + svgIc('mega') + ' Propuestas</button>' : '') +
-    '</div><button class="btn sec" id="dvclose">Cerrar</button></div>';
+  if (V) h += '<section class="dvsec" data-s="vamos" hidden>' + me('¿Cómo vamos?') + ans(V) + '</section>';
+  h += '<button class="btn sec" id="dvclose">Cerrar</button></div>';
   box.innerHTML = h;
   box.scrollTop = 0;
   const go = (f) => {
@@ -431,10 +480,30 @@ function dvBrief() {
       rBot();
     };
   $('dvclose').onclick = closeModal;
-  if (!RMO)
-    box.querySelectorAll('.dvr,.dvbars button').forEach((b, i) => {
-      b.style.animation = 'lvIn .32s ease ' + (60 + i * 35) + 'ms both';
+  const anim = (sec) => {
+    if (RMO || !sec) return;
+    sec.querySelectorAll('.dvme,.dvans,.dvrt,.dvr,.dvuc,.dvrings button,.dvlate,.dvwk,.dvracha,.dvbars button').forEach((b, i) => {
+      b.style.animation = 'none';
+      void b.offsetWidth;
+      b.style.animation = 'lvIn .32s ease ' + (40 + i * 45) + 'ms both';
     });
+  };
+  box.querySelectorAll('.dvq [data-q]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        box.querySelectorAll('.dvq [data-q]').forEach((x) => {
+          x.classList.toggle('on', x === b);
+          x.setAttribute('aria-selected', x === b ? 'true' : 'false');
+        });
+        box.querySelectorAll('.dvsec').forEach((sec) => (sec.hidden = sec.dataset.s !== b.dataset.q));
+        const sec = box.querySelector('.dvsec[data-s="' + b.dataset.q + '"]');
+        anim(sec);
+        try {
+          if (typeof vLiven === 'function') vLiven(sec);
+        } catch (e) {}
+      }),
+  );
+  anim(box.querySelector('.dvsec:not([hidden])'));
   dvBadge();
 }
 /* Jorgito ya solo tiene dos caras: el resumen y las propuestas */
@@ -466,6 +535,11 @@ function rBot() {
   if (!/^prop/.test(v)) {
     ov = { v: 'home' };
     dvBrief();
+    try {
+      dvMood();
+    } catch (e) {
+      console.error(e);
+    }
     box._v = 'home';
     return;
   }

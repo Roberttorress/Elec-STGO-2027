@@ -341,12 +341,35 @@ function goHome() {
   }
 }
 /* Pinta en el panel la pestaña activa. Estructura no tiene botón propio abajo: se marca «Más». */
+/* los menús de pestañas que se deslizan de lado se quedan donde el usuario los dejó */
+function chipsKeep(run, same = true) {
+  const keepX = {};
+  if (same) panel.querySelectorAll('.chips').forEach((c, i) => (keepX[c.className + '|' + i] = c.scrollLeft));
+  run();
+  panel.querySelectorAll('.chips').forEach((c, i) => {
+    const x = keepX[c.className + '|' + i];
+    if (x) c.scrollLeft = x;
+    const on = c.querySelector('.on');
+    if (on && c.scrollWidth > c.clientWidth) {
+      const l = on.offsetLeft - c.offsetLeft,
+        r = l + on.offsetWidth;
+      if (l < c.scrollLeft) c.scrollLeft = l - 12;
+      else if (r > c.scrollLeft + c.clientWidth) c.scrollLeft = r - c.clientWidth + 12;
+    }
+  });
+}
 function render() {
   if (tab === 'est' && !can('estructura')) tab = 'hoy';
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === (tab === 'est' ? 'mas' : tab)));
-  ({ hoy: rHoy, cal: rAg, dd: rDD, av: rAv, cap: rCap, mas: rMas, est: rEst })[tab]();
+  chipsKeep(() => ({ hoy: rHoy, cal: rAg, dd: rDD, av: rAv, cap: rCap, mas: rMas, est: rEst })[tab](), render.t === tab);
+  render.t = tab;
   panel.scrollTop = 0;
   if (tab !== 'est') tabAnim();
+  try {
+    visual(tab);
+  } catch (e) {
+    console.error(e);
+  }
   try {
     liven(panel);
   } catch (e) {}

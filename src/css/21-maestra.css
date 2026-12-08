@@ -1,0 +1,264 @@
+/* Vista maestra: tablero de oficina hecho con las mismas piezas de la app
+   (resumen de Hoy, Avance por zona, Gestorías, alertas del Día D). Sigue el modo claro u oscuro del aparato. */
+body.maestra {
+  background: var(--bg);
+}
+body.maestra #leg {
+  display: none !important;
+}
+body.maestra #mapwrap {
+  position: fixed;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line);
+}
+body.maestra #mv {
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  padding: 14px 18px 18px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr) 400px;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: 'hd hd hd' 'l map r';
+  gap: 14px 18px;
+  pointer-events: none;
+}
+body.maestra #mv > *,
+body.maestra #mv .mvbody > * {
+  pointer-events: auto;
+}
+body.maestra #mv::before {
+  display: none;
+}
+#mv .mvbody {
+  display: contents;
+}
+#mv .mvmap {
+  grid-area: map;
+  position: relative;
+  pointer-events: none !important;
+  min-height: 240px;
+}
+#mv .mvmapleg {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 7px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+/* encabezado, como el saludo de Hoy */
+.mvhd {
+  grid-area: hd;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 12px;
+  position: relative;
+}
+.mvhd::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #009a44 0 33.33%, #e9e9e9 33.33% 66.66%, #ce1126 66.66%);
+}
+.mvhd h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mvhd h1 small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mut);
+}
+.mvnow {
+  margin-left: auto;
+  text-align: right;
+}
+#mv .mvclock {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mvdate::first-letter {
+  text-transform: uppercase;
+}
+#mv .mvx {
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* columnas */
+.mvcol {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.mvcol::-webkit-scrollbar {
+  display: none;
+}
+.mvleft {
+  grid-area: l;
+}
+.mvright {
+  grid-area: r;
+}
+#mv .vhero {
+  margin-top: 0;
+}
+#mv .vhero button {
+  cursor: default;
+}
+#mv .avv {
+  margin-bottom: 12px;
+}
+#mv .mvc {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+}
+#mv .mvc h2,
+#mv h2.mvh {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+#mv h2.mvh {
+  margin-top: 4px;
+}
+#mv .vzonas {
+  margin-top: 0;
+}
+#mv .kpi {
+  margin: 0 0 12px;
+}
+#mv .vtipos {
+  margin: 0 0 12px;
+}
+#mv .vt {
+  cursor: default;
+}
+#mv .ddal {
+  margin: 0 0 6px;
+}
+#mv .ddal .mval {
+  cursor: default;
+}
+#mv .ddal .mval b {
+  font-weight: 700;
+}
+.mvmas {
+  font-size: 13px;
+  padding: 2px 4px 8px;
+}
+.mvi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.mvi:last-child {
+  border-bottom: 0;
+}
+.mvit {
+  flex: 1;
+  min-width: 0;
+}
+.mvit b {
+  display: block;
+}
+.mvit .mut {
+  display: block;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#mv .mvi .vchip {
+  flex: none;
+}
+.mvzt {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mvzt:last-child {
+  border-bottom: 0;
+}
+.mvzt .vtermo.sm {
+  margin: 2px 0 0;
+}
+#mv .ddk {
+  margin: 0 0 12px;
+}
+
+/* laptop */
+@media (max-width: 1500px) {
+  body.maestra #mv {
+    grid-template-columns: 360px minmax(0, 1fr) 340px;
+    gap: 12px 14px;
+    padding: 10px 12px 12px;
+  }
+  #mv .mvclock {
+    font-size: 24px;
+  }
+}
+@media (max-width: 1150px) {
+  body.maestra #mv {
+    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-areas: 'hd hd' 'l map' 'l r';
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 0.8fr);
+  }
+}
+
+/* celular o tableta vertical: mapa arriba, todo lo demás se desliza abajo */
+@media (max-width: 820px) {
+  body.maestra #mv {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+  .mvdate {
+    display: none;
+  }
+  #mv .mvmap {
+    flex: none;
+    height: 38vh;
+    min-height: 0;
+  }
+  #mv .mvbody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #mv .mvbody > * {
+    flex: none;
+    overflow: visible;
+  }
+}

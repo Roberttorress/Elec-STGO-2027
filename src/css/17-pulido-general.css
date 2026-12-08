@@ -5,7 +5,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not(.hc) {
     --sh: 0 1px 2px #0006;
-    --bgrad: linear-gradient(180deg, #e84a5f, #b00d27);
+    --bgrad: linear-gradient(180deg, #e8455a, #b70e2a);
   }
 }
 body {
@@ -342,7 +342,7 @@ select {
 }
 #gate,
 #boot {
-  background: radial-gradient(120% 80% at 50% 0, #e0283f 0, #c8102e 45%, #7a0a1c 100%) !important;
+  background: radial-gradient(120% 80% at 50% 0, #2e6bcb 0, #c8102e 45%, #143a75 100%) !important;
 }
 #gate::before,
 #boot::before {

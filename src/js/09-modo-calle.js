@@ -311,7 +311,9 @@ function endStreet() {
   $('modal').style.display = 'flex';
   $('mback').onclick = () => closeModal();
   $('mok').onclick = () => {
+    const was = dd(d).done;
     S.days[dk(d)] = { ...dd(d), done: $('mdone').checked || o.done, at: Date.now(), sum };
+    if (!was && S.days[dk(d)].done && typeof spark === 'function') spark();
     save(true);
     closeModal();
     leaveStreet();

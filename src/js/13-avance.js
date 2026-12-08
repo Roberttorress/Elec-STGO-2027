@@ -61,6 +61,8 @@ function rAv() {
     '<span><i style="background:var(--line)"></i>Por venir ' +
     (DAYS.length - Math.max(due, done.length)) +
     '</span></div>';
+  /* plan contra realidad: recorridos acumulados planeados y hechos */
+  if (!pre) h += avBurn(t, due, done.length, nD);
   /* 2. votos */
   h +=
     '<h2>Votos a favor identificados</h2><div class="avbig"><b>' +
@@ -137,15 +139,16 @@ function rAv() {
   if (todo.length)
     h +=
       '<h2>Dónde rinde más ir <span class="mut">sin visitar, más votos por sumar</span></h2>' +
+      avMapa(visited, todo) +
       todo
-        .map((s) => {
+        .map((s, i) => {
           const nx = DAYS.find((d) => d.secs.includes(s) && !dd(d).done);
           return (
             '<div class="srow avs" data-s="' +
             s +
-            '"><span><span class="sem" style="background:' +
-            CAT[SB[s].cat].c +
-            '"></span><b>' +
+            '"><span><span class="avn">' +
+            (i + 1) +
+            '</span><b>' +
             pad(s) +
             '</b> ' +
             esc((SB[s].col || '').split(',')[0]) +
@@ -270,4 +273,125 @@ function rAv() {
         } catch (_) {}
       }),
   );
+}
+
+/* gráfica de recorridos acumulados: raya gris lo planeado, verde lo hecho */
+function avBurn(t, due, done, nD) {
+  const ds = [...new Set(DAYS.map((d) => d.fecha))].sort(),
+    T0 = Date.parse(ds[0]),
+    T1 = Date.parse(ds.at(-1)),
+    W = 360,
+    H = 140,
+    X = (f) => 14 + ((W - 26) * (Date.parse(f) - T0)) / Math.max(1, T1 - T0),
+    Y = (v) => H - 20 - ((H - 32) * v) / DAYS.length;
+  let cum = 0,
+    plan = '';
+  ds.forEach((f) => {
+    cum += DAYS.filter((d) => d.fecha === f).length;
+    plan += (plan ? 'L' : 'M') + X(f).toFixed(1) + ' ' + Y(cum).toFixed(1);
+  });
+  /* lo hecho, por la fecha en que se marcó (o la del plan si no hay) */
+  const at = DAYS.filter((d) => dd(d).done).map((d) => (dd(d).at ? isoLocal(dd(d).at) : d.fecha)),
+    tt = t > ds.at(-1) ? ds.at(-1) : t < ds[0] ? ds[0] : t;
+  let real = 'M' + X(ds[0]).toFixed(1) + ' ' + Y(0).toFixed(1),
+    cr = 0;
+  ds.filter((f) => f <= tt).forEach((f) => {
+    cr = at.filter((a) => a <= f).length;
+    real += 'L' + X(f).toFixed(1) + ' ' + Y(cr).toFixed(1);
+  });
+  cr = at.length;
+  const xt = X(tt),
+    gap = due - done;
+  return (
+    '<div class="card avburn"><b>Plan contra realidad</b><div class="mut">Raya gris: lo planeado · verde: lo hecho</div><svg viewBox="0 0 ' +
+    W +
+    ' ' +
+    H +
+    '" role="img" aria-label="' +
+    done +
+    ' recorridos hechos de ' +
+    due +
+    ' que tocaban"><line x1="14" y1="' +
+    Y(0) +
+    '" x2="' +
+    (W - 12) +
+    '" y2="' +
+    Y(0) +
+    '" stroke="var(--line)"/><path d="' +
+    plan +
+    '" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/><path class="avreal" d="' +
+    real +
+    '" fill="none" stroke="#1a9d2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="' +
+    xt +
+    '" y1="8" x2="' +
+    xt +
+    '" y2="' +
+    Y(0) +
+    '" stroke="#d93025" stroke-width="2"/><text x="' +
+    (xt + 5) +
+    '" y="18" font-size="11" font-weight="700" fill="#d93025">hoy</text><circle cx="' +
+    xt +
+    '" cy="' +
+    Y(due) +
+    '" r="5" fill="var(--card)" stroke="var(--mut)" stroke-width="2"/><circle cx="' +
+    xt +
+    '" cy="' +
+    Y(cr) +
+    '" r="6" fill="#1a9d2b" stroke="var(--card)" stroke-width="2"/><text x="14" y="' +
+    (H - 4) +
+    '" font-size="11" fill="var(--mut)">' +
+    fdate(ds[0], { day: 'numeric', month: 'short' }) +
+    '</text><text x="' +
+    (W - 12) +
+    '" y="' +
+    (H - 4) +
+    '" font-size="11" fill="var(--mut)" text-anchor="end">' +
+    fdate(ds.at(-1), { day: 'numeric', month: 'short' }) +
+    '</text></svg><div class="avbn"><div><b style="color:#1a9d2b">' +
+    done +
+    '</b>hechos</div><div><b>' +
+    due +
+    '</b>tocaban a hoy</div><div><b style="color:' +
+    (gap > 0 ? '#d93025' : '#1a9d2b') +
+    '">' +
+    Math.abs(gap) +
+    '</b>' +
+    (gap > 0 ? 'atrasados' : 'adelantados') +
+    '</div>' +
+    (nD >= 0 ? '<div><b>' + nD + '</b>días al Día D</div>' : '') +
+    '</div></div>'
+  );
+}
+/* mapa del municipio: verde lo recorrido, números donde rinde más ir */
+function avMapa(visited, todo) {
+  const G = vProj(360, 8);
+  let h = '<div class="card avmapa"><svg viewBox="0 0 360 ' + G.h + '" role="img" aria-label="Mapa de secciones recorridas y siguientes">';
+  Object.keys(SB).forEach((s) => {
+    h += '<path d="' + G.path(SB[s].rings[0]) + '" fill="' + (visited.has(+s) ? '#1a9d2b99' : 'var(--avm,#e3e7ec)') + '" stroke="var(--card)" stroke-width="1"/>';
+  });
+  todo.forEach((s, i) => {
+    const R = SB[s].rings[0];
+    let cx = 0,
+      cy = 0;
+    R.forEach(([a, b]) => {
+      const q = G.P(a, b);
+      cx += q[0];
+      cy += q[1];
+    });
+    cx /= R.length;
+    cy /= R.length;
+    h +=
+      '<circle cx="' +
+      cx.toFixed(1) +
+      '" cy="' +
+      cy.toFixed(1) +
+      '" r="11" fill="#c8102e" stroke="#fff" stroke-width="2.5"/><text x="' +
+      cx.toFixed(1) +
+      '" y="' +
+      (cy + 4).toFixed(1) +
+      '" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">' +
+      (i + 1) +
+      '</text>';
+  });
+  return h + '</svg><div class="vzleg"><span><i style="background:#1a9d2b99"></i>Recorrida</span><span><i style="background:#c8102e;border-radius:50%"></i>Siguientes con más votos por sumar</span></div></div>';
 }

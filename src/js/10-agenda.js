@@ -199,10 +199,7 @@ function agRender() {
   else if (agDay >= '2027-06-03' && agDay < DIAD)
     h +=
       '<div class="agban veda">' + svgIc('pause') + '<div><b>Veda electoral</b><div>Sin actos de campaña ni propaganda</div></div></div>';
-  if (L.length)
-    h +=
-      '<div class="agtl">' +
-      L.map((e) => {
+  const agItem = (e, st, nar) => {
         const k = AGT[e.tp] || AGT.otr,
           d = e.tp === 'rec' ? DAYS.find((x) => 'r' + x.dia === e.id) : null,
           done = d ? dd(d).done : e.est === 'hecho',
@@ -210,13 +207,16 @@ function agRender() {
           pl = agPlace(e);
         return (
           '<div class="agi' +
+          (nar ? ' nar' : '') +
           (done ? ' done' : '') +
           (canc ? ' canc' : '') +
           '" data-e="' +
           e.id +
           '" style="--c:' +
-          k[1] +
-          '"><div class="agt"><b>' +
+          (d ? (d.turno === 'Mañana' ? '#e8a200' : '#d9541e') : k[1]) +
+          (st || '') +
+          '">' +
+          (d ? '<span class="agth">' + vRuta(d, 50) + '</span>' : '')+'<div class="agt"><b>' +
           esc(e.hi || '') +
           '</b><span>' +
           esc(e.hf || '') +
@@ -225,6 +225,7 @@ function agRender() {
           '</i><div><b>' +
           esc(e.tp === 'rec' ? 'Recorrido ' + (e.n.includes('Mañana') ? 'de la mañana' : 'de la tarde') : e.n || AGN[e.tp]) +
           '</b><div class="mut">' +
+          (st && e.hi ? '<span class="agtm">' + esc(e.hi) + (e.hf ? '–' + esc(e.hf) : '') + '</span>' : '') +
           esc(pl) +
           (d ? ' · ' + (d.len / 1000).toFixed(1) + ' km' : '') +
           '</div>' +
@@ -238,9 +239,91 @@ function agRender() {
               '</div>') +
           '</div></div>'
         );
-      }).join('') +
+  };
+  /* resumen del día */
+  if (L.length) {
+    const R = L.map((e) => (e.tp === 'rec' ? DAYS.find((x) => 'r' + x.dia === e.id) : null)).filter(Boolean),
+      km = R.reduce((a, d) => a + d.len, 0) / 1000,
+      ns = new Set(R.flatMap((d) => d.secs)).size,
+      ne = L.length - R.length;
+    h +=
+      '<div class="agsum">' +
+      (R.length ? '<div><b>' + R.length + '</b>' + (R.length === 1 ? 'recorrido' : 'recorridos') + '</div><div><b>' + km.toFixed(1) + ' km</b>a pie</div><div><b>' + ns + '</b>secciones</div>' : '') +
+      (ne ? '<div><b>' + ne + '</b>' + (ne === 1 ? 'evento' : 'eventos') + '</div>' : '') +
       '</div>';
-  else
+  }
+  /* línea de tiempo: cada actividad ocupa el alto de lo que dura */
+  const hm = (x) => {
+    const m = String(x || '').match(/^(\d{1,2}):(\d{2})/);
+    return m ? +m[1] + +m[2] / 60 : null;
+  };
+  const T = L.map((e) => {
+      const a0 = hm(e.hi);
+      let a1 = hm(e.hf);
+      if (a0 != null && (a1 == null || a1 <= a0)) a1 = a0 + 1;
+      return { e, a0, a1 };
+    }),
+    timed = T.filter((x) => x.a0 != null).sort((x, y) => x.a0 - y.a0),
+    loose = T.filter((x) => x.a0 == null);
+  if (loose.length) h += '<div class="agtl">' + loose.map((x) => agItem(x.e)).join('') + '</div>';
+  if (timed.length) {
+    const PX = 58,
+      h0 = Math.min(8, Math.floor(timed[0].a0)),
+      h1 = Math.max(21, Math.ceil(Math.max(...timed.map((x) => x.a1)))),
+      Y = (v) => (v - h0) * PX;
+    /* columnas cuando dos actividades se enciman */
+    const cols = [];
+    let grp = [],
+      gEnd = -1;
+    const flush = () => {
+      const n = Math.max(...grp.map((x) => x.col)) + 1;
+      grp.forEach((x) => (x.n = n));
+      grp = [];
+    };
+    timed.forEach((x) => {
+      if (x.a0 >= gEnd && grp.length) {
+        flush();
+        cols.length = 0;
+      }
+      let c = cols.findIndex((end) => end <= x.a0);
+      if (c < 0) c = cols.length;
+      cols[c] = x.a1;
+      x.col = c;
+      grp.push(x);
+      gEnd = Math.max(gEnd, x.a1);
+    });
+    if (grp.length) flush();
+    let rail = '';
+    for (let hh = h0; hh <= h1; hh++) rail += '<span class="agh0" style="top:' + Y(hh) + 'px">' + String(hh).padStart(2, '0') + ':00</span><i class="agh1" style="top:' + Y(hh) + 'px"></i>';
+    const nowH = agDay === t ? new Date().getHours() + new Date().getMinutes() / 60 : null;
+    h +=
+      '<div class="agtl2" style="height:' +
+      (Y(h1) + 8) +
+      'px">' +
+      rail +
+      timed
+        .map((x) =>
+          agItem(
+            x.e,
+            ';top:' +
+              (Y(x.a0) + 2) +
+              'px;height:' +
+              Math.max(PX - 4, (x.a1 - x.a0) * PX - 4) +
+              'px;left:calc(' +
+              (100 * x.col) / x.n +
+              '% + 8px);width:calc(' +
+              100 / x.n +
+              '% - 10px)',
+            x.n > 1,
+          ),
+        )
+        .join('') +
+      (nowH != null && nowH >= h0 && nowH <= h1
+        ? '<div class="agnow" style="top:' + Y(nowH) + 'px"><span>Ahora ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false }) + '</span></div>'
+        : '') +
+      '</div>';
+  }
+  if (!L.length)
     h +=
       '<div class="agempty">' +
       svgIc('cal') +

@@ -224,7 +224,7 @@ function draw() {
     ctx.globalAlpha = 0.55;
     ctx.fill(sel.path);
     ctx.globalAlpha = 1;
-    if (typeof LY === 'function' && LY() === 'pel') {
+    if (typeof LY === 'function' && typeof encIs === 'function' && encIs('pel')) {
       ctx.strokeStyle = dark() ? '#fff' : '#15181d';
       ctx.lineWidth = 2.6 / s;
       ctx.stroke(sel.path);
@@ -333,7 +333,10 @@ function draw() {
       ctx.fill();
     });
   if (drawTop) drawTop();
+  drawCalor();
   drawCasillas();
+  drawEscuelas();
+  drawPuntosExtra();
   drawCallouts();
   if (!window.MAE && view.z >= 14)
     S.caps.forEach((k) => {

@@ -146,7 +146,7 @@ function bindAg() {
     (b) =>
       (b.onclick = () => {
         agSeg = b.dataset.ag;
-        rAg();
+        chipsKeep(rAg);
         panel.scrollTop = 0;
         animIn(panel, 'inF');
       }),
@@ -156,7 +156,7 @@ function bindAg() {
     (b) =>
       (b.onclick = () => {
         evFil = b.dataset.ef;
-        rAg();
+        chipsKeep(rAg);
       }),
   );
   q(

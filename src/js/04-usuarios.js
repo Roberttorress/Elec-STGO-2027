@@ -35,6 +35,9 @@ const ROLES = {
   c2: { n: 'C2 · Administrador', d: 'Coordinación. Ve y administra todo.' },
   c31: { n: 'C3 · Gestoría', d: 'Solo gestorías: levantar, dar seguimiento y resolver.' },
   c32: { n: 'C3 · Chofer / Agenda', d: 'Solo agenda y rutas de recorridos.' },
+  c4: { n: 'Seccional', d: 'Ve y captura solo la pirámide de su sección.' },
+  c5: { n: 'Manzanera', d: 'Ve y captura solo a sus promotores y promovidos.' },
+  c6: { n: 'Promotor', d: 'Ve y captura solo a sus promovidos.' },
 };
 const PERMS = [
   ['recorridos', 'Ver rutas y hacer recorridos'],
@@ -56,9 +59,14 @@ const PERM0 = {
   c2: Object.fromEntries(PERMS.map((p) => [p[0], true])),
   c31: { gestorias_ver: true, gestorias_editar: true, gestorias_datos: true, propuestas: true },
   c32: { agenda: true, recorridos: true },
+  c4: { estructura: true },
+  c5: { estructura: true },
+  c6: { estructura: true },
 };
+
 S.users = S.users || [{ id: 'u1', n: 'Jorge Espronceda', rol: 'c1', tel: '', pin: '', on: true }];
 S.perm = S.perm || JSON.parse(JSON.stringify(PERM0));
+['c4', 'c5', 'c6'].forEach((r) => (S.perm[r] = S.perm[r] || { estructura: true }));
 const curUser = () => S.users.find((u) => u.id === S.me && u.on) || null;
 function can(p) {
   const u = curUser();
@@ -206,7 +214,7 @@ function openUsers(view) {
       Object.keys(ROLES)
         .map((r) => '<option value="' + r + '"' + (u.rol === r ? ' selected' : '') + '>' + ROLES[r].n + '</option>')
         .join('') +
-      '</select></label><input id="up" type="password" inputmode="numeric" maxlength="6" placeholder="PIN de 4 a 6 dígitos para entrar en un teléfono" value="' +
+      '</select></label><div id="urama"></div><input id="up" type="password" inputmode="numeric" maxlength="6" placeholder="PIN de 4 a 6 dígitos para entrar en un teléfono" value="' +
       esc(u.pin) +
       '">' +
       (lockC1 ? '' : '<label class="sw"><input type="checkbox" id="uon" ' + (u.on ? 'checked' : '') + '> Tiene acceso</label>') +
@@ -217,6 +225,38 @@ function openUsers(view) {
       (!isNew && !lockC1 ? '<button class="btn sec" id="udel" style="color:#b3261e">Quitar usuario</button>' : '');
     b.innerHTML = h;
     b.scrollTop = 0;
+    /* a qué parte de la pirámide pertenece (seccional, manzanera o promotor) */
+    const ramaUI = () => {
+      const r = $('ur').value,
+        box = $('urama');
+      if (!/^c[456]$/.test(r)) {
+        box.innerHTML = '';
+        return;
+      }
+      const cur = u.rama || {},
+        opts = [];
+      Object.values(SB)
+        .sort((a, b) => a.s - b.s)
+        .forEach((x) => {
+          if (r === 'c4') opts.push([x.s + '', 'Sección ' + pad(x.s) + (op('s' + x.s) ? ' · ' + op('s' + x.s).n : '')]);
+          else
+            mzOf(x.s).forEach((m) => {
+              if (r === 'c5') opts.push([x.s + '|' + m.id, 'Secc. ' + pad(x.s) + ' · ' + m.n]);
+              else ptOf(m).forEach((p) => !p.x && opts.push([x.s + '|' + m.id + '|' + p.id, 'Secc. ' + pad(x.s) + ' · ' + m.n + ' · ' + p.n]));
+            });
+        });
+      const val = [cur.s, cur.m, cur.p].filter(Boolean).join('|');
+      box.innerHTML =
+        '<label><span class="mut">' +
+        (r === 'c4' ? '¿De qué sección es seccional?' : r === 'c5' ? '¿Qué manzanera es?' : '¿Qué promotor es?') +
+        '</span>' +
+        (opts.length
+          ? '<select id="urs"><option value="">Escoge…</option>' + opts.map((o) => '<option value="' + o[0] + '"' + (o[0] === val ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>'
+          : '<div class="mut">Primero agrégala en Estructura → Territorio.</div>') +
+        '</label>';
+    };
+    $('ur').onchange = ramaUI;
+    ramaUI();
     $('uback').onclick = () => openUsers();
     $('usave').onclick = () => {
       const n = $('un').value.trim();
@@ -230,6 +270,15 @@ function openUsers(view) {
         return;
       }
       Object.assign(u, { n, tel: $('ut').value.trim(), rol: lockC1 ? 'c1' : $('ur').value, pin, on: lockC1 ? true : $('uon').checked });
+      if (/^c[456]$/.test(u.rol)) {
+        const sv = ($('urs') && $('urs').value) || '';
+        if (!sv) {
+          toast('Escoge a qué parte de la estructura pertenece');
+          return;
+        }
+        const [ss, mm, pp] = sv.split('|');
+        u.rama = { s: +ss, m: mm || null, p: pp || null };
+      } else delete u.rama;
       if (isNew) S.users.push(u);
       save(true);
       applyPerms();

@@ -358,7 +358,7 @@ function bindDD() {
     (b) =>
       (b.onclick = () => {
         ddv = b.dataset.ddv;
-        rDD();
+        chipsKeep(rDD);
         panel.scrollTop = 0;
         animIn(panel, 'inF');
       }),
@@ -1123,6 +1123,7 @@ function rDD() {
       '</b><span>incidencias</span></div><div><b>' +
       r.act +
       '</b><span>actas</span></div></div>';
+    if (r.act) h += vTermo(r, vMeta());
     const al = [];
     if (live && (isD ? hm > '08:15' : true) && r.inst < r.cas)
       al.push(['ni', '#f29900', 'clock', r.cas - r.inst + ' sin reporte de instalación']);
@@ -1372,6 +1373,7 @@ function rDD() {
         ' de ' +
         r.cas +
         ' actas</span></div></div>' +
+        vTermo(r, vMeta()) +
         stack(r.b) +
         blocRows(r.b);
       const mx = Math.max(1, ...S.dd.cfg.p.map((p) => r.v[p.k] || 0));
@@ -1405,7 +1407,7 @@ function rDD() {
             '/' +
             zr.cas +
             ' actas</em></div>' +
-            (zr.act ? stack(zr.b) + blocRows(zr.b) : '<div class="mut">Sin actas todavía</div>') +
+            (zr.act ? vTermo(zr, vMeta(z.secs), 1) + stack(zr.b) + blocRows(zr.b) : '<div class="mut">Sin actas todavía</div>') +
             '</div>'
           );
         }).join('') +

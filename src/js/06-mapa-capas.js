@@ -22,7 +22,7 @@ S.casfix = S.casfix || {};
 const casKey = (g) => g.s + '|' + g.cs[0];
 const casPos = (g) => S.casfix[casKey(g)] || { lon: g.lon, lat: g.lat };
 let casHits = [];
-const casVisible = () => !window.MAE && (S.prefs.casL || (tab === 'dd' && view.z >= 13) || view.z >= 15.5);
+const casVisible = () => (window.MAE ? todayIso() >= DIAD : S.prefs.casL || (tab === 'dd' && view.z >= 13) || view.z >= 15.5);
 function casState(g) {
   const X = g.cs.map((c) => cg(g.s + '-' + c));
   if (X.some((x) => (x.inc || []).some((i) => !i.r))) return '#d93025';
@@ -242,7 +242,7 @@ const lyOk = (k) => {
   return !!l && l[3]();
 };
 const LY = () => {
-  if (window.MAE) return 'res';
+  if (window.MAE) return todayIso() >= DIAD ? 'res' : 'av';
   const k = S.prefs.layer || 'res';
   return lyOk(k) ? k : 'res';
 };
@@ -300,7 +300,7 @@ function lyData() {
     SECS.forEach((x) => {
       const o = S.org.p['s' + x.s],
         need = prNeed(x.s),
-        pr = Math.min(oc('pr' + x.s), need);
+        pr = Math.min(prCount(x.s), need);
       if (!(o && o.n)) add(x.s, '#d93025', 0.5, 'sin', '');
       else if (need && pr / need < 0.5) add(x.s, '#f29900', 0.5, 'prom', pr + '/' + need);
       else add(x.s, '#1a9d2b', 0.5, 'ok', pr + '/' + need);
@@ -424,7 +424,16 @@ function lyMenu() {
     (S.prefs.gOff ? '' : ' checked') +
     '> Gestorías</label><label class="sw"><input type="checkbox" id="ly_c"' +
     (S.prefs.casL ? ' checked' : '') +
-    '> Casillas</label>' +
+    '> Casillas</label><label class="sw"><input type="checkbox" id="ly_b"' +
+    (S.prefs.bardL ? ' checked' : '') +
+    '> Bardas</label><label class="sw"><input type="checkbox" id="ly_e"' +
+    (S.prefs.escL ? ' checked' : '') +
+    '> Escuelas</label><label class="sw"><input type="checkbox" id="ly_h"' +
+    (S.prefs.heatL ? ' checked' : '') +
+    '> Mapa de calor de gestorías</label>' +
+    (can('estructura')
+      ? '<label class="sw"><input type="checkbox" id="ly_m"' + (S.prefs.manzL ? ' checked' : '') + '> Casas de seccionales y manzaneras</label>'
+      : '') +
     '<button class="btn sec" id="ly_x" style="margin-top:10px">Listo</button>';
   $('modal').style.display = 'flex';
   $('mbox').scrollTop = 0;
@@ -449,7 +458,62 @@ function lyMenu() {
     save();
     reqDraw();
   };
+  $('ly_e').onchange = (e) => {
+    S.prefs.escL = e.target.checked;
+    save();
+    reqDraw();
+    if (e.target.checked) toast(escuelas().length + ' escuelas que son sede de casilla');
+  };
+  $('ly_h').onchange = (e) => {
+    S.prefs.heatL = e.target.checked;
+    save();
+    reqDraw();
+  };
+  $('ly_b').onchange = (e) => {
+    S.prefs.bardL = e.target.checked;
+    save();
+    reqDraw();
+    if (e.target.checked && !(S.bardas || []).length) toast('Todavía no hay bardas registradas');
+  };
+  if ($('ly_m'))
+    $('ly_m').onchange = (e) => {
+      S.prefs.manzL = e.target.checked;
+      save();
+      reqDraw();
+      if (e.target.checked && !casasLista().length)
+        toast(window.SRV && window.SRV.casas ? 'Todavía no hay casas marcadas' : 'Las casas aparecen al conectar el servidor seguro');
+    };
   $('ly_x').onclick = closeModal;
+}
+/* Bardas y casas de manzaneras: por ahora sin datos. S.bardas y S.manzCasas serán listas de {lat, lon, ...}
+   cuando se carguen desde el servidor. Las casas de manzaneras solo las ve quien tiene permiso de estructura. */
+function drawPuntosExtra() {
+  const capas = [];
+  if (S.prefs.bardL) capas.push([S.bardas || [], '#C8102E', 'B']);
+  if (S.prefs.manzL && can('estructura')) {
+    const L = casasLista();
+    capas.push([L.filter((c) => c.tipo === 's'), '#7b4fa0', 'S']);
+    capas.push([L.filter((c) => c.tipo !== 's'), '#006847', 'M']);
+  }
+  capas.forEach(([lista, color, letra]) =>
+    lista.forEach((g) => {
+      if (g.lat == null || g.lon == null) return;
+      const q = proj(g.lon, g.lat);
+      if (q[0] < -20 || q[0] > W + 20 || q[1] < -20 || q[1] > H + 20) return;
+      ctx.beginPath();
+      ctx.arc(q[0], q[1], 9, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#fff';
+      ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 10px system-ui,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(letra, q[0], q[1] + 0.5);
+    }),
+  );
 }
 (function () {
   const gp = $('gps'),
@@ -612,6 +676,10 @@ function gClusters() {
 }
 function drawCallouts() {
   clHits = [];
+  if (window.MAE && todayIso() >= DIAD) {
+    gHits = [];
+    return;
+  }
   if (view.z >= 13.6) gCards = true;
   else if (view.z < 13.4) gCards = false;
   if (window.MAE || S.prefs.gOff || gCards) {
@@ -743,7 +811,7 @@ function drawCallouts() {
             cy = y + H1 / 2;
           ctx.beginPath();
           ctx.arc(cx, cy, R, 0, 7);
-          ctx.fillStyle = c;
+          ctx.fillStyle = catC(k.cat);
           ctx.fill();
           const sc = (R * 1.15) / 24;
           ctx.save();
@@ -755,6 +823,14 @@ function drawCallouts() {
           ctx.lineJoin = 'round';
           icP(CATI[k.cat] || 'pin').forEach((pp) => ctx.stroke(pp));
           ctx.restore();
+          /* estado: punto en la esquina del ícono */
+          ctx.beginPath();
+          ctx.arc(cx + R * 0.72, cy + R * 0.72, R * 0.38, 0, 7);
+          ctx.fillStyle = c;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = dk ? '#2c2c2e' : '#fff';
+          ctx.stroke();
           const tx = x + R * 2 + 16,
             tw = w - (R * 2 + 24);
           ctx.textAlign = 'left';
@@ -855,3 +931,12 @@ function gTap(x, y) {
   return true;
 }
 /* lyApply() se llama al final del arranque (99-arranque): las capas de gestorías y estructura usan funciones de módulos posteriores. */
+
+/* casas de seccionales (S, morado) y manzaneras (M, verde): vienen solo del servidor */
+function casasLista() {
+  try {
+    return (window.SRV && window.SRV.casas && window.SRV.casas.lista()) || [];
+  } catch (e) {
+    return [];
+  }
+}
