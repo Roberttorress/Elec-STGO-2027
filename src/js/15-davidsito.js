@@ -249,6 +249,10 @@ function dvBrief() {
     Q.map((q, i) => '<button role="tab" data-q="' + q[0] + '"' + (i ? '' : ' class="on" aria-selected="true"') + '>' + svgIc(q[1]) + q[2] + '</button>').join('') +
     (can('propuestas') ? '<button id="dvprop">' + svgIc('mega') + 'Propuestas</button>' : '') +
     '<button id="dvshare">' + svgIc('share') + 'Compartir</button></div>';
+  h +=
+    '<form class="dvask" id="dvask" autocomplete="off"><input id="dvin" type="text" enterkeyhint="send" placeholder="Pregúntale a Jorgito" aria-label="Pregúntale a Jorgito"><button type="submit" aria-label="Preguntar">' +
+    svgIc('msg') +
+    '</button></form><section class="dvsec" data-s="chat" hidden><div id="dvchat"></div></section>';
 
   /* ---- ¿Qué hago hoy? ---- */
   const rec = D.td
@@ -505,6 +509,11 @@ function dvBrief() {
   );
   anim(box.querySelector('.dvsec:not([hidden])'));
   dvBadge();
+  try {
+    dvAskWire(box);
+  } catch (e) {
+    console.error(e);
+  }
 }
 /* Jorgito ya solo tiene dos caras: el resumen y las propuestas */
 function openBot(v) {

@@ -2115,3 +2115,76 @@ button.oslot {
   font-weight: 500;
   color: var(--mut);
 }
+
+/* ================= Preguntas a Jorgito ================= */
+.dvask {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.dvask input {
+  flex: 1;
+  margin: 0 !important;
+  min-height: 44px;
+  border-radius: 22px !important;
+  padding: 0 16px !important;
+}
+.dvask button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--b);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.dvask button .ic,
+.dvask button svg {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+  margin: 0;
+}
+#dvchat .dvansb p {
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+#dvchat .dvansb p.mut {
+  font-size: 13.5px;
+}
+#dvchat > div + div {
+  margin-top: 14px;
+}
+.dvsug {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+.dvsug button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 16px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+#dvchat .dvansb p {
+  font-size: 15px;
+}
+.dvol {
+  margin: 0 0 8px;
+  padding-left: 22px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+a.dvr, a.dvr * {
+  text-decoration: none !important;
+  color: inherit;
+}
