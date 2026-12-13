@@ -428,9 +428,7 @@ function lyMenu() {
     (S.prefs.bardL ? ' checked' : '') +
     '> Bardas</label><label class="sw"><input type="checkbox" id="ly_e"' +
     (S.prefs.escL ? ' checked' : '') +
-    '> Escuelas</label><label class="sw"><input type="checkbox" id="ly_h"' +
-    (S.prefs.heatL ? ' checked' : '') +
-    '> Mapa de calor de gestorías</label>' +
+    '> Escuelas</label>' +
     (can('estructura')
       ? '<label class="sw"><input type="checkbox" id="ly_m"' + (S.prefs.manzL ? ' checked' : '') + '> Casas de seccionales y manzaneras</label>'
       : '') +
@@ -463,11 +461,6 @@ function lyMenu() {
     save();
     reqDraw();
     if (e.target.checked) toast(escuelas().length + ' escuelas que son sede de casilla');
-  };
-  $('ly_h').onchange = (e) => {
-    S.prefs.heatL = e.target.checked;
-    save();
-    reqDraw();
   };
   $('ly_b').onchange = (e) => {
     S.prefs.bardL = e.target.checked;

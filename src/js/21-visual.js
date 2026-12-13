@@ -426,7 +426,7 @@ function vVacios() {
 
 /* ---------- mapa de calor de gestorías abiertas ---------- */
 function drawCalor() {
-  if (!S.prefs.heatL || window.MAE) return;
+  return; /* mapa de calor de gestorías retirado */
   const L = S.caps.filter((c) => c.k === 'Petición' && !c.test && c.lon && ETST[etOf(c)] !== 'res');
   if (!L.length) return;
   const r = Math.max(26, Math.min(80, 18 * Math.pow(1.35, view.z - 12)));
