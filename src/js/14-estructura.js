@@ -623,6 +623,7 @@ function pyrTree(s, R) {
                         '</i><span>' +
                         esc(vv.n) +
                         (vv.dir ? '<small>' + esc(vv.dir) + '</small>' : '') +
+                        (vv.by ? '<small class="pyby">Lo registró ' + esc(vv.by.split(' ')[0]) + (vv.at ? ' el ' + new Date(vv.at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) : '') + '</small>' : '') +
                         '</span><em>' +
                         esc(vv.t || '') +
                         '</em><button data-del="' +
@@ -822,7 +823,12 @@ function bindEst() {
       }
       const L = (S.org.mz['s' + s] = S.org.mz['s' + s] || []),
         P = path(k.replace(/[pv]$/, ''));
-      const rec = { id: nid(), n, t: val('t'), dir: val('dir') };
+      const rec = { id: nid(), n, t: val('t'), dir: val('dir'), by: meName(), at: Date.now() };
+      const dup = orgDup(rec);
+      if (dup && !confirm('Ya está en la estructura: ' + dup + '.\n\n¿Guardar de todos modos?')) {
+        toast('No se guardó: ya estaba registrado');
+        return;
+      }
       if (k === 'm') L.push(rec);
       else if (/p$/.test(k)) {
         (L[P.i].pt = L[P.i].pt || []).push(rec);
@@ -895,4 +901,36 @@ function casaPick(k) {
     },
     () => openEst(estv),
   );
+}
+
+/* ¿esta persona ya está en la estructura? por teléfono, o por nombre y domicilio */
+function orgDup(r) {
+  const nt = (t) => String(t || '').replace(/\D/g, '').slice(-10),
+    nn = (t) =>
+      String(t || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .replace(/[^a-z0-9 ]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    t = nt(r.t),
+    n = nn(r.n),
+    d = nn(r.dir);
+  const same = (o) => (t.length === 10 && nt(o.t) === t) || (n && nn(o.n) === n && (!d || !nn(o.dir) || nn(o.dir) === d));
+  for (const k in S.org.p || {}) {
+    const o = S.org.p[k];
+    if (o && o.n && same(o)) return o.n + (/^s\d+$/.test(k) ? ', seccional de la ' + pad(k.slice(1)) : ', en Coordinación');
+  }
+  for (const k in S.org.mz || {}) {
+    const sec = pad(k.slice(1));
+    for (const m of S.org.mz[k] || []) {
+      if (same(m)) return m.n + ', manzanera en la ' + sec;
+      for (const pt of m.pt || []) {
+        if (!pt.x && same(pt)) return pt.n + ', promotor en la ' + sec;
+        for (const v of pt.pr || []) if (same(v)) return v.n + ', promovido en la ' + sec + (pt.x ? '' : ' (de ' + String(pt.n || '').split(' ')[0] + ')');
+      }
+    }
+  }
+  return '';
 }

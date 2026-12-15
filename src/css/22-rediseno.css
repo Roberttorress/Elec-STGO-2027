@@ -2188,3 +2188,220 @@ a.dvr, a.dvr * {
   text-decoration: none !important;
   color: inherit;
 }
+
+/* ================= Día D reforzado ================= */
+.ddgps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.ddgps > .ic {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  color: var(--mut);
+}
+.ddgps.ok > .ic {
+  color: #1a9d2b;
+}
+.ddgps.out > .ic {
+  color: #d93025;
+}
+.ddgps > span {
+  flex: 1;
+  min-width: 160px;
+}
+.ddgps b {
+  display: block;
+  font-size: 14.5px;
+}
+.ddgps em,
+.ddgps > em {
+  display: block;
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--mut);
+}
+.ddgps > .btn {
+  width: 100%;
+}
+.ddcredr {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.ddlock {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--b) 7%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--b) 25%, transparent);
+}
+.ddlock > .ic {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  color: var(--b);
+  flex: none;
+}
+.ddlock b {
+  display: block;
+}
+.ddlock span {
+  display: block;
+  font-size: 13px;
+  color: var(--mut);
+  margin: 2px 0 6px;
+}
+.ddlockf {
+  display: flex;
+  gap: 8px;
+}
+.ddlockf input {
+  flex: 1;
+  margin: 0 !important;
+  letter-spacing: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+.ddcode {
+  font: 600 26px system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0 4px;
+}
+.ddlog {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.ddlog summary {
+  cursor: pointer;
+  color: var(--mut);
+}
+.ddlog > div {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.ddq {
+  margin: 12px 0;
+}
+.ddqh {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ddqh span {
+  font-size: 12.5px;
+}
+.ddqr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+.ddqr span i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.ddqr b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.ddqr em {
+  grid-column: 1 / -1;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--mut);
+  padding-left: 16px;
+}
+.ddqw {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.ddqw.up {
+  background: color-mix(in srgb, #1a9d2b 10%, var(--card));
+}
+.ddqw.down {
+  background: color-mix(in srgb, #d93025 10%, var(--card));
+}
+.ddqn {
+  font-size: 12px;
+  margin-top: 6px;
+}
+.cred {
+  max-width: 300px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  color: #111;
+}
+.credh {
+  background: var(--b);
+  color: #fff;
+  padding: 12px 16px;
+}
+.credh b {
+  display: block;
+  font-size: 18px;
+}
+.credh span {
+  font-size: 13px;
+  opacity: 0.9;
+}
+.credb {
+  padding: 12px 16px 14px;
+  text-align: center;
+}
+.credr {
+  font-size: 12px;
+  color: #555;
+}
+.credn {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+.credc {
+  font-size: 13px;
+}
+.credc b {
+  display: block;
+}
+.credc span {
+  color: #555;
+}
+.credq .qrsvg {
+  width: 180px;
+  height: 180px;
+  margin: 10px auto 2px;
+  display: block;
+}
+.credf {
+  font-size: 11px;
+  color: #666;
+}
+.pyv .pyby {
+  color: var(--mut);
+  font-size: 11.5px;
+}
+
+.pyv .pyby {
+  color: var(--mut);
+  font-size: 11.5px;
+}

@@ -1,0 +1,17 @@
+const {chromium,ROOT,rec,mk,asUser}=require('./lib.js');
+const S='Promovidos sin duplicados';
+(async()=>{const b=await chromium.launch();const {p}=await mk(b,{iso:'2027-04-20T10:00:00-06:00'});await asUser(p,'c1');const S0=await p.evaluate(()=>{const s=Object.keys(SB)[0];window.S0=+s;return +s});const P0=await p.evaluate(()=>pad(S0));
+ await p.evaluate(()=>{S.org.mz={};S.org.mz['s'+S0]=[{id:'m1',n:'Rosa Treviño',t:'8110000001',dir:'Juárez 1',pt:[{id:'p1',n:'Luis Garza',t:'8110000002',dir:'Hidalgo 2',pr:[{id:'v1',n:'Ana López',t:'8110000003',dir:'Morelos 3',ok:1}]}]}];save(true)});
+ rec(S,'detecta mismo teléfono',await p.evaluate(()=>orgDup({n:'Otra',t:'(811) 000-0003'}).startsWith('Ana López, promovido en la '+pad(S0))),await p.evaluate(()=>orgDup({n:'Otra',t:'(811) 000-0003'})));
+ rec(S,'detecta mismo nombre y domicilio, sin acentos',await p.evaluate(()=>!!orgDup({n:'ana lopez',dir:'MORELOS 3'})));
+ rec(S,'no confunde nombres iguales con otro domicilio',await p.evaluate(()=>!orgDup({n:'Ana López',dir:'Zaragoza 9'})));
+ rec(S,'detecta manzaneras y promotores',await p.evaluate(()=>/manzanera/.test(orgDup({n:'X',t:'8110000001'}))&&/promotor/.test(orgDup({n:'X',t:'8110000002'}))));
+ await p.evaluate(()=>{openEst({v:'sec',s:S0});estv.op={root:true,m0:true,'m0p0':true};estv.ad='0.0v';});
+ await p.evaluate(()=>{estv.ad=[...document.querySelectorAll('[data-add]')].map(b=>b.dataset.add).find(k=>/v$/.test(k))||'';openEst({v:'sec',s:S0,op:estv.op,ad:estv.ad})});await p.waitForTimeout(400);
+ const k=await p.evaluate(()=>{const b=[...document.querySelectorAll('[data-add]')].find(b=>/v$/.test(b.dataset.add));if(b)b.click();return b&&b.dataset.add});await p.waitForTimeout(300);
+ await p.fill('.pyf [data-in="n"]','Pedro Ruiz');await p.fill('.pyf [data-in="t"]','8110000003');await p.check('.pyf [data-in="ok"]');
+ p._dlg=[];await p.click('.pyf [data-save]');await p.waitForTimeout(400);
+ rec(S,'al capturar un repetido avisa antes de guardar',(p._dlg||[]).some(m=>/Ya está en la estructura: Ana López/.test(m)),JSON.stringify(p._dlg)+' '+k);
+ rec(S,'guarda quién lo capturó y cuándo',await p.evaluate(()=>{const v=S.org.mz['s'+S0][0].pt[0].pr.slice(-1)[0];return v.n==='Pedro Ruiz'&&v.by===meName()&&v.at>0}));
+ await p.screenshot({path:ROOT+'/sim/shots/EST5.png'});
+ rec(S,'sin errores',!p._errs.length,p._errs.join('|'));await b.close()})();
