@@ -17,7 +17,7 @@ const {chromium,rec,mk,shot,asUser,noOverflow}=require('./lib');
   rec(K,'sin errores',!p._errs.length,p._errs.join(' | '))}
  const L='L fiscalización';{const {p}=await mk(b,{iso:'2027-05-10T10:00:00-06:00'});await asUser(p,'c2');
   await p.evaluate(()=>openFis('g'));await p.waitForTimeout(400);rec(L,'gastos y tope abre',await p.evaluate(()=>agSeg==='g'&&!!panel.querySelector('#gadd')&&/tope/i.test(panel.textContent)));
-  await p.evaluate(()=>{S.fz.g.push({id:'g1',cat:'prop',m:1300000,f:'2027-05-01',d:'Lonas'});save(true);openFis('g')});await p.waitForTimeout(300);
+  await p.evaluate(()=>{S.fz.cfg.tope=1500000;S.fz.g.push({id:'g1',cat:'prop',m:1300000,f:'2027-05-01',d:'Lonas'});save(true);openFis('g')});await p.waitForTimeout(300);
   rec(L,'alerta al pasar 80% del tope',await p.evaluate(()=>/8\d\.\d%|9\d\.\d%/.test(panel.textContent)&&(fzAlerts().some(a=>/tope/i.test(a.t||a.m||JSON.stringify(a))))),await p.evaluate(()=>JSON.stringify(fzAlerts()).slice(0,200)));
   await p.evaluate(()=>{tab='hoy';render()});rec(L,'Hoy avisa de fiscalización pendiente',await p.evaluate(()=>!!document.querySelector('.fzhoy')));
   await asUser(p,'c32');await p.evaluate(()=>{try{openFis('g')}catch(e){}});await p.waitForTimeout(200);rec(L,'chofer no puede abrir gastos',await p.evaluate(()=>!panel.querySelector('#gadd')&&!panel.querySelector('.fzhero')));
