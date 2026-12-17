@@ -216,8 +216,18 @@ function gestoriaTap(x, y) {
   gp.insertBefore(b, gp.firstChild);
 })();
 /* ---------- capas ---------- */
+/* quién ve qué en el mapa: los resultados y metas son de la coordinación; cada nivel ve lo suyo */
+const verRes = () => can('avance') || can('maestra');
+const lyBase = () => {
+  const l = ['ges', 'est', 'av', 'pri'].find((k) => lyOk(k));
+  return verRes() ? 'res' : l || 'nada';
+};
+const fueraDeRama = (s) => {
+  const R = typeof rama === 'function' ? rama() : null;
+  return !!(R && R.s && +s !== +R.s);
+};
 const LYS = [
-  ['res', 'Resultado 2024', 'Quién ganó cada sección', () => true, 'linear-gradient(135deg,#c8102e 0 34%,#f07d00 34% 67%,#8a1538 67%)'],
+  ['res', 'Resultado 2024', 'Quién ganó cada sección', () => verRes(), 'linear-gradient(135deg,#c8102e 0 34%,#f07d00 34% 67%,#8a1538 67%)'],
   [
     'av',
     'Avance',
@@ -243,8 +253,8 @@ const lyOk = (k) => {
 };
 const LY = () => {
   if (window.MAE) return todayIso() >= DIAD ? 'res' : 'av';
-  const k = S.prefs.layer || 'res';
-  return lyOk(k) ? k : 'res';
+  const k = S.prefs.layer || (verRes() ? 'res' : lyBase());
+  return lyOk(k) ? k : lyBase();
 };
 const gOpen3 = (c) => c.k === 'Petición' && !c.test && !/^(res|np)$/.test(et3(c));
 let lyCache = null;
@@ -279,6 +289,7 @@ function lyData() {
       q = (p) => D[Math.min(D.length - 1, Math.floor(D.length * p))],
       T = [q(0.2), q(0.4), q(0.6), q(0.8)];
     SECS.forEach((x) => {
+      if (fueraDeRama(x.s)) return;
       const i = T.filter((t) => x.delta >= t).length;
       add(x.s, PRI_C[i], 0.74, 'p' + i, '+' + fmt(x.delta));
     });
@@ -298,6 +309,7 @@ function lyData() {
     });
   } else if (k === 'est') {
     SECS.forEach((x) => {
+      if (fueraDeRama(x.s)) return;
       const o = S.org.p['s' + x.s],
         need = prNeed(x.s),
         pr = Math.min(prCount(x.s), need);
@@ -309,6 +321,7 @@ function lyData() {
   return (lyCache = { k, m, cnt });
 }
 const secFill = (x) => {
+  if (fueraDeRama(x.s)) return ['#b9bec7', 0.05];
   if (LY() === 'res') return rellenoResultado(x);
   const d = lyData().m[x.s];
   return d ? [d[0], d[1] * (dark() ? 1.12 : 1)] : ['#b9bec7', 0.14];

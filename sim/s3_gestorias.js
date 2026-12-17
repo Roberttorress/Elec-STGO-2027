@@ -7,16 +7,16 @@ const {chromium,rec,mk,shot,asUser,noOverflow}=require('./lib');
   rec(F,'sin permiso de GPS avisa y ofrece marcar en mapa',/Sin ubicación|Buscando/.test(t)&&/Marcar en mapa/.test(t),t);await shot(p,'F1_singps');
   await p.click('#cl_map');await p.waitForTimeout(500);rec(F,'modo elegir punto en mapa',await p.isVisible('#pick'));await p.evaluate(()=>{const x=SECS.find(s=>s.s===1595);const R=x.rings[0];view.lon=R.reduce((a,q)=>a+q[0],0)/R.length;view.lat=R.reduce((a,q)=>a+q[1],0)/R.length;view.z=17;reqDraw()});await p.waitForTimeout(300);await shot(p,'F2_pick');
   await p.click('#pk_ok');await p.waitForTimeout(400);rec(F,'punto marcado da sección y colonia',await p.evaluate(()=>/Secc\./.test(document.getElementById('cqloc').textContent)&&!!document.getElementById('c_col')));
-  await p.click('[data-cat=Basura]');await p.fill('#c_txt','No pasa el camión');await p.click('#c_s');await p.waitForTimeout(500);
+  await p.click('#mbox [data-cat=Basura]');await p.fill('#c_txt','No pasa el camión');await p.click('#c_s');await p.waitForTimeout(500);
   {const o=await p.evaluate(()=>{const c=S.caps[S.caps.length-1];return {g:c.gsrc,lon:c.lon,sec:c.sec,by:c.by,t:c.t}});rec(F,'se guarda con ubicación del mapa',o.g==='mapa'&&o.lon&&o.sec&&o.by==='Gestora Laura',JSON.stringify(o))}
   /* sin categoría / sin detalle */
   await p.click('#fab');await p.waitForTimeout(600);await p.click('#c_s');await p.waitForTimeout(300);rec(F,'no deja guardar sin tipo',await p.evaluate(()=>getComputedStyle(document.getElementById('modal')).display!=='none'));
-  await p.click('[data-cat=Agua]');await p.click('#c_s');await p.waitForTimeout(300);rec(F,'no deja guardar sin detalle ni nombre',await p.evaluate(()=>getComputedStyle(document.getElementById('modal')).display!=='none'));
+  await p.click('#mbox [data-cat=Agua]');await p.click('#c_s');await p.waitForTimeout(300);rec(F,'no deja guardar sin detalle ni nombre',await p.evaluate(()=>getComputedStyle(document.getElementById('modal')).display!=='none'));
   /* teléfono sin permiso */
   await p.fill('#c_txt','Fuga');await p.fill('#c_tel','8112223333');p._dlg=[];await p.click('#c_s');await p.waitForTimeout(500);
   rec(F,'teléfono sin permiso: pregunta y no lo guarda',await p.evaluate(()=>{const c=S.caps[S.caps.length-1];return c.t==='Fuga'&&!c.tel})&&(p._dlg||[]).length>0,(p._dlg||[]).join('|'));
   /* sin internet */
-  await ctx.setOffline(true);await p.click('#fab');await p.waitForTimeout(600);await p.click('[data-cat=Salud]');await p.fill('#c_txt','Silla de ruedas');await p.click('#c_s');await p.waitForTimeout(500);
+  await ctx.setOffline(true);await p.click('#fab');await p.waitForTimeout(600);await p.click('#mbox [data-cat=Salud]');await p.fill('#c_txt','Silla de ruedas');await p.click('#c_s');await p.waitForTimeout(500);
   rec(F,'sin internet se guarda igual',await p.evaluate(()=>S.caps[S.caps.length-1].cat==='Salud'));await ctx.setOffline(false);
   rec(F,'sin errores',!p._errs.length,p._errs.join(' | '));await ctx.close()}
  /* hoja de Drive: cola sin señal y envío al volver */
@@ -33,7 +33,7 @@ const {chromium,rec,mk,shot,asUser,noOverflow}=require('./lib');
   rec(D,'sin errores',!p._errs.length,p._errs.join(' | '));await ctx.close()}
  /* G. varios usuarios en un teléfono */
  const G='G multiusuario';{const {p}=await mk(b,{iso:'2027-04-20T11:00:00-06:00',ctx:{geolocation:{latitude:25.7105,longitude:-100.3395,accuracy:9},permissions:['geolocation']}});
-  await asUser(p,'c31','Gestora Laura');await p.click('#fab');await p.waitForTimeout(900);await p.click('[data-cat=Parques]');await p.fill('#c_txt','Juegos rotos');await p.click('#c_s');await p.waitForTimeout(400);
+  await asUser(p,'c31','Gestora Laura');await p.click('#fab');await p.waitForTimeout(900);await p.click('#mbox [data-cat=Parques]');await p.fill('#c_txt','Juegos rotos');await p.click('#c_s');await p.waitForTimeout(400);
   await asUser(p,'c2','Héctor Del Real');const id=await p.evaluate(()=>S.caps[S.caps.length-1].id);await p.evaluate(id=>openPet(S.caps.find(k=>k.id===id)),id);await p.waitForTimeout(300);await p.click('#sgnext');await p.waitForTimeout(300);
   {const o=await p.evaluate(id=>{const c=S.caps.find(k=>k.id===id);return {by:c.by,resp:c.resp,t:c.t}},id);rec(G,'recibió Laura, la atiende Héctor',o.by==='Gestora Laura'&&o.resp==='Héctor Del Real',JSON.stringify(o))}
   rec(G,'historial con nombres',await p.evaluate(id=>{const c=S.caps.find(k=>k.id===id);return c.seg.some(s=>s.by==='Héctor Del Real')},id));rec(G,'sin errores',!p._errs.length,p._errs.join(' | '))}

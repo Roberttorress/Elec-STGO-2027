@@ -1,0 +1,176 @@
+{"scn":"A acceso","name":"pide PIN la primera vez","ok":true,"info":""}
+{"scn":"A acceso","name":"PIN incorrecto no entra","ok":true,"info":""}
+{"scn":"A acceso","name":"PIN correcto entra","ok":true,"info":""}
+{"scn":"A acceso","name":"no vuelve a pedir PIN","ok":true,"info":""}
+{"scn":"A acceso","name":"sin errores","ok":true,"info":""}
+{"scn":"A acceso","name":"pide elegir usuario al abrir","ok":true,"info":""}
+{"scn":"A acceso","name":"sesión guardada","ok":true,"info":""}
+{"scn":"A acceso","name":"no vuelve a pedir sesión","ok":true,"info":""}
+{"scn":"A acceso","name":"usuario con PIN pide su PIN","ok":true,"info":""}
+{"scn":"A acceso","name":"PIN equivocado no cambia de usuario","ok":true,"info":""}
+{"scn":"A acceso","name":"PIN correcto cambia de usuario","ok":true,"info":""}
+{"scn":"A acceso","name":"sin errores (sesión)","ok":true,"info":""}
+{"scn":"B roles","name":"c1 pestañas: hoy,cal,dd,av,cap,mas","ok":true,"info":""}
+{"scn":"B roles","name":"c1 fiscalización en Más = true","ok":true,"info":""}
+{"scn":"B roles","name":"c1 usuarios y permisos = true","ok":true,"info":""}
+{"scn":"B roles","name":"c1 botón + Gestoría = true","ok":true,"info":""}
+{"scn":"B roles","name":"c1 ve nombre/teléfono del ciudadano = true","ok":true,"info":""}
+{"scn":"B roles","name":"c1 sin errores","ok":true,"info":""}
+{"scn":"B roles","name":"c2 pestañas: hoy,cal,dd,av,cap,mas","ok":true,"info":""}
+{"scn":"B roles","name":"c2 fiscalización en Más = true","ok":true,"info":""}
+{"scn":"B roles","name":"c2 usuarios y permisos = true","ok":true,"info":""}
+{"scn":"B roles","name":"c2 botón + Gestoría = true","ok":true,"info":""}
+{"scn":"B roles","name":"c2 ve nombre/teléfono del ciudadano = true","ok":true,"info":""}
+{"scn":"B roles","name":"c2 sin errores","ok":true,"info":""}
+{"scn":"B roles","name":"c31 pestañas: cap,mas","ok":true,"info":""}
+{"scn":"B roles","name":"c31 fiscalización en Más = false","ok":true,"info":""}
+{"scn":"B roles","name":"c31 usuarios y permisos = false","ok":true,"info":""}
+{"scn":"B roles","name":"c31 botón + Gestoría = true","ok":true,"info":""}
+{"scn":"B roles","name":"c31 ve nombre/teléfono del ciudadano = true","ok":true,"info":""}
+{"scn":"B roles","name":"c31 sin errores","ok":true,"info":""}
+{"scn":"B roles","name":"c32 pestañas: hoy,cal,mas","ok":true,"info":""}
+{"scn":"B roles","name":"c32 fiscalización en Más = false","ok":true,"info":""}
+{"scn":"B roles","name":"c32 usuarios y permisos = false","ok":true,"info":""}
+{"scn":"B roles","name":"c32 botón + Gestoría = false","ok":true,"info":""}
+{"scn":"B roles","name":"c32 ve nombre/teléfono del ciudadano = false","ok":true,"info":""}
+{"scn":"B roles","name":"c32 sin errores","ok":true,"info":""}
+{"scn":"C pre-campaña","name":"Hoy muestra arranque","ok":true,"info":""}
+{"scn":"C pre-campaña","name":"Agenda abre en hoy (dic 2026)","ok":true,"info":""}
+{"scn":"C pre-campaña","name":"evento de pre-campaña se guarda y aparece","ok":true,"info":""}
+{"scn":"C pre-campaña","name":"Hoy muestra el evento del día","ok":true,"info":"Hoy no muestra eventos de la agenda"}
+{"scn":"C pre-campaña","name":"sin desbordes horizontales","ok":true,"info":""}
+{"scn":"C pre-campaña","name":"sin errores","ok":true,"info":""}
+{"scn":"D recorrido","name":"Hoy muestra el recorrido de la mañana","ok":true,"info":""}
+{"scn":"D recorrido","name":"ficha del recorrido abre","ok":true,"info":""}
+{"scn":"D recorrido","name":"link de Maps va al inicio (sin paradas)","ok":true,"info":""}
+{"scn":"D recorrido","name":"entra a modo calle","ok":true,"info":""}
+{"scn":"D recorrido","name":"avanza conforme camina (107/110 pts, 4424.98 km)","ok":true,"info":"{\"i\":107,\"n\":110,\"km\":4424.984927284458,\"tal\":{\"fav\":5,\"ind\":0,\"con\":5,\"na\":0},\"prog\":107}"}
+{"scn":"D recorrido","name":"conteo de puertas registra","ok":true,"info":"{\"fav\":5,\"ind\":0,\"con\":5,\"na\":0}"}
+{"scn":"D recorrido","name":"gestoría desde modo calle abre captura","ok":true,"info":""}
+{"scn":"D recorrido","name":"captura toma la ubicación actual","ok":true,"info":"Secc. 2105±7 mCambiarDE HUAJUQUITOLAS HUERTASLOS CAVAZOSLAS CORTINASQUINTAS DEL LAGOOtra colonia…"}
+{"scn":"D recorrido","name":"gestoría guardada ligada al recorrido","ok":true,"info":""}
+{"scn":"D recorrido","name":"sigue en modo calle tras guardar","ok":true,"info":""}
+{"scn":"D recorrido","name":"al terminar muestra resumen/reporte","ok":true,"info":"Fin del recorrido10puertas5a favor98%rutaRecorrido lun 12 de abr · Mañana\nSecciones: 2105, 2086\n0 min · 7.9 km (98% de la ruta)\nPuertas: 10 · 5 · 0 · 5 · 0\nGestorías: 1 (Alumbrado 1)\nContactos: 0Enviar reporte por WhatsApp Marcar recorrido como hechoSeguir caminandoTerminar"}
+{"scn":"D recorrido","name":"botones del cierre: Enviar reporte por WhatsApp | Seguir caminando | Terminar","ok":true,"info":""}
+{"scn":"D recorrido","name":"secciones del recorrido en gris (fuerte 0, claro 2 de 2)","ok":true,"info":""}
+{"scn":"D recorrido","name":"Avance refleja recorrido y puertas","ok":true,"info":"Avance Resúmenes en PDFRecorridos, puertas, gestorías, estructura, agenda y gastos. Para mandar por WhatsApp. Del día De la semanaVamos atrasados 11 recorridos1"}
+{"scn":"D recorrido","name":"Agenda marca el recorrido como hecho","ok":true,"info":""}
+{"scn":"D recorrido","name":"sin desbordes","ok":true,"info":""}
+{"scn":"D recorrido","name":"sin errores","ok":true,"info":""}
+{"scn":"E mercadito","name":"Hoy muestra domingo de mercadito","ok":true,"info":""}
+{"scn":"E mercadito","name":"Hoy muestra el siguiente recorrido","ok":true,"info":""}
+{"scn":"E mercadito","name":"sin errores","ok":true,"info":""}
+{"scn":"D práctica","name":"la práctica no cuenta en Avance","ok":true,"info":""}
+{"scn":"D práctica","name":"sin errores","ok":true,"info":""}
+{"scn":"F gestorías","name":"sin permiso de GPS avisa y ofrece marcar en mapa","ok":true,"info":"Sin ubicaciónMarcar en mapa"}
+{"scn":"F gestorías","name":"modo elegir punto en mapa","ok":true,"info":""}
+{"scn":"I Día D","name":"Hoy dice Día D","ok":true,"info":""}
+{"scn":"I Día D","name":"tablero del Día D abre","ok":true,"info":""}
+{"scn":"I Día D","name":"lista de casillas (75)","ok":true,"info":""}
+{"scn":"I Día D","name":"Agenda marca Día D","ok":true,"info":""}
+{"scn":"I Día D","name":"sin errores","ok":true,"info":""}
+{"scn":"J veda","name":"Hoy explica la veda","ok":true,"info":"Buenos días, HéctorViernes, 4 de junio2días para el Día D0de 102recorridos0%0votos a favor de la meta1 pendiente INE ›Cierre de campañaRecorridos terminados el 2 de junio. Veda del 3 al 5 de junio; la"}
+{"scn":"J veda","name":"Agenda muestra aviso de veda","ok":true,"info":""}
+{"scn":"J veda","name":"se pueden levantar gestorías en veda (no es propaganda)","ok":true,"info":""}
+{"scn":"J veda","name":"sin errores","ok":true,"info":""}
+{"scn":"K después","name":"Hoy después de la elección no truena","ok":true,"info":"Buenos días, HéctorMiércoles, 9 de junio—después de la elección0de 102recorridos0%0votos a favor de la meta1 pendiente INE ›Cierre de campañaRecorridos terminad"}
+{"scn":"K después","name":"sin errores","ok":true,"info":""}
+{"scn":"L fiscalización","name":"gastos y tope abre","ok":true,"info":""}
+{"scn":"L fiscalización","name":"alerta al pasar 80% del tope","ok":true,"info":"[{\"l\":\"r\",\"ic\":\"cal\",\"t\":\"13 eventos próximos sin registrar en el SIF (debía ser 7 días antes)\",\"go\":\"ev:sif\"},{\"l\":\"a\",\"ic\":\"cal\",\"t\":\"15 eventos por registrar esta semana\",\"go\":\"ev:sif\"},{\"l\":\"a\",\"i"}
+{"scn":"L fiscalización","name":"Hoy avisa de fiscalización pendiente","ok":true,"info":""}
+{"scn":"L fiscalización","name":"chofer no puede abrir gastos","ok":true,"info":""}
+{"scn":"L fiscalización","name":"sin errores","ok":true,"info":""}
+{"scn":"M respaldo","name":"exportar respaldo genera archivo","ok":true,"info":"20083"}
+{"scn":"M respaldo","name":"restaurar respaldo recupera todo (30)","ok":true,"info":""}
+{"scn":"M respaldo","name":"respaldo no incluye fotos (limitación)","ok":true,"info":"las fotos viven en el almacenamiento del teléfono"}
+{"scn":"M respaldo","name":"borrar datos de prueba quita las demo","ok":true,"info":""}
+{"scn":"M respaldo","name":"sin errores","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone SE sin desbordes en las 6 pestañas","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone SE botón cerrar de la ficha visible","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone SE botón Guardar alcanzable","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone SE sin errores","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 15 Pro Max sin desbordes en las 6 pestañas","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 15 Pro Max botón cerrar de la ficha visible","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 15 Pro Max botón Guardar alcanzable","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 15 Pro Max sin errores","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 15 Pro Max oscuro sin desbordes en las 6 pestañas","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 15 Pro Max oscuro botón cerrar de la ficha visible","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 15 Pro Max oscuro botón Guardar alcanzable","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 15 Pro Max oscuro sin errores","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 13 landscape sin desbordes en las 6 pestañas","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 13 landscape botón cerrar de la ficha visible","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 13 landscape botón Guardar alcanzable","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPhone 13 landscape sin errores","ok":true,"info":""}
+{"scn":"N pantallas","name":"Galaxy S9+ sin desbordes en las 6 pestañas","ok":true,"info":""}
+{"scn":"N pantallas","name":"Galaxy S9+ botón cerrar de la ficha visible","ok":true,"info":""}
+{"scn":"N pantallas","name":"Galaxy S9+ botón Guardar alcanzable","ok":true,"info":""}
+{"scn":"N pantallas","name":"Galaxy S9+ sin errores","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPad Mini sin desbordes en las 6 pestañas","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPad Mini botón cerrar de la ficha visible","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPad Mini botón Guardar alcanzable","ok":true,"info":""}
+{"scn":"N pantallas","name":"iPad Mini sin errores","ok":true,"info":""}
+{"scn":"O sin internet","name":"service worker instalado","ok":true,"info":""}
+{"scn":"O sin internet","name":"la app abre sin internet","ok":true,"info":"STGO 2027"}
+{"scn":"O sin internet","name":"lo capturado sin internet sigue tras recargar","ok":true,"info":""}
+{"scn":"O sin internet","name":"sin errores","ok":true,"info":""}
+{"scn":"Correcciones","name":"Hoy muestra la agenda del día","ok":true,"info":""}
+{"scn":"Correcciones","name":"chofer también la ve","ok":true,"info":""}
+{"scn":"Correcciones","name":"gestoría no ve la agenda","ok":true,"info":""}
+{"scn":"Correcciones","name":"sin errores","ok":true,"info":""}
+{"scn":"Correcciones","name":"después de la campaña no muestra atrasados","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"link del representante lleva la llave de la campaña","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"botones de credencial para propietario y suplente","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"credencial con nombre, sección y QR","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"rep: recibió la llave","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"rep: check-in con GPS dentro de la sección","ok":true,"info":"{\"h\":\"07:40\",\"la\":25.431308,\"lo\":-100.15886,\"ac\":12,\"ok\":true,\"m\":0}"}
+{"scn":"Día D reforzado","name":"rep: al enviar el acta queda bloqueada","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"rep: mensaje lleva GPS y bloqueo","ok":true,"info":"🗳 STGO 2027 · Casilla 2086 Básica\n🕖 Instalada 07:40\n👥 Propietario ✔ · Suplente ✖\n🧾 Acta: Jorge 240 · Morena y aliados 11 · MC 0 · Otros/nulos 0 · Total urna 251\n🔒 Cierre 18:00\n📍 Llegó 07:40 · dentro de su sección\n🔐 Acta bloqueada\n#DD|2086-B|t=1812289204358|i=0740|rp=1|a=PAN.120,PRI.80,PRD.30,"}
+{"scn":"Día D reforzado","name":"rep: casillas del acta deshabilitadas","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"rep: código incorrecto no desbloquea","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"coordinación recibe GPS y bloqueo","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"coordinación ve el código de corrección","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"rep: el código del RG desbloquea y queda bitácora","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"rep sin errores","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"rep: lejos de la casilla queda marcado fuera","ok":true,"info":""}
+{"scn":"Día D reforzado","name":"conteo rápido con proyección y rango","ok":true,"info":"{\"n\":13,\"N\":75,\"ok\":true,\"p\":{\"d\":51.60597791553409,\"m\":42.38364729234479,\"c\":4.141435395506664,\"x\":1.8689393966144547},\"ci\":{\"d\":[51.03190583200949,52.063216905541346],\"m\":[42.04369319386816,42.81047170551626],\"c\":[3.8752254931940726,4.36252149236844],\"x\":[1.8142466395538472,1.9276990007402497]},\"w"}
+{"scn":"Día D reforzado","name":"sin errores","ok":true,"info":""}
+{"scn":"Promovidos sin duplicados","name":"detecta mismo teléfono","ok":true,"info":"Ana López, promovido en la 2086 (de Luis)"}
+{"scn":"Promovidos sin duplicados","name":"detecta mismo nombre y domicilio, sin acentos","ok":true,"info":""}
+{"scn":"Promovidos sin duplicados","name":"no confunde nombres iguales con otro domicilio","ok":true,"info":""}
+{"scn":"Promovidos sin duplicados","name":"detecta manzaneras y promotores","ok":true,"info":""}
+{"scn":"Promovidos sin duplicados","name":"al capturar un repetido avisa antes de guardar","ok":true,"info":"[\"Ya está en la estructura: Ana López, promovido en la 2086 (de Luis).\\n\\n¿Guardar de todos modos?\"] m0p0v"}
+{"scn":"Promovidos sin duplicados","name":"guarda quién lo capturó y cuándo","ok":true,"info":""}
+{"scn":"Promovidos sin duplicados","name":"sin errores","ok":true,"info":""}
+{"scn":"Panel lateral iPad","name":"manija visible en iPad","ok":true,"info":""}
+{"scn":"Panel lateral iPad","name":"tocar la manija oculta el panel y el mapa ocupa todo","ok":true,"info":"794 → 1194"}
+{"scn":"Panel lateral iPad","name":"se recuerda al recargar","ok":true,"info":""}
+{"scn":"Panel lateral iPad","name":"tocar otra vez lo muestra","ok":true,"info":""}
+{"scn":"Panel lateral iPad","name":"barrer el panel a la izquierda lo oculta","ok":true,"info":""}
+{"scn":"Panel lateral iPad","name":"deslizar hacia abajo (scroll) no lo oculta","ok":true,"info":""}
+{"scn":"Panel lateral iPad","name":"en iPhone no aparece","ok":true,"info":""}
+{"scn":"Panel lateral iPad","name":"sin errores","ok":true,"info":""}
+{"scn":"Vistas por nivel","name":"Candidato ve todo: Hoy, resultados 2024 y 6 pestañas","ok":true,"info":"{\"tab\":\"hoy\",\"ly\":\"res\",\"tabs\":[\"Hoy\",\"Agenda\",\"Día D\",\"Avance\",\"Gestorías\",\"Más\"],\"hits\":12,\"vh\":2,\"errs\":0}"}
+{"scn":"Vistas por nivel","name":"Gestoría entra a Gestorías y su mapa es de gestorías","ok":true,"info":"{\"tab\":\"cap\",\"ly\":\"ges\",\"tabs\":[\"Gestorías\",\"Más\"],\"hits\":7,\"vh\":0,\"errs\":0}"}
+{"scn":"Vistas por nivel","name":"Gestoría no puede abrir Hoy (recorridos)","ok":true,"info":""}
+{"scn":"Vistas por nivel","name":"Gestoría no ve resultados ni metas en la ficha de sección","ok":true,"info":""}
+{"scn":"Vistas por nivel","name":"Chofer: Hoy sin votos ni resultados, mapa de avance","ok":true,"info":"{\"tab\":\"hoy\",\"ly\":\"av\",\"tabs\":[\"Hoy\",\"Agenda\",\"Más\"],\"hits\":0,\"vh\":1,\"errs\":0}"}
+{"scn":"Vistas por nivel","name":"Chofer no ve globos de gestorías","ok":true,"info":""}
+{"scn":"Vistas por nivel","name":"Seccional entra a Mi sección y el mapa se centra en ella","ok":true,"info":"{\"tab\":\"est\",\"ly\":\"est\",\"tabs\":[\"Mi sección\",\"Más\"],\"hits\":0,\"vh\":0,\"errs\":0}"}
+{"scn":"Vistas por nivel","name":"Seccional: las demás secciones quedan apagadas","ok":true,"info":""}
+{"scn":"Vistas por nivel","name":"Seccional en otra sección solo ve \"Fuera de tu sección\"","ok":true,"info":""}
+{"scn":"Vistas por nivel","name":"Seccional en su sección ve su meta","ok":true,"info":""}
+{"scn":"Resúmenes en PDF","name":"El candidato ve la tarjeta de resúmenes en Más","ok":true,"info":""}
+{"scn":"Resúmenes en PDF","name":"También en Avance","ok":true,"info":""}
+{"scn":"Resúmenes en PDF","name":"PDF dia se genera (2 páginas)","ok":true,"info":"{\"sf\":{\"n\":\"resumen_dia_STGO2027_2027-04-20.pdf\",\"len\":270520,\"t\":\"application/pdf\",\"head\":\"%PDF-1.4\"},\"pages\":2,\"D\":{\"rec\":{\"prog\":2,\"progHechos\":2,\"hechos\":2,\"atras\":24,\"tot\":4,\"de\":102,\"km\":19.550239357714137,\"secs\":6},\"pu\":{\"fav\":3,\"ind\":1,\"con\":1,\"na\":1,\"tot\":6},\"ges\":{\"n\":3,\"a\":21}}}"}
+{"scn":"Resúmenes en PDF","name":"PDF sem se genera (2 páginas)","ok":true,"info":"{\"sf\":{\"n\":\"resumen_semana_STGO2027_2027-04-20.pdf\",\"len\":305928,\"t\":\"application/pdf\",\"head\":\"%PDF-1.4\"},\"pages\":2,\"D\":{\"rec\":{\"prog\":12,\"progHechos\":4,\"hechos\":4,\"atras\":24,\"tot\":4,\"de\":102,\"km\":37.06529870111466,\"secs\":7},\"pu\":{\"fav\":16,\"ind\":8,\"con\":8,\"na\":8,\"tot\":40},\"ges\":{\"n\":13,\"a\":21}}}"}
+{"scn":"Resúmenes en PDF","name":"Gestoría no ve los resúmenes","ok":true,"info":""}
+{"scn":"Encuestas propias","name":"El candidato ve dónde cargar encuestas en Más","ok":true,"info":""}
+{"scn":"Encuestas propias","name":"Se carga el archivo y se prende la capa","ok":true,"info":""}
+{"scn":"Encuestas propias","name":"La sección con 12 respuestas se pinta con su porcentaje (67%)","ok":true,"info":"{\"sub\":\"67%\",\"pocas\":1,\"con\":1}"}
+{"scn":"Encuestas propias","name":"Secciones con menos de 5 respuestas salen en gris","ok":true,"info":"{\"sub\":\"67%\",\"pocas\":1,\"con\":1}"}
+{"scn":"Encuestas propias","name":"La ficha de la sección muestra la pregunta y sus barras","ok":true,"info":""}
+{"scn":"Encuestas propias","name":"En Capas se elige encuesta, pregunta y respuesta","ok":true,"info":""}
+{"scn":"Encuestas propias","name":"Cambiar la pregunta repinta el mapa","ok":true,"info":""}
+{"scn":"Encuestas propias","name":"Rechaza archivos de otra campaña","ok":true,"info":""}
+{"scn":"Encuestas propias","name":"Gestoría no ve las encuestas propias","ok":true,"info":""}
+{"scn":"Encuestas propias","name":"sin errores","ok":true,"info":""}
