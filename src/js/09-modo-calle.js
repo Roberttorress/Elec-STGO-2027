@@ -112,7 +112,9 @@ function updStreet() {
     }
   }
   $('nav').innerHTML = street.off
-    ? '<div class="navoff">⚠️ Fuera de ruta · regresa a la línea de color</div>'
+    ? '<div class="navoff">Fuera de ruta' +
+      (me && d.coords[i] ? ' · estás a ' + Math.round(metros(me, { lon: d.coords[i][0], lat: d.coords[i][1] }) / 10) * 10 + ' m' : '') +
+      '<small>Sigue la línea punteada hasta el tramo grueso</small></div>'
     : '<div class="navrow"><div class="navico">' +
       (nx ? ICO[nx.t] : '🏁') +
       '</div><div style="flex:1;min-width:0"><div class="navmain">' +

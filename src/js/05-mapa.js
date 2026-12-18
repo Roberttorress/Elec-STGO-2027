@@ -250,15 +250,19 @@ function draw() {
   ctx.lineWidth = 3 / s;
   ctx.stroke(P_OUTER);
   if (cur && !cur.test) {
-    const p = routePath(cur);
+    const p = routePath(cur),
+      enCalle = street.on && street.d === cur;
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
+    /* en modo calle el resto de la ruta va tenue y solo resalta el tramo que sigue */
+    ctx.globalAlpha = enCalle ? 0.3 : 1;
     ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 10 / s;
+    ctx.lineWidth = (enCalle ? 7 : 10) / s;
     ctx.stroke(p);
     ctx.strokeStyle = CM[cur.f];
-    ctx.lineWidth = 6 / s;
+    ctx.lineWidth = (enCalle ? 4 : 6) / s;
     ctx.stroke(p);
+    ctx.globalAlpha = 1;
     const pr = dd(cur).prog || 0;
     if (pr > 0) {
       ctx.beginPath();
@@ -273,7 +277,8 @@ function draw() {
       ctx.lineWidth = 3.6 / s;
       ctx.stroke();
     }
-    if (view.z >= 14) arrows(cur, s);
+    if (street.on && street.d === cur) tramo(cur, s);
+    else if (view.z >= 14) arrows(cur, s);
   }
   if (!cur && drawOver) drawOver(s);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -954,16 +959,66 @@ function showPop(x) {
       }),
   );
 }
-/* ---------- recorrido: flechas de dirección siempre legibles ---------- */
-function arrows(d, s) {
-  const step = Math.max(25, 58 * mPerPx()),
-    h = 2.7 / s;
-  let next = step * 0.6;
+/* ---------- modo calle: el tramo que sigue, grueso y con flechas grandes ---------- */
+function tramo(d, s) {
+  const i0 = Math.max(0, Math.min(street.i, d.coords.length - 2)),
+    mans = street.man.filter((m) => m.i > i0),
+    i1 = Math.min(d.coords.length - 1, mans[1] ? mans[1].i : mans[0] ? mans[0].i + 6 : d.coords.length - 1),
+    linea = (a, b) => {
+      ctx.beginPath();
+      for (let k = a; k <= b; k++) {
+        const q = d.coords[k];
+        k === a ? ctx.moveTo(wx(q[0]), wy(q[1])) : ctx.lineTo(wx(q[0]), wy(q[1]));
+      }
+    };
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  /* lo que sigue después de la vuelta, un poco más claro */
+  if (mans[0] && i1 > mans[0].i) {
+    linea(mans[0].i, i1);
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 11 / s;
+    ctx.stroke();
+    ctx.strokeStyle = CM[d.f] + 'aa';
+    ctx.lineWidth = 7 / s;
+    ctx.stroke();
+  }
+  const iA = mans[0] ? mans[0].i : i1;
+  linea(i0, iA);
   ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 1.9 / s;
+  ctx.lineWidth = 14 / s;
+  ctx.stroke();
+  ctx.strokeStyle = CM[d.f];
+  ctx.lineWidth = 9 / s;
+  ctx.stroke();
+  arrows(d, s, i0, i1, 1.7);
+  /* fuera de ruta: línea punteada de donde estás al punto para regresar */
+  if (street.off && me) {
+    const q = d.coords[i0];
+    ctx.setLineDash([2.5 / s, 2.5 / s]);
+    ctx.beginPath();
+    ctx.moveTo(wx(me.lon), wy(me.lat));
+    ctx.lineTo(wx(q[0]), wy(q[1]));
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 5 / s;
+    ctx.stroke();
+    ctx.strokeStyle = '#1d1f23';
+    ctx.lineWidth = 2.6 / s;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
+/* ---------- recorrido: flechas de dirección siempre legibles ---------- */
+function arrows(d, s, a, b, k) {
+  k = k || 1;
+  const step = Math.max(25, 58 * mPerPx()) * (k > 1 ? 0.8 : 1),
+    h = (2.7 * k) / s;
+  let next = (a ? d.cum[a] : 0) + step * 0.6;
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = (1.9 * Math.sqrt(k)) / s;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  for (let i = 0; i < d.coords.length - 1; i++) {
+  for (let i = a || 0; i < (b == null ? d.coords.length - 1 : b); i++) {
     const L = d.cum[i + 1] - d.cum[i];
     if (L <= 0) continue;
     const a = d.coords[i],

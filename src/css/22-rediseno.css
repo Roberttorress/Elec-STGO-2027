@@ -2532,3 +2532,12 @@ body.sidehid #side {
   font-weight: 600;
   margin: 2px 0 6px;
 }
+
+/* ================= Modo calle: aviso fuera de ruta ================= */
+.navoff small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-top: 2px;
+}
